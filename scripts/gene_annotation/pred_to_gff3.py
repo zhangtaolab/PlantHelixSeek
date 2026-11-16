@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Gene prediction NPZ to GFF3 decoder with PlantHelixSeek-style Viterbi decoding.
 
-Supports three decoding methods:
-  - "viterbi": PlantHelixSeek-style Viterbi on 5-class feature probs
-  - "viterbi+orf": Viterbi + V7 ORF correction (default, best results)
+Supported decoding methods:
+  - "viterbi+repair": BILUO boundaries + terminal ORF repair (default)
+  - "viterbi": BILUO boundaries + 5-class Viterbi genic filtering
+  - "viterbi+orf": Viterbi + ORF correction (internal shifts limited by --orf-max-shift)
+  - "viterbi+merge": Viterbi + gene merging + splice-site snapping
   - "heuristic": Original threshold-based decoder (backward compatible)
 
 Includes PlantHelixSeek-style post-processing filters and improved GFF3 output
@@ -13,7 +15,7 @@ Usage:
     python pred_to_gff3.py \
         --npz-dir predictions/ \
         --genome-fasta genome.fa \
-        --decoding-method viterbi+orf \
+        --decoding-method viterbi+repair \
         --workers 8
 """
 
@@ -37,6 +39,7 @@ from viterbi_utils import (
     convert_bilou_to_entity_labels,
     INTERVAL_ENTITY_CLASSES,
 )
+from terminal_repair import cds_phases, repair_genes as repair_genes_terminal
 
 logging.basicConfig(
     level=logging.INFO,
@@ -1539,25 +1542,12 @@ def write_gff3(genes: list[Gene], path: Path, source: str = "PlantHelixSeek") ->
                     f"{g.chrom}\t{source}\tfive_prime_UTR\t{ex.start + 1}\t{ex.end}\t.\t{g.strand}\t.\tID={utr_id};Parent={rna_id}\n"
                 )
 
-            if g.strand == "-":
-                phase_map = {}
-                ph = 0
-                for ex in reversed(exs):
-                    phase_map[ex.start] = ph
-                    ph = (ph + ex.end - ex.start) % 3
-                for j, ex in enumerate(exs, 1):
-                    cds_id = f"{rna_id}.CDS.{j}"
-                    f.write(
-                        f"{g.chrom}\t{source}\tCDS\t{ex.start + 1}\t{ex.end}\t.\t{g.strand}\t{phase_map[ex.start]}\tID={cds_id};Parent={rna_id}\n"
-                    )
-            else:
-                ph = 0
-                for j, ex in enumerate(exs, 1):
-                    cds_id = f"{rna_id}.CDS.{j}"
-                    f.write(
-                        f"{g.chrom}\t{source}\tCDS\t{ex.start + 1}\t{ex.end}\t.\t{g.strand}\t{ph}\tID={cds_id};Parent={rna_id}\n"
-                    )
-                    ph = (ph + ex.end - ex.start) % 3
+            phases = cds_phases([(e.start, e.end) for e in exs], g.strand)
+            for j, ex in enumerate(exs, 1):
+                cds_id = f"{rna_id}.CDS.{j}"
+                f.write(
+                    f"{g.chrom}\t{source}\tCDS\t{ex.start + 1}\t{ex.end}\t.\t{g.strand}\t{phases[ex.start]}\tID={cds_id};Parent={rna_id}\n"
+                )
 
             for j, ex in enumerate(sorted(g.utr3, key=lambda e: e.start), 1):
                 utr_id = f"{rna_id}.three_prime_UTR.{j}"
@@ -1699,6 +1689,7 @@ def decode_one_chrom(args_tuple: tuple) -> tuple[str, int, str, dict | None]:
         single_exon_prob, single_exon_min_cds,
         genic_threshold, intergenic_boost,
         fix_splice, splice_window, output_dir,
+        repair_w5, repair_w3, repair_start_rule, orf_max_shift,
     ) = args_tuple
 
     npz_path = Path(npz_path)
@@ -1741,7 +1732,7 @@ def decode_one_chrom(args_tuple: tuple) -> tuple[str, int, str, dict | None]:
         if rev_feature is None:
             rev_feature = aggregate_logits_np(d["rev_probabilities"])
 
-        if decoding_method in ("viterbi", "viterbi+orf", "viterbi+merge"):
+        if decoding_method in ("viterbi", "viterbi+repair", "viterbi+orf", "viterbi+merge"):
             gf, gc = decode_viterbi(
                 chrom, fwd_feature, fwd_labels, d["fwd_probabilities"],
                 "+", gc,
@@ -1761,12 +1752,21 @@ def decode_one_chrom(args_tuple: tuple) -> tuple[str, int, str, dict | None]:
             all_genes = gf + gr
 
             if decoding_method == "viterbi+orf":
+                global FRAME_SHIFTS
+                FRAME_SHIFTS = tuple(range(-orf_max_shift, orf_max_shift + 1))
                 all_genes = correct_all_genes(
                     all_genes, seq, d["fwd_probabilities"], d["rev_probabilities"]
                 )
                 all_genes = merge_genes_by_intron_prob(
                     all_genes, d["fwd_probabilities"], d["rev_probabilities"]
                 )
+
+            elif decoding_method == "viterbi+repair":
+                n_rep = repair_genes_terminal(
+                    all_genes, seq, rc(seq), repair_w5, repair_w3,
+                    repair_start_rule, exon_factory=Exon,
+                )
+                logger.info("Terminal ORF repair: %d genes adjusted", n_rep)
 
             elif decoding_method == "viterbi+merge":
                 all_genes = merge_genes_for_viterbi(
@@ -1942,8 +1942,8 @@ def main():
     ap.add_argument(
         "--decoding-method",
         type=str,
-        default="viterbi",
-        choices=["viterbi", "viterbi+orf", "viterbi+merge", "heuristic"],
+        default="viterbi+repair",
+        choices=["viterbi", "viterbi+repair", "viterbi+orf", "viterbi+merge", "heuristic"],
     )
     ap.add_argument("--domain", type=str, default="plant", choices=["plant", "animal"])
     ap.add_argument("--viterbi-alpha", type=float, default=0.0)
@@ -1969,6 +1969,16 @@ def main():
                         "--splice-window, preferring offsets that restore CDS len mod 3")
     ap.add_argument("--splice-window", type=int, default=30,
                    help="Search window (bp, each side) for splice site fixing")
+    ap.add_argument("--repair-w5", type=int, default=300,
+                   help="Upstream window (bp) for start-codon search in viterbi+repair")
+    ap.add_argument("--repair-w3", type=int, default=300,
+                   help="Downstream window (bp) for stop-codon search in viterbi+repair")
+    ap.add_argument("--repair-start-rule", type=str, default="nearest",
+                   choices=["nearest", "first", "longest"],
+                   help="ATG choice rule for viterbi+repair")
+    ap.add_argument("--orf-max-shift", type=int, default=3,
+                   help="Maximum internal exon-boundary shift (bp) in viterbi+orf; "
+                        "3 is the recommended default, 18 reproduces the original behavior")
     ap.add_argument("--output-dir", type=Path, default=None,
                    help="Output directory for per-chromosome GFF3 (default: npz-dir)")
     a = ap.parse_args()
@@ -1986,6 +1996,7 @@ def main():
             a.single_exon_prob, a.single_exon_min_cds,
             a.genic_threshold, a.intergenic_boost,
             a.fix_splice, a.splice_window, str(a.output_dir) if a.output_dir else "",
+            a.repair_w5, a.repair_w3, a.repair_start_rule, a.orf_max_shift,
         )
         for f in npz_files
     ]

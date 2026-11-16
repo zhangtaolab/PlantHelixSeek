@@ -229,3 +229,4 @@ Bio_finetune_data
 .DS_Store
 tests
 scripts/_pretrain/
+workspace/

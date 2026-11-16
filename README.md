@@ -29,6 +29,7 @@
 - [Quick Start](#quick-start)
 - [Fine-tune Datasets](#fine-tune-datasets)
 - [Scripts](#scripts)
+- [Task-specific Pipelines](#task-specific-pipelines)
 - [Performance Benchmarks](#performance-benchmarks)
 - [Platform Support](#platform-support)
 - [Repository Structure](#repository-structure)
@@ -109,10 +110,10 @@ All fine-tuned checkpoints are built on the PlantHelixSeek base and trained for 
 
 Task-specific checkpoints from the paper's downstream validation, each with its own training pipeline under `scripts/`:
 
-| Model Name              | Task                                        | Architecture            | Model Download                                                                                                                             | Dataset                                                                                                                                               | Pipeline                                                          |
+| Model Name              | Task                                        | Architecture            | Model Download                                                                                                                             | Dataset                                                                                                                                               | Code                                                              |
 | ----------------------- | ------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `PlantHelixSeek-Anno` | Gene structure prediction (17 BILOU labels) | Token classification    | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-Anno) | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-Anno) | `[scripts/gene_annotation/](scripts/gene_annotation/README.md)` |
-| `PlantHelixSeek-CRE`  | Cis-regulatory element prediction           | Sequence classification | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-CRE)   | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-CRE)   | `[scripts/cis_regulatory/](scripts/cis_regulatory/README.md)`   |
+| `PlantHelixSeek-Anno` | Gene structure prediction (17 BILOU labels) | Token classification    | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-Anno) | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-Anno) | [scripts/gene_annotation/](scripts/gene_annotation/README.md) |
+| `PlantHelixSeek-CRE`  | Cis-regulatory element prediction           | Sequence classification | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-CRE)   | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-CRE)   | [scripts/cis_regulatory/](scripts/cis_regulatory/README.md)   |
 
 > These are independent of the 9 standard fine-tune datasets above — each ships its own data processing and training code.
 
@@ -338,7 +339,7 @@ python scripts/dnallm/interpret.py \
     --output_dir tmp/interpret
 ```
 
-> 📖 See `[scripts/dnallm/README.md](scripts/dnallm/README.md)` for the full list of 7 DNALLM scripts.
+> 📖 See [scripts/dnallm/README.md](scripts/dnallm/README.md) for the full list of 7 DNALLM scripts.
 
 ---
 
@@ -423,7 +424,7 @@ huggingface-cli download zhangtaolab/plant-multi-species-open-chromatin \
 >
 > 📌 The bundled `data/test_data/finetune_example_data/` is only a smoke-test fixture; use the datasets above for real experiments.
 >
-> 📖 Detailed dataset descriptions, splits, and the full model–dataset mapping: `[docs/finetune_datasets.md](docs/finetune_datasets.md)`
+> 📖 Detailed dataset descriptions, splits, and the full model–dataset mapping: [docs/finetune_datasets.md](docs/finetune_datasets.md)
 
 ---
 
@@ -435,10 +436,10 @@ Unified backend supporting both **NVIDIA GPU** and **Huawei Ascend NPU** via `--
 
 | Script                                                         | Task                                |
 | -------------------------------------------------------------- | ----------------------------------- |
-| `[inference.py](scripts/huggingface/inference.py)`           | MLM mask recovery                   |
-| `[finetune.py](scripts/huggingface/finetune.py)`             | Sequence classification fine-tuning |
-| `[predict.py](scripts/huggingface/predict.py)`               | Fine-tuned model prediction         |
-| `[verify_install.py](scripts/huggingface/verify_install.py)` | Environment verification            |
+| [inference.py](scripts/huggingface/inference.py)           | MLM mask recovery                   |
+| [finetune.py](scripts/huggingface/finetune.py)             | Sequence classification fine-tuning |
+| [predict.py](scripts/huggingface/predict.py)               | Fine-tuned model prediction         |
+| [verify_install.py](scripts/huggingface/verify_install.py) | Environment verification            |
 
 ### DNALLM Integration (`scripts/dnallm/`)
 
@@ -453,18 +454,16 @@ High-level wrappers using the [DNALLM](https://github.com/zhangtaolab/dnallm) pa
 | `mutagenesis.py` | Saturation mutagenesis scan                    | ✅     |
 | `interpret.py`   | Model interpretability (Captum)                | ✅     |
 
-> ⚠️ MLM mask recovery is not supported by DNALLM — use `scripts/huggingface/inference.py` instead. See `[scripts/dnallm/README.md](scripts/dnallm/README.md)` for details.
+> ⚠️ MLM mask recovery is not supported by DNALLM — use `scripts/huggingface/inference.py` instead. See [scripts/dnallm/README.md](scripts/dnallm/README.md) for details.
 
-### Downstream Task Pipelines (`scripts/gene_annotation/`, `scripts/cis_regulatory/`)
+### Task-specific Pipelines
 
-Task-specific training pipelines for the paper's downstream validation models:
+Code for the paper's downstream validation models — **Anno** (gene structure prediction) and **CRE** (cis-regulatory element prediction):
 
-| Directory                                                         | Task                                                              | Model                   |
+| Code                                                              | Task                                                              | Model                   |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------- |
-| `[scripts/gene_annotation/](scripts/gene_annotation/README.md)` | Gene structure prediction (17 BILOU labels, token classification) | `PlantHelixSeek-Anno` |
-| `[scripts/cis_regulatory/](scripts/cis_regulatory/README.md)`   | Cis-regulatory element prediction                                 | `PlantHelixSeek-CRE`  |
-
-> These pipelines are independent of the unified `scripts/huggingface/finetune.py` flow — each has bespoke data processing, loss, and metrics.
+| [scripts/gene_annotation/](scripts/gene_annotation/README.md) | Gene structure prediction (17 BILOU labels, token classification) | `PlantHelixSeek-Anno` |
+| [scripts/cis_regulatory/](scripts/cis_regulatory/README.md)   | Cis-regulatory element prediction                                 | `PlantHelixSeek-CRE`  |
 
 ---
 
