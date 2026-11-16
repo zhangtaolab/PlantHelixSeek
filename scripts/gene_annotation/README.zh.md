@@ -119,19 +119,14 @@ torchrun --nproc_per_node=2 scripts/gene_annotation/predict_genome_multigpu.py \
 ### 用法
 
 ```bash
-# 推荐的均衡模式
 python scripts/gene_annotation/pred_to_gff3.py \
     --npz-dir tmp/anno_predict \
     --genome-fasta data/gene_annotation/test_sequence.fa \
     --decoding-method viterbi+repair \
-    --workers 4 --species-prefix LP --predictor-tag PHS
-
-# 转录本优先的 ORF 模式
-python scripts/gene_annotation/pred_to_gff3.py \
-    --npz-dir tmp/anno_predict \
-    --genome-fasta data/gene_annotation/test_sequence.fa \
-    --decoding-method viterbi+orf --orf-max-shift 3 \
-    --workers 4 --species-prefix LP --predictor-tag PHS
+    --workers 4 \
+    --species-prefix LP \
+    --predictor-tag PHS \
+    --output-dir tmp/anno_gff
 ```
 
 ### 参数

@@ -119,19 +119,14 @@ Decodes NPZ predictions into standard GFF3 gene models with ID/Parent hierarchy.
 ### Usage
 
 ```bash
-# recommended balanced mode
 python scripts/gene_annotation/pred_to_gff3.py \
     --npz-dir tmp/anno_predict \
     --genome-fasta data/gene_annotation/test_sequence.fa \
     --decoding-method viterbi+repair \
-    --workers 4 --species-prefix LP --predictor-tag PHS
-
-# transcript-level-oriented ORF mode
-python scripts/gene_annotation/pred_to_gff3.py \
-    --npz-dir tmp/anno_predict \
-    --genome-fasta data/gene_annotation/test_sequence.fa \
-    --decoding-method viterbi+orf --orf-max-shift 3 \
-    --workers 4 --species-prefix LP --predictor-tag PHS
+    --workers 4 \
+    --species-prefix LP \
+    --predictor-tag PHS \
+    --output-dir tmp/anno_gff
 ```
 
 ### Arguments
