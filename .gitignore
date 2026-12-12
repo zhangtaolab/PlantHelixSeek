@@ -231,3 +231,14 @@ tests
 scripts/_pretrain/
 workspace/
 GUI
+
+# Gene-annotation runtime artifacts (predict/decode outputs, caches, logs)
+scripts/gene_annotation/**/*.npz
+!scripts/gene_annotation/transition_probs.npz
+scripts/gene_annotation/**/*.gff3
+scripts/gene_annotation/**/*.gff
+scripts/gene_annotation/**/*.safetensors
+scripts/gene_annotation/**/*.json
+scripts/gene_annotation/**/probs/
+scripts/gene_annotation/**/annotation*.gff3
+scripts/gene_annotation/logs/

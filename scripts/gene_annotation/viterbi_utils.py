@@ -1,4 +1,4 @@
-"""Viterbi decoding and gene structure utilities ported from PlantHelixSeek.
+"""Viterbi decoding and gene structure utilities.
 
 Self-contained module providing:
 - Viterbi algorithm with numba acceleration

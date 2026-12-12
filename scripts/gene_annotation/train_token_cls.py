@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Token classification training script for ChaobaV2 gene structure prediction.
+"""Token classification training script for PlantHelixSeek gene structure prediction.
 
-Fine-tunes a ChaobaV2 MLM checkpoint with a TokenClassification head (17 BILOU
-labels) on genome Parquet datasets produced by ``build_dataset.py``.
+Fine-tunes a PlantHelixSeek MLM checkpoint with a TokenClassification head (17 BILOU
+labels) on genome Parquet datasets produced by the dataset builder.
 
 Label schema (17 labels + PAD = -100):
     0: O          (intergenic)
@@ -16,20 +16,20 @@ Supports both Model A (11-token vocab, softmask-insensitive) and Model B
 
 Usage:
     python train_token_cls.py \
-        --config LLM_anno/scripts/train/train_config.yaml \
-        --model-path LLM_anno/models/pretrain_model/<checkpoint> \
-        --train-data LLM_anno/result/dataset/softmask_insensitive/train.parquet \
-        --val-data LLM_anno/result/dataset/softmask_insensitive/val.parquet \
-        --output-dir LLM_anno/result/train/run_001
+        --config scripts/train/train_config.yaml \
+        --model-path models/pretrain_model/<checkpoint> \
+        --train-data result/dataset/softmask_insensitive/train.parquet \
+        --val-data result/dataset/softmask_insensitive/val.parquet \
+        --output-dir result/train/run_001
 
     # Model B (softmask-sensitive, 15-token vocab)
     python train_token_cls.py \
-        --config LLM_anno/scripts/train/train_config.yaml \
-        --model-path LLM_anno/models/pretrain_model/<checkpoint> \
-        --train-data LLM_anno/result/dataset/softmask_sensitive/train.parquet \
-        --val-data LLM_anno/result/dataset/softmask_sensitive/val.parquet \
+        --config scripts/train/train_config.yaml \
+        --model-path models/pretrain_model/<checkpoint> \
+        --train-data result/dataset/softmask_sensitive/train.parquet \
+        --val-data result/dataset/softmask_sensitive/val.parquet \
         --softmask-sensitive \
-        --output-dir LLM_anno/result/train/softmask_sensitive/run_001
+        --output-dir result/train/softmask_sensitive/run_001
 """
 
 from __future__ import annotations
@@ -102,9 +102,9 @@ SOFTMASK_EXTRA_TOKENS: list[str] = ["a", "t", "c", "g"]
 
 
 def _patch_attention_to_sdpa(model: nn.Module) -> None:
-    """Replace _attention_forward on all Chaoba attention layers with SDPA.
+    """Replace _attention_forward on all attention layers with SDPA.
 
-    ChaobaV2's native attention materializes the full N×N attention matrix,
+    The native attention materializes the full N×N attention matrix,
     which causes OOM at seq_len=8192 even with batch_size=1. SDPA uses
     memory-efficient (flash) kernels under the hood when available.
     """
@@ -178,7 +178,7 @@ DEFAULT_MODEL_CONFIG: dict = {
     "max_seq_length": 8192,
 }
 
-DEFAULT_OUTPUT_DIR = "LLM_anno/result/train/run_001"
+DEFAULT_OUTPUT_DIR = "result/train/run_001"
 
 
 # ---------------------------------------------------------------------------
@@ -1059,10 +1059,10 @@ class GenomeTokenDataset(torch.utils.data.Dataset):
           indices.
 
     Handles two tokenizer styles:
-        * **ChaobaV2**: adds ``<cls>`` (position 0) and ``<eos>`` (last
+        * **HelixSeek**: adds ``<cls>`` (position 0) and ``<eos>`` (last
           position), so total input length is ``max_length + 2``.  Labels at
           special-token positions are set to ``-100``.
-        * **Caduceus / others**: no special tokens, input length equals
+        * **Others**: no special tokens, input length equals
           ``max_length`` directly.
 
     Reads parquet by row-group on demand, caching one row-group as a pandas
@@ -1337,7 +1337,7 @@ def compute_metrics(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Train ChaobaV2 Token Classification for gene structure prediction",
+        description="Train PlantHelixSeek Token Classification for gene structure prediction",
     )
     parser.add_argument(
         "--config",
@@ -1349,7 +1349,7 @@ def parse_args() -> argparse.Namespace:
         "--model-path",
         type=str,
         required=True,
-        help="Path to pretrained ChaobaV2 model",
+        help="Path to pretrained PlantHelixSeek model",
     )
     parser.add_argument(
         "--train-data",
@@ -1457,7 +1457,7 @@ def main() -> None:
     )
 
     _model_cfg = json.loads((model_path / "config.json").read_text()) if (model_path / "config.json").exists() else {}
-    _no_attn_models = {"mamba", "caduceus"}
+    _no_attn_models = {"mamba"}
     _has_attention = _model_cfg.get("model_type", "") not in _no_attn_models
     load_kwargs: dict = dict(
         trust_remote_code=True,
