@@ -40,21 +40,20 @@ python scripts/gene_annotation/annotate_genome.py \
 | `--genome-fasta` | *(required)*                 | Input FASTA                                           |
 | `--output-dir`   | *(required)*                 | Output directory                                      |
 | `--model-path`   | `models/PlantHelixSeek-Anno` | Model directory                                  |
-| `--pipeline`     | `biluo`                      | `biluo` / `hmm` / `biluo-fast`                  |
+| `--pipeline`     | `hybrid`                     | `hybrid` / `hybrid-fast` / `biluo-fast`                                   |
 | `--dtype`        | `bf16`                       | `bf16` / `fp16` / `fp32`                        |
 | `--workers`      | `1`                          | Decoder processes                                     |
-| `--stride`       | `2048`                       | Window step (`4096` for `biluo-fast`)             |
 | `--window-size`  | `8192`                       | Window size                                           |
 | `--batch-size`   | `8`                          | Inference batch size                                  |
-| `--min-cds-len`  | `300`                        | Drop genes with shorter total CDS (`hmm` only)      |
-| `--ig-boost`     | `1.0`                        | Intergenic prior (`hmm` only; higher = fewer genes) |
+| `--min-cds-len`  | `300`                        | Drop genes with shorter total CDS (`hybrid`, `hybrid-fast`) |
+| `--ig-boost`     | `1.0`                        | Intergenic prior (`hybrid`, `hybrid-fast`; higher = fewer genes) |
 
 ### Pipelines
 
 | Value                   | Decoder                                                                        |
 | ----------------------- | ------------------------------------------------------------------------------ |
-| `biluo` *(default)* | Overlap-averaged probabilities → BILUO interval decoder                       |
-| `hmm`                 | Overlap-averaged probabilities → phase-aware HMM (higher transcript-level F1) |
+| `hybrid` *(default)* | HMM models + structurally valid BILUO-only genes (one inference pass) |
+| `hybrid-fast` | HMM models + structurally valid BILUO-fast-only genes (two inference passes, best overall) |
 | `biluo-fast`          | Single-pass, no averaging (fastest)                                            |
 
 ## Output format

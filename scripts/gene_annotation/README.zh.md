@@ -40,21 +40,20 @@ python scripts/gene_annotation/annotate_genome.py \
 | `--genome-fasta` | *(必填)* | 输入 FASTA |
 | `--output-dir` | *(必填)* | 输出目录 |
 | `--model-path` | `models/PlantHelixSeek-Anno` | 模型目录 |
-| `--pipeline` | `biluo` | `biluo` / `hmm` / `biluo-fast` |
+| `--pipeline` | `hybrid` | `hybrid` / `hybrid-fast` / `biluo-fast` |
 | `--dtype` | `bf16` | `bf16` / `fp16` / `fp32` |
 | `--workers` | `1` | 解码进程数 |
-| `--stride` | `2048` | 窗口步长（`biluo-fast` 为 `4096`） |
 | `--window-size` | `8192` | 窗口大小 |
 | `--batch-size` | `8` | 推理批大小 |
-| `--min-cds-len` | `300` | 丢弃总 CDS 过短的基因（仅 `hmm`） |
-| `--ig-boost` | `1.0` | 基因间区先验（仅 `hmm`；越大基因越少） |
+| `--min-cds-len` | `300` | 丢弃总 CDS 过短的基因（`hybrid`、`hybrid-fast`） |
+| `--ig-boost` | `1.0` | 基因间区先验（`hybrid`、`hybrid-fast`；越大基因越少） |
 
 ### 管线
 
 | 取值 | 解码方式 |
 | --- | --- |
-| `biluo` *（默认）* | 重叠平均概率 → BILUO 区间解码 |
-| `hmm` | 重叠平均概率 → 相位感知 HMM（转录本级 F1 更高） |
+| `hybrid` *（默认）* | HMM 模型 + 通过结构校验的 BILUO 独有基因（单次推理） |
+| `hybrid-fast` | HMM 模型 + 通过结构校验的 biluo-fast 独有基因（两次推理，综合最佳） |
 | `biluo-fast` | 单次推理、不做平均（最快） |
 
 ## 输出格式

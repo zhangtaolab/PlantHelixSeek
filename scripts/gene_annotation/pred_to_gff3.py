@@ -1703,12 +1703,6 @@ def decode_one_chrom(args_tuple: tuple) -> tuple[str, int, str, dict | None]:
 
     try:
         d = np.load(npz_path)
-        if "fwd_probabilities" not in d.files and "probs17_fwd" in d.files:
-            d = {k: d[k] for k in d.files}
-            d["fwd_probabilities"] = d["probs17_fwd"]
-            d["rev_probabilities"] = d["probs17_rev"]
-            d["fwd_predictions"] = d["probs17_fwd"].argmax(1).astype(np.int32)
-            d["rev_predictions"] = d["probs17_rev"].argmax(1).astype(np.int32)
         rlen = d["fwd_probabilities"].shape[0]
         seqs = read_fasta(genome_fasta)
         chrom = chrom_name
