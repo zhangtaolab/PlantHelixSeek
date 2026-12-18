@@ -26,7 +26,6 @@ published on the Hugging Face and ModelScope model repositories.
 - [PlantHelixSeek-Anno](PlantHelixSeek-Anno.md)
 - [PlantHelixSeek-CRE](PlantHelixSeek-CRE.md)
 
-Each fine-tuned card reports the training hyperparameters, the random seed and
-the held-out validation metrics. The base model card reports the pretraining
-configuration, the final validation perplexity and the masked-base recovery
-rate.
+Each fine-tuned card reports the task, the dataset and splits, and the held-out
+validation metrics. The base model card reports the model details, architecture,
+training data and validation results.

@@ -38,6 +38,7 @@ huggingface-cli download zhangtaolab/PlantHelixSeek-CRE \
 ```bash
 modelscope download --model zhangtaolab/PlantHelixSeek-CRE \
     --local_dir models/PlantHelixSeek-CRE
+```
 
 > 💡 China mirror: `export HF_ENDPOINT=https://hf-mirror.com` for faster downloads.
 
@@ -142,18 +143,8 @@ python scripts/cis_regulatory/call_peaks_from_bigwig.py \
 ## Requirements
 
 - Python ≥ 3.12
-- CUDA GPU — PlantHelixSeek relies on Triton / `flash-linear-attention` kernels; pure-CPU inference is not supported.
-- Project venv: `source .venv/bin/activate`
-- Deps: `pyBigWig`, `biopython`, `tqdm`, `torch`, `transformers` (all in `requirements.txt`)
-
----
-
-## Files
-
-| File                          | Purpose                                |
-| ----------------------------- | -------------------------------------- |
-| `predict_cre.py`            | Genome-wide CRE prediction → BigWig   |
-| `call_peaks_from_bigwig.py` | BigWig → BED / narrowPeak / broadPeak |
+- **GPU**: CUDA GPU — PlantHelixSeek relies on Triton / `flash-linear-attention` kernels; pure-CPU inference is not supported.
+- **NPU**: requires CANN Toolkit (≥ 9.0.0) and `torch_npu`; on NPU pass `--device npu:0` explicitly.
 - Project venv: `source .venv/bin/activate`
 - Deps: `pyBigWig`, `biopython`, `tqdm`, `torch`, `transformers` (all in `requirements.txt`)
 

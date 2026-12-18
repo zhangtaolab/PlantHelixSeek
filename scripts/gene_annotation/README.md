@@ -67,4 +67,4 @@ chr1  PlantHelixSeek-anno  mRNA   50801  52571  .  +  .  ID=gene_1.t1;Parent=gen
 chr1  PlantHelixSeek-anno  CDS    ...
 ```
 
-`--pipeline hmm` needs `plant_length_priors.npz` in the model directory. If it is missing, generate it once with `build_length_priors.py --help`.
+`--pipeline hybrid` and `--pipeline hybrid-fast` need `plant_length_priors.npz` in the model directory. If it is missing, generate it once with `build_length_priors.py --help`.

@@ -31,34 +31,6 @@ BILOU labels. Training and validation chromosomes were separated at the
 chromosome level. Intergenic windows were down-sampled to approximately 15% of
 the training set. See the manuscript Methods for the gene-filtering criteria.
 
-## Training
-
-| Setting | Value |
-|---|---|
-| Base model | PlantHelixSeek-470M |
-| Epochs | 3 |
-| Encoder learning rate | 1e-5 |
-| Head learning rate | 1e-4 |
-| Per-device batch size | 1 |
-| Gradient accumulation | 16 |
-| Weight decay | 0.05 |
-| Warm-up | 5% |
-| Precision | bf16 |
-| Seed | 42 |
-| Loss | weighted cross-entropy with boundary weights |
-
-## Reported performance
-
-From the manuscript (Figure 4, Supplemental Figure 12 and Supplemental
-Tables 5 and 9):
-
-| Benchmark | Result |
-|---|---|
-| Mean CDS-level F1 across seven species | 0.843 |
-| *L. punctata* nucleotide-level F1 | 0.917 |
-| *L. punctata* CDS-level F1 | 0.895 |
-| *L. punctata* transcript-level F1 | 0.813 |
-
 ## Usage
 
 ```python
@@ -74,13 +46,6 @@ tokenizer = AutoTokenizer.from_pretrained(
 
 The genome-wide prediction and GFF3 decoding pipeline is in
 [`scripts/gene_annotation/`](https://github.com/zhangtaolab/PlantHelixSeek/tree/dev/scripts/gene_annotation).
-
-## Citation
-
-Wu Y, He Y, Chen L, Liu Y, Wang T, Zhao H, Zhang Y, Zhang T. PlantHelixSeek
-learns transferable genome representations that capture conserved genome
-grammar for functional interpretation across plant species. Molecular Plant,
-2026. Manuscript MOLECULAR-PLANT-D-26-00999 (DOI to be assigned).
 
 ## License
 

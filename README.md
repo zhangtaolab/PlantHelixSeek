@@ -8,7 +8,7 @@
 
 *Single-nucleotide resolution · Bidirectional Masked Language Modeling (MLM) · 8,192 bp context · GPU and NPU deployment*
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Transformers](https://img.shields.io/badge/🤗%20Transformers-4.49.0-yellow)](https://huggingface.co/docs/transformers/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -50,7 +50,7 @@
 | **HelixSeek-Delta layers** | Delta Attention (KDA): linear attention with gated delta rule for O(n) long-range modeling | Kimi Linear (arXiv:2510.26692) / Gated DeltaNet (arXiv:2412.06464) |
 | **HelixSeek-MLA layers**   | Multi-head Latent Attention (MLA) for KV-cache compression                                 | DeepSeek-V2 (arXiv:2405.04434) / Kimi Linear (arXiv:2510.26692) |
 
-The FFN uses a sparse **Mixture-of-Experts (MoE)** with 8 experts (top-2 routing + 1 shared expert), following Switch Transformers (Fedus et al., JMLR 2022), achieving high capacity at constant inference cost.
+The FFN uses a sparse **Mixture-of-Experts (MoE)** with 8 routed experts (top-2 routing) plus 1 shared expert, following Switch Transformers (Fedus et al., JMLR 2022), achieving high capacity at constant inference cost.
 
 ### Model Details
 
@@ -61,7 +61,7 @@ The FFN uses a sparse **Mixture-of-Experts (MoE)** with 8 experts (top-2 routing
 | Hidden size                 | 512                                                             |
 | Layers                      | 39 (27 Transformer + 9 HelixSeek-Delta + 3 HelixSeek-MLA)        |
 | Attention heads             | 16                                                              |
-| Experts                     | 8 (top-2 + 1 shared)                                            |
+| Experts                     | 8 routed experts (top-2) + 1 shared                             |
 | Max context length          | 8,192 bp                                                        |
 | Vocabulary                  | 11 tokens (single-nucleotide: A, T, C, G, N + specials)         |
 | Tokenizer                   | SingleBase (1 nucleotide = 1 token)                             |
@@ -115,7 +115,7 @@ Task-specific checkpoints from the paper's downstream validation, each with its 
 | `PlantHelixSeek-Anno` | Gene structure prediction (17 BILOU labels) | Token classification    | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-Anno) | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-Anno) | [scripts/gene_annotation/](scripts/gene_annotation/README.md) |
 | `PlantHelixSeek-CRE`  | Cis-regulatory element prediction           | Sequence classification | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-CRE)   | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-CRE)   | [scripts/cis_regulatory/](scripts/cis_regulatory/README.md)   |
 
-> These are independent of the 9 standard fine-tune datasets above — each ships its own data processing and training code.
+> These are independent of the 9 standard fine-tune datasets below — each ships its own data processing and training code.
 
 ### Download
 
@@ -161,7 +161,7 @@ pip install -r requirements.txt                                        # include
 python scripts/huggingface/verify_install.py --model_path models/PlantHelixSeek
 ```
 
-###  Ascend NPU
+### Ascend NPU
 
 **Prerequisite**: [CANN Toolkit](https://www.hiascend.com/) ≥ 9.0.0 (for Ascend 910B2) — torch-npu requires the CANN runtime environment to be active (e.g. `LD_LIBRARY_PATH` pointing to the CANN libraries). Set up your CANN environment the way you normally do.
 
@@ -220,8 +220,6 @@ downloaded checkpoint:
 ```bash
 python scripts/huggingface/apply_mps_fix.py --model_path models/PlantHelixSeek --kda_fallback
 ```
-
-See [docs/installation.md](docs/installation.md) for details.
 
 📖 **Full installation guide**: [docs/installation.md](docs/installation.md)
 
@@ -432,7 +430,7 @@ huggingface-cli download zhangtaolab/plant-multi-species-open-chromatin \
 
 ### HuggingFace Transformers (`scripts/huggingface/`)
 
-Unified backend supporting both **NVIDIA GPU** and **Huawei Ascend NPU** via `--device_target {auto,cuda,npu,cpu}`.
+Unified backend supporting **NVIDIA GPU**, **Huawei Ascend NPU**, **Apple MPS** and **CPU**. Select the target with `--device_target {auto,cuda,npu,mps,cpu}` (finetune.py) or `--device {auto,cuda,npu,mps,cpu}` (inference.py, predict.py, verify_install.py).
 
 | Script                                                         | Task                                |
 | -------------------------------------------------------------- | ----------------------------------- |
@@ -440,6 +438,7 @@ Unified backend supporting both **NVIDIA GPU** and **Huawei Ascend NPU** via `--
 | [finetune.py](scripts/huggingface/finetune.py)             | Sequence classification fine-tuning |
 | [predict.py](scripts/huggingface/predict.py)               | Fine-tuned model prediction         |
 | [verify_install.py](scripts/huggingface/verify_install.py) | Environment verification            |
+| [apply_mps_fix.py](scripts/huggingface/apply_mps_fix.py)   | Patch attention.py for Apple MPS    |
 
 ### DNALLM Integration (`scripts/dnallm/`)
 
@@ -547,13 +546,13 @@ Full tables, including latency, peak memory, the architecture-level baseline, an
 † See the NPU training note below.
 ‡ On MPS run `scripts/huggingface/apply_mps_fix.py --kda_fallback` once after downloading the checkpoint; it patches the shipped `attention.py` and keeps an `.orig` backup.
 
-**Train on GPU, deploy on GPU or NPU** — same model weights, same FLA kernels, zero code changes. The model auto-detects the device at runtime and selects the optimal KDA computation mode (`chunk` on GPU, `fused_recurrent` on NPU). See [Installation](#installation) for setup instructions.
+**Train on GPU, deploy on GPU or NPU** — same model weights, no code changes. The model auto-detects the device at runtime and selects the optimal KDA computation mode (`chunk_kda` on GPU, `fused_recurrent_kda` on NPU), both from Flash Linear Attention. See [Installation](#installation) for setup instructions.
 
 > **NPU training note**: Fine-tuning runs on Ascend 910B2. For best throughput on heavy training workloads, NVIDIA GPU with `chunk_kda` is recommended.
 
 > **How it works**: On GPU, the KimiDeltaAttention layer uses FLA's `chunk_kda` kernel (fastest). On NPU, `chunk_kda` is not yet supported by triton-ascend (planned for v3.3.0), so the model automatically falls back to `fused_recurrent_kda` — another FLA native kernel that compiles and runs on Ascend. Both produce identical numerical results.
 >
-> **First-run note**: The first NPU prediction call compiles Triton kernels to Ascend binaries (~~2–3 min). 
+> **First-run note**: The first NPU prediction call compiles Triton kernels to Ascend binaries (~2–3 min).
 
 ---
 
@@ -577,11 +576,9 @@ PlantHelixSeek/
 │       └── predict_example.csv
 ├── scripts/
 │   ├── huggingface/           # Main scripts (GPU + NPU unified)
-│   ├── _pretrain/             # Pre-training and compute-benchmark scripts
 │   ├── dnallm/                # DNALLM package wrappers
 │   ├── gene_annotation/       # Gene structure prediction pipeline (paper)
 │   └── cis_regulatory/        # CRE prediction pipeline (paper)
-├── tests/                     # End-to-end smoke tests
 ├── docs/
 │   ├── benchmarks.md          # Compute benchmarks (baseline and cross-model)
 │   ├── benchmark_data/        # Raw benchmark records

@@ -292,7 +292,7 @@ def parse_args() -> argparse.Namespace:
         "--threshold_params", type=str, default=DEFAULT_THRESHOLD_PARAMS,
         help=(
             "阈值参数。"
-            "mean_std/median_mad: k 值（默认 1.0）；"
+            f"mean_std/median_mad: k 值（默认 {DEFAULT_THRESHOLD_PARAMS}）；"
             "percentile: 百分位数（如 95）；"
             "fixed: 直接指定阈值（如 0.5）"
         ),
@@ -307,7 +307,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--min_score", type=float, default=DEFAULT_MIN_SCORE,
-        help="Peak 最低得分（max_score），低于此值的 peak 不输出（默认: 0.0）",
+        help=f"Peak 最低得分（max_score），低于此值的 peak 不输出（默认: {DEFAULT_MIN_SCORE}）",
     )
     parser.add_argument(
         "--merge_gap", type=int, default=DEFAULT_MERGE_GAP,

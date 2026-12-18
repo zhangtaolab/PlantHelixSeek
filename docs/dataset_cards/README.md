@@ -20,5 +20,6 @@ published on the Hugging Face and ModelScope dataset repositories.
 - [PlantHelixSeek-Anno data](PlantHelixSeek-Anno_data.md)
 - [PlantHelixSeek-CRE data](PlantHelixSeek-CRE_data.md)
 
-Each card lists the source publication, the column definitions, the fixed
-train/dev/test split sizes and the license.
+The nine fine-tuning dataset cards list the source publication, the column
+definitions, the fixed train/dev/test split sizes and the license. The two
+paper-specific cards list the format, columns, split sizes and the license.

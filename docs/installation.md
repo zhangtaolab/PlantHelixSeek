@@ -27,6 +27,20 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 ```
 
 
+### Huawei Ascend NPU
+
+Prerequisite: [CANN Toolkit](https://www.hiascend.com/) ≥ 9.0.0 (for Ascend 910B2) — torch-npu requires the CANN runtime environment to be active (e.g. `LD_LIBRARY_PATH` pointing to the CANN libraries). Set up your CANN environment the way you normally do.
+
+```bash
+# PyTorch + Ascend extension (versions matched to CANN 9.0.0)
+pip install torch==2.9.0 torch-npu==2.9.0.post2
+
+# Triton -> Ascend compiler backend for FLA kernels
+# (3.2.1 is required for CANN 9.0.0; it is not on PyPI — use the osinfra index)
+pip install triton-ascend==3.2.1 --extra-index-url=https://triton-ascend.osinfra.cn/pypi/simple pybind11
+```
+
+
 ### CPU only
 
 ```bash
@@ -74,7 +88,19 @@ pip install -e .
 ### Optional: Flash Attention (NVIDIA GPU only)
 
 ```bash
-pip install flash-attn>=2.0.0 flash-linear-attention==0.4.1
+pip install flash-attn>=2.0.0
+```
+
+`flash-linear-attention` is already included in `requirements.txt`.
+
+### Ascend NPU override
+
+`requirements.txt` pins `flash-linear-attention==0.4.1`. On Ascend NPU, install
+0.5.1 after `requirements.txt` — it adds the triton-ascend NPU backend (install
+`fla-core` explicitly; the metapackage does not pin it):
+
+```bash
+pip install flash-linear-attention==0.5.1 fla-core==0.5.1
 ```
 
 

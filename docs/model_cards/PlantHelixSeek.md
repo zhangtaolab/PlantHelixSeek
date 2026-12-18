@@ -63,25 +63,6 @@ combines gene regions (7.81 billion nucleotides), cis-regulatory regions
 (1.69 billion nucleotides) and genomic background (6.88 billion nucleotides).
 Genomes and annotations were obtained from Ensembl Plants release 62.
 
-## Training procedure
-
-| Setting | Value |
-|---|---|
-| Objective | masked language modeling |
-| Masking | 15% of tokens; 80% MASK, 10% random, 10% unchanged |
-| Epochs | 10 |
-| Maximum sequence length | 8,192 tokens |
-| Precision | bf16 |
-| Optimizer | AdamW (beta1 = 0.9, beta2 = 0.95, epsilon = 1e-6) |
-| Weight decay | 0.1 |
-| Learning rate | 4e-4, cosine decay |
-| Per-device batch size | 1 |
-| Gradient accumulation | 30 |
-| Gradient clipping | 1.0 |
-| Positional encoding | NTK-aware RoPE scaling above 4,096 tokens |
-| Seed | 42 |
-| Hardware | 8 x NVIDIA RTX 5090, approximately 20 days |
-
 ## Validation
 
 | Metric | Value |
@@ -108,22 +89,6 @@ inputs = tokenizer(seq, return_tensors="pt")
 with torch.no_grad():
     logits = model(**inputs).logits
 ```
-
-## Intended use and limitations
-
-PlantHelixSeek is intended for plant genome representation learning, variant
-effect scoring, genome annotation and cis-regulatory element prediction. It is
-trained on plant genomes only and is not intended for non-plant DNA. The
-maximum context is 8,192 bp; the model is a masked language model and does not
-generate sequences. Predictions should be validated experimentally when used
-for functional claims.
-
-## Citation
-
-Wu Y, He Y, Chen L, Liu Y, Wang T, Zhao H, Zhang Y, Zhang T. PlantHelixSeek
-learns transferable genome representations that capture conserved genome
-grammar for functional interpretation across plant species. Molecular Plant,
-2026. Manuscript MOLECULAR-PLANT-D-26-00999 (DOI to be assigned).
 
 ## License
 

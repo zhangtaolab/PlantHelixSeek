@@ -38,6 +38,7 @@ huggingface-cli download zhangtaolab/PlantHelixSeek-CRE \
 ```bash
 modelscope download --model zhangtaolab/PlantHelixSeek-CRE \
     --local_dir models/PlantHelixSeek-CRE
+```
 
 > 💡 国内镜像：`export HF_ENDPOINT=https://hf-mirror.com` 加速下载。
 
@@ -142,20 +143,8 @@ python scripts/cis_regulatory/call_peaks_from_bigwig.py \
 ## 环境要求
 
 - Python ≥ 3.12
-- CUDA GPU — PlantHelixSeek 依赖 Triton / `flash-linear-attention` 内核，不支持纯 CPU 推理。
-- 项目虚拟环境: `source .venv/bin/activate`
-- 依赖: `pyBigWig`、`biopython`、`tqdm`、`torch`、`transformers`（均在 `requirements.txt` 中）
-
----
-
-## 文件
-
-| 文件 | 用途 |
-|------|------|
-| `predict_cre.py` | 全基因组 CRE 预测 → BigWig |
-| `call_peaks_from_bigwig.py` | BigWig → BED / narrowPeak / broadPeak |
-` 内核，不支持纯 CPU 推理。
-- **仅 NPU**：需 CANN Toolkit（≥ 9.0.0）环境与 `torch_npu`。NPU 下须显式传入 `--device npu:0`。
+- **GPU**：CUDA GPU — PlantHelixSeek 依赖 Triton / `flash-linear-attention` 内核，不支持纯 CPU 推理。
+- **NPU**：需 CANN Toolkit（≥ 9.0.0）环境与 `torch_npu`。NPU 下须显式传入 `--device npu:0`。
 - 项目虚拟环境: `source .venv/bin/activate`
 - 依赖: `pyBigWig`、`biopython`、`tqdm`、`torch`、`transformers`（均在 `requirements.txt` 中）
 
