@@ -602,13 +602,10 @@ If you use PlantHelixSeek in your research, please cite:
 @article{Wu2026PlantHelixSeek,
   title   = {PlantHelixSeek learns transferable genome representations that capture conserved genome grammar for functional interpretation across plant species},
   author  = {Wu, YueChao and He, Yao and Chen, Long and Liu, YongQiang and Wang, Tao and Zhao, Hai and Zhang, Yong and Zhang, Tao},
-  journal = {Molecular Plant},
-  year    = {2026},
-  note    = {Manuscript MOLECULAR-PLANT-D-26-00999; DOI to be assigned upon publication}
 }
 ```
 
-The manuscript is under revision at Molecular Plant. A DOI will be added when it is assigned; a machine-readable citation is provided in [CITATION.cff](CITATION.cff).
+The manuscript is under revision.
 
 ---
 
