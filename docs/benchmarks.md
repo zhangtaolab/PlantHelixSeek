@@ -10,7 +10,7 @@ comparison.
 
 | Item | Configuration |
 |---|---|
-| GPU | NVIDIA RTX 5090D (32 GB); referred to as RTX 5090 in the tables below |
+| GPU | NVIDIA RTX 5090D (32 GB) |
 | NPU | HUAWEI Ascend 910B2 (64 GB HBM), CANN 8.5.1 |
 | GPU software | PyTorch 2.x, bf16, Flash Linear Attention (FLA) `chunk_kda` kernel |
 | NPU software | PyTorch 2.9.0 + torch-npu 2.9.0.post2, bf16; SDPA for Transformer/MLA layers; FLA 0.5.1 `fused_recurrent_kda` via triton-ascend 3.2.1 for KDA layers |
@@ -119,23 +119,23 @@ Forward-only inference of PlantHelixSeek-470M on identical weights
 (Supplemental Table 14). The NPU measurements use the pure-bf16 `AutoModel`
 base encoder with fixed-length, unpadded inputs (no `attention_mask`).
 
-| Sequence length | Batch | RTX 5090 tokens s-1 | RTX 5090 GiB | Ascend 910B2 tokens s-1 | Ascend 910B2 GiB | NPU/GPU ratio |
+| Sequence length | Batch | RTX 5090D tokens s-1 | RTX 5090D GiB | Ascend 910B2 tokens s-1 | Ascend 910B2 GiB | NPU/GPU ratio |
 |---:|---:|---:|---:|---:|---:|---:|
-| 512 | 1 | 24,784 | 0.9 | 4,518 | 0.95 | 0.182 |
-| 512 | 2 | 50,233 | 0.9 | 8,846 | 0.97 | 0.176 |
-| 512 | 4 | 97,719 | 0.9 | 17,072 | 0.99 | 0.175 |
-| 1,024 | 1 | 49,807 | 0.9 | 9,060 | 1.00 | 0.182 |
-| 1,024 | 2 | 94,972 | 0.9 | 17,484 | 1.02 | 0.184 |
-| 1,024 | 4 | 158,456 | 1.0 | 28,595 | 1.06 | 0.180 |
-| 2,048 | 1 | 92,266 | 0.9 | 16,311 | 1.02 | 0.177 |
-| 2,048 | 2 | 144,060 | 1.0 | 28,410 | 1.06 | 0.197 |
-| 2,048 | 4 | 165,484 | 1.0 | 37,288 | 1.15 | 0.225 |
-| 4,096 | 1 | 119,804 | 1.0 | 25,277 | 1.10 | 0.211 |
-| 4,096 | 2 | 139,559 | 1.0 | 34,139 | 1.18 | 0.245 |
-| 4,096 | 4 | 152,882 | 1.2 | 37,444 | 1.35 | 0.245 |
-| 8,192 | 1 | 105,656 | 1.0 | 25,712 | 1.18 | 0.243 |
-| 8,192 | 2 | 115,476 | 1.2 | 31,534 | 1.35 | 0.273 |
-| 8,192 | 4 | 114,084 | 1.5 | 31,878 | 1.69 | 0.279 |
+| 512 | 1 | 24,784 | 0.90 | 3,305 | 1.0 | 0.133 |
+| 512 | 2 | 50,233 | 0.91 | 6,619 | 1.0 | 0.132 |
+| 512 | 4 | 97,719 | 0.93 | 12,873 | 1.0 | 0.132 |
+| 1,024 | 1 | 49,807 | 0.91 | 6,762 | 1.0 | 0.136 |
+| 1,024 | 2 | 94,972 | 0.93 | 13,065 | 1.0 | 0.138 |
+| 1,024 | 4 | 158,456 | 0.97 | 23,466 | 1.1 | 0.148 |
+| 2,048 | 1 | 92,266 | 0.93 | 12,859 | 1.0 | 0.139 |
+| 2,048 | 2 | 144,060 | 0.97 | 23,384 | 1.1 | 0.162 |
+| 2,048 | 4 | 165,484 | 1.05 | 32,084 | 1.2 | 0.194 |
+| 4,096 | 1 | 119,804 | 0.97 | 18,160 | 1.2 | 0.152 |
+| 4,096 | 2 | 139,559 | 1.05 | 20,989 | 1.3 | 0.150 |
+| 4,096 | 4 | 152,882 | 1.20 | 27,614 | 1.6 | 0.181 |
+| 8,192 | 1 | 105,656 | 1.04 | 18,081 | 1.4 | 0.171 |
+| 8,192 | 2 | 115,476 | 1.20 | 23,165 | 1.9 | 0.201 |
+| 8,192 | 4 | 114,084 | 1.52 | 26,424 | 2.7 | 0.232 |
 
 Only PlantHelixSeek-470M was measured on the Ascend NPU. The lower NPU
 throughput reflects the older accelerator generation of the Ascend 910B2;
