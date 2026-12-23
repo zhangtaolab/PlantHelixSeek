@@ -23,14 +23,34 @@
 
 ## Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Overview](#overview)
+  - [Model Details](#model-details)
 - [Model Zoo](#model-zoo)
+  - [Base Model](#base-model)
+  - [Fine-tuned Models](#fine-tuned-models)
+  - [Downstream Validation Tasks (Paper)](#downstream-validation-tasks-paper)
+  - [Download](#download)
 - [Installation](#installation)
+  - [NVIDIA GPU](#nvidia-gpu)
+  - [Ascend NPU](#ascend-npu)
+  - [CPU Only (Debugging, not recommended)](#cpu-only-debugging-not-recommended)
+  - [Apple Silicon (macOS, MPS)](#apple-silicon-macos-mps)
 - [Quick Start](#quick-start)
+  - [Python API](#python-api)
+  - [Mask Recovery Inference](#mask-recovery-inference)
+  - [Fine-tuning (Sequence Classification)](#fine-tuning-sequence-classification)
+  - [Prediction](#prediction)
+  - [DNALLM Quick Start](#dnallm-quick-start)
 - [Fine-tune Datasets](#fine-tune-datasets)
+  - [Download](#download-1)
 - [Scripts](#scripts)
-- [Task-specific Pipelines](#task-specific-pipelines)
+  - [HuggingFace Transformers (`scripts/huggingface/`)](#huggingface-transformers-scriptshuggingface)
+  - [DNALLM Integration (`scripts/dnallm/`)](#dnallm-integration-scriptsdnallm)
+  - [Task-specific Pipelines](#task-specific-pipelines)
 - [Performance Benchmarks](#performance-benchmarks)
+  - [Inference](#inference)
+  - [Cross-model comparison](#cross-model-comparison)
 - [Platform Support](#platform-support)
 - [Repository Structure](#repository-structure)
 - [Citation](#citation)
@@ -44,28 +64,28 @@
 
 **PlantHelixSeek** is a plant DNA foundation model pretrained with masked language modeling at single-nucleotide resolution. It is built on the **HelixSeek** architecture — a hybrid stack that interleaves three complementary layer types for efficient bidirectional DNA modeling over 8,192-bp contexts:
 
-| Component                        | Role                                                                                       | Inspiration                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| **Transformer layers**     | Full attention for precise positional reasoning                                            | BERT / RoBERTa                                                                                              |
+| Component                        | Role                                                                                       | Inspiration                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| **Transformer layers**     | Full attention for precise positional reasoning                                            | BERT / RoBERTa                                                     |
 | **HelixSeek-Delta layers** | Delta Attention (KDA): linear attention with gated delta rule for O(n) long-range modeling | Kimi Linear (arXiv:2510.26692) / Gated DeltaNet (arXiv:2412.06464) |
-| **HelixSeek-MLA layers**   | Multi-head Latent Attention (MLA) for KV-cache compression                                 | DeepSeek-V2 (arXiv:2405.04434) / Kimi Linear (arXiv:2510.26692) |
+| **HelixSeek-MLA layers**   | Multi-head Latent Attention (MLA) for KV-cache compression                                 | DeepSeek-V2 (arXiv:2405.04434) / Kimi Linear (arXiv:2510.26692)    |
 
 The FFN uses a sparse **Mixture-of-Experts (MoE)** with 8 routed experts (top-2 routing) plus 1 shared expert, following Switch Transformers (Fedus et al., JMLR 2022), achieving high capacity at constant inference cost.
 
 ### Model Details
 
-| Property                    | Value                                                           |
-| --------------------------- | --------------------------------------------------------------- |
-| Total parameters            | 470M                                                            |
-| Active parameters per token | ~240M (MoE routing)                                             |
-| Hidden size                 | 512                                                             |
-| Layers                      | 39 (27 Transformer + 9 HelixSeek-Delta + 3 HelixSeek-MLA)        |
-| Attention heads             | 16                                                              |
-| Experts                     | 8 routed experts (top-2) + 1 shared                             |
-| Max context length          | 8,192 bp                                                        |
-| Vocabulary                  | 11 tokens (single-nucleotide: A, T, C, G, N + specials)         |
-| Tokenizer                   | SingleBase (1 nucleotide = 1 token)                             |
-| Architecture                | HelixSeek (Transformer + KDA + MLA + MoE,`trust_remote_code`) |
+| Property                    | Value                                                     |
+| --------------------------- | --------------------------------------------------------- |
+| Total parameters            | 470M                                                      |
+| Active parameters per token | ~240M (MoE routing)                                       |
+| Hidden size                 | 512                                                       |
+| Layers                      | 39 (27 Transformer + 9 HelixSeek-Delta + 3 HelixSeek-MLA) |
+| Attention heads             | 16                                                        |
+| Experts                     | 8 routed experts (top-2) + 1 shared                       |
+| Max context length          | 8,192 bp                                                  |
+| Vocabulary                  | 11 tokens (single-nucleotide: A, T, C, G, N + specials)   |
+| Tokenizer                   | SingleBase (1 nucleotide = 1 token)                       |
+| Architecture                | HelixSeek (Transformer + KDA + MLA + MoE)                 |
 
 ---
 
@@ -110,8 +130,8 @@ All fine-tuned checkpoints are built on the PlantHelixSeek base and trained for 
 
 Task-specific checkpoints from the paper's downstream validation, each with its own training pipeline under `scripts/`:
 
-| Model Name              | Task                                        | Architecture            | Model Download                                                                                                                             | Dataset                                                                                                                                               | Code                                                              |
-| ----------------------- | ------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Model Name              | Task                                        | Architecture            | Model Download                                                                                                                             | Dataset                                                                                                                                               | Code                                                         |
+| ----------------------- | ------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `PlantHelixSeek-Anno` | Gene structure prediction (17 BILOU labels) | Token classification    | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-Anno) | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-Anno) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-Anno) | [scripts/gene_annotation/](scripts/gene_annotation/README.md) |
 | `PlantHelixSeek-CRE`  | Cis-regulatory element prediction           | Sequence classification | [🤗 HF](https://huggingface.co/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/models/zhangtaolab/PlantHelixSeek-CRE)   | [🤗 HF](https://huggingface.co/datasets/zhangtaolab/PlantHelixSeek-CRE) · [🧩 MS](https://www.modelscope.cn/datasets/zhangtaolab/PlantHelixSeek-CRE)   | [scripts/cis_regulatory/](scripts/cis_regulatory/README.md)   |
 
@@ -432,8 +452,8 @@ huggingface-cli download zhangtaolab/plant-multi-species-open-chromatin \
 
 Unified backend supporting **NVIDIA GPU**, **Huawei Ascend NPU**, **Apple MPS** and **CPU**. Select the target with `--device_target {auto,cuda,npu,mps,cpu}` (finetune.py) or `--device {auto,cuda,npu,mps,cpu}` (inference.py, predict.py, verify_install.py).
 
-| Script                                                         | Task                                |
-| -------------------------------------------------------------- | ----------------------------------- |
+| Script                                                    | Task                                |
+| --------------------------------------------------------- | ----------------------------------- |
 | [inference.py](scripts/huggingface/inference.py)           | MLM mask recovery                   |
 | [finetune.py](scripts/huggingface/finetune.py)             | Sequence classification fine-tuning |
 | [predict.py](scripts/huggingface/predict.py)               | Fine-tuned model prediction         |
@@ -459,8 +479,8 @@ High-level wrappers using the [DNALLM](https://github.com/zhangtaolab/dnallm) pa
 
 Code for the paper's downstream validation models — **Anno** (gene structure prediction) and **CRE** (cis-regulatory element prediction):
 
-| Code                                                              | Task                                                              | Model                   |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------- |
+| Code                                                         | Task                                                              | Model                   |
+| ------------------------------------------------------------ | ----------------------------------------------------------------- | ----------------------- |
 | [scripts/gene_annotation/](scripts/gene_annotation/README.md) | Gene structure prediction (17 BILOU labels, token classification) | `PlantHelixSeek-Anno` |
 | [scripts/cis_regulatory/](scripts/cis_regulatory/README.md)   | Cis-regulatory element prediction                                 | `PlantHelixSeek-CRE`  |
 
@@ -476,21 +496,21 @@ Throughput (tokens/s) and Peak VRAM/HBM (GiB), forward only:
 
 | Seq  | Batch | Tokens/s | VRAM (GiB) |
 | ---- | ----- | -------- | ---------- |
-| 512  | 1     | 14,248   | 0.9        |
-| 512  | 2     | 27,713   | 0.9        |
-| 512  | 4     | 63,054   | 0.9        |
-| 1024 | 1     | 28,189   | 0.9        |
-| 1024 | 2     | 54,198   | 0.9        |
-| 1024 | 4     | 81,996   | 1.0        |
-| 2048 | 1     | 48,836   | 0.9        |
-| 2048 | 2     | 73,689   | 1.0        |
-| 2048 | 4     | 97,748   | 1.1        |
-| 4096 | 1     | 61,694   | 1.0        |
-| 4096 | 2     | 77,915   | 1.1        |
-| 4096 | 4     | 89,829   | 1.3        |
-| 8192 | 1     | 54,566   | 1.2        |
-| 8192 | 2     | 60,538   | 1.5        |
-| 8192 | 4     | 63,369   | 2.1        |
+| 512  | 1     |   24,784 | 0.9        |
+| 512  | 2     |   50,233 | 0.9        |
+| 512  | 4     |   97,719 | 0.9        |
+| 1024 | 1     |   49,807 | 0.9        |
+| 1024 | 2     |   94,972 | 0.9        |
+| 1024 | 4     |  158,456 | 1.0        |
+| 2048 | 1     |   92,266 | 0.9        |
+| 2048 | 2     |  144,060 | 1.0        |
+| 2048 | 4     |  165,484 | 1.0        |
+| 4096 | 1     |  119,804 | 1.0        |
+| 4096 | 2     |  139,559 | 1.0        |
+| 4096 | 4     |  152,882 | 1.2        |
+| 8192 | 1     |  105,656 | 1.0        |
+| 8192 | 2     |  115,476 | 1.2        |
+| 8192 | 4     |  114,084 | 1.5        |
 
 **Ascend 910B2 (64 GB HBM)**:
 
@@ -528,7 +548,7 @@ Inference throughput (tokens s-1) at the batch size shared by all models, from t
 | 4096 | 4     | 152,882        | 91,845    | n/a    | 48,073    | 105,991   | 180,511  |
 | 8192 | 2     | 115,475        | 70,249    | n/a    | 47,912    | 106,110   | 174,951  |
 
-The reported 32–48% training and 54–79% inference gains are measured against the parameter-matched dense Transformer-470M baseline (472M parameters, 50 layers, hidden size 768). NT-v2 is fp32 and does not support 4,096/8,192 tokens. Models were included if they have 225–493M parameters and run on a 32-GB device; AgroNT (1B) and Evo 2 (7B/40B) were excluded on that basis. Absolute values depend on kernel and batch settings, so compare within a table.
+The reported 32–53% training and 46–53% inference gains are measured against the parameter-matched dense Transformer-470M baseline (472M parameters, 50 layers, hidden size 768). NT-v2 is fp32 and does not support 4,096/8,192 tokens. Models were included if they have 225–493M parameters and run on a 32-GB device; AgroNT (1B) and Evo 2 (7B/40B) were excluded on that basis. Absolute values depend on kernel and batch settings, so compare within a table.
 
 Full tables, including latency, peak memory, the architecture-level baseline, and the GPU/NPU comparison, are in [docs/benchmarks.md](docs/benchmarks.md).
 
@@ -540,7 +560,7 @@ Full tables, including latency, peak memory, the architecture-level baseline, an
 | ----------------------------- | -------- | --------- | ------------------------------------------------------------------------------------------ |
 | NVIDIA GPU (CUDA 12.x / 13.x) | ✅       | ✅        | FLA via Triton (`chunk_kda` + `fused_recurrent_kda`)                                   |
 | Huawei Ascend NPU             | ✅†     | ✅        | FLA via [triton-ascend](https://pypi.org/project/triton-ascend/) (`fused_recurrent_kda`) |
-| Apple Silicon (macOS, MPS)    | ⚠️‡     | ⚠️ Slow   | Pure PyTorch fallback, no FLA kernels (requires `torch>=2.12`)                             |
+| Apple Silicon (macOS, MPS)    | ⚠️‡   | ⚠️ Slow | Pure PyTorch fallback, no FLA kernels (requires `torch>=2.12`)                           |
 | CPU                           | —       | ⚠️ Slow | Pure PyTorch fallback                                                                      |
 
 † See the NPU training note below.

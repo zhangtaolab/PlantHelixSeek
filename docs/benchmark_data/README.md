@@ -19,7 +19,7 @@ Raw records for the tables in [docs/benchmarks.md](../benchmarks.md).
 
 ## Protocol
 
-Forward-only inference or training-step measurements after warm-up on an NVIDIA RTX 5090D (32 GB) with bf16, except NT-v2 (fp32). Batch sizes are matched within each table; absolute throughput depends on kernel and batch settings, so comparisons should be made within a table. The architecture-level table uses the SDPA attention path; the six-model table uses the optimized FLA kernels.
+Forward-only inference or training-step measurements after warm-up on an NVIDIA RTX 5090D (32 GB). Inference uses a pure-bf16 base encoder (SDPA for standard and MLA attention plus FLA `chunk_kda` for HelixSeekDelta); training uses FP32 weights with bf16 autocast. NT-v2 uses fp32. Batch sizes are matched within each table; absolute throughput depends on kernel and batch settings, so comparisons should be made within a table. The architecture-level and six-model tables use the same pure-bf16 inference path.
 
 ## Provenance
 
