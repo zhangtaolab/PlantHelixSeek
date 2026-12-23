@@ -14,59 +14,62 @@ comparison.
 | NPU | HUAWEI Ascend 910B2 (64 GB HBM), CANN 9.0.0 |
 | GPU software | PyTorch 2.x, bf16, Flash Linear Attention (FLA) `chunk_kda` kernel |
 | NPU software | PyTorch + torch-npu, bf16; SDPA for Transformer/MLA layers; FLA `fused_recurrent_kda` for KDA layers |
-| Precision | bf16 except NT-v2, which only supports fp32 |
-| Measurement | Median of repeated forward passes after warm-up; peak device memory |
+| Precision | Inference: pure bf16 weights; training: FP32 weights with bf16 autocast; NT-v2 uses fp32 |
+| Measurement | Median of repeated forward passes or training steps after warm-up; peak device memory |
 
 ## 1. Architecture-level comparison
 
-The comparison in this section is the basis of the reported **32–48% training**
-and **54–79% inference** throughput gains. The denominator is the
+The comparison in this section is the basis of the reported **32–53% training**
+and **46–53% inference** throughput gains. The denominator is the
 **parameter-matched dense Transformer-470M** baseline (472M total parameters,
 50 layers, hidden size 768). Transformer-220M (210M total parameters, 50 layers,
 hidden size 512) is a smaller reference and is **not** the denominator.
 
 All three models use single-nucleotide tokenization and a bidirectional masked
 language modeling objective. Batch sizes were matched across models at each
-sequence length.
+sequence length. Inference uses a pure-bf16 base encoder (SDPA for standard and
+MLA attention plus FLA `chunk_kda` for HelixSeekDelta); training uses FP32
+weights with bf16 autocast.
 
 ### Training throughput (tokens s-1)
 
 | Sequence length | Batch size | Transformer-220M | Transformer-470M | PlantHelixSeek-470M | Gain vs Transformer-470M |
 |---:|---:|---:|---:|---:|---:|
-| 512 | 16 | 52,778.6 | 29,540.1 | 38,897.1 | +31.7% |
-| 1,024 | 8 | 45,062.5 | 25,680.0 | 35,357.3 | +37.7% |
-| 2,048 | 4 | 33,667.1 | 20,126.5 | 29,866.7 | +48.4% |
-| 4,096 | 1 | 19,799.1 | 12,561.1 | 17,628.2 | +40.3% |
-| 8,192 | 1 | 13,087.4 | OOM | 14,730.9 | not defined (baseline OOM) |
+| 512 | 16 | 64,199 | 34,331 | 52,616.4 | +53.3% |
+| 1,024 | 8 | 59,936 | 32,749 | 46,934.5 | +43.3% |
+| 2,048 | 4 | 54,194 | 30,067 | 43,576.3 | +44.9% |
+| 4,096 | 1 | 39,048 | 22,695 | 30,693.3 | +35.2% |
+| 8,192 | 1 | 33,170 | 20,066 | 26,513.5 | +32.1% |
 
 ### Inference throughput (tokens s-1)
 
 | Sequence length | Batch size | Transformer-220M | Transformer-470M | PlantHelixSeek-470M | Gain vs Transformer-470M |
 |---:|---:|---:|---:|---:|---:|
-| 512 | 32 | 212,616.6 | 111,628.9 | 172,337.0 | +54.4% |
-| 1,024 | 32 | 166,002.5 | 92,469.3 | 149,213.0 | +61.4% |
-| 2,048 | 32 | 122,597.3 | 73,376.0 | 121,300.0 | +65.3% |
-| 4,096 | 8 | 85,607.1 | 52,648.2 | 94,080.2 | +78.7% |
-| 8,192 | 1 | 48,169.4 | 31,748.8 | 54,070.9 | +70.3% |
+| 512 | 32 | 270,078 | 139,242 | 212,357.8 | +52.5% |
+| 1,024 | 32 | 241,390 | 126,466 | 187,540.6 | +48.3% |
+| 2,048 | 32 | 201,453 | 111,745 | 163,315.9 | +46.2% |
+| 4,096 | 8 | 176,598 | 98,850 | 145,855.5 | +47.6% |
+| 8,192 | 1 | 119,999 | 72,011 | 106,664.6 | +48.1% |
 
 ### Peak memory (GiB)
 
 | Task | Sequence length | Transformer-220M | Transformer-470M | PlantHelixSeek-470M |
 |---|---|---:|---:|---:|
-| Training | 512 | 3.923 | 8.829 | 8.214 |
-| Training | 1,024 | 4.428 | 8.917 | 7.889 |
-| Training | 2,048 | 6.301 | 11.521 | 9.595 |
-| Training | 4,096 | 10.664 | 17.492 | 14.023 |
-| Training | 8,192 | 21.827 | OOM | 24.484 |
-| Inference | 512 | 1.199 | 2.748 | 2.562 |
-| Inference | 1,024 | 1.214 | 2.806 | 2.545 |
-| Inference | 2,048 | 1.249 | 2.835 | 2.583 |
-| Inference | 4,096 | 1.343 | 2.949 | 2.648 |
-| Inference | 8,192 | 1.637 | 3.256 | 2.969 |
+| Training | 512 | 3.923 | 8.818 | 6.149 |
+| Training | 1,024 | 4.331 | 8.871 | 6.617 |
+| Training | 2,048 | 5.910 | 11.101 | 8.325 |
+| Training | 4,096 | 9.070 | 15.875 | 12.009 |
+| Training | 8,192 | 15.388 | 25.322 | 19.486 |
+| Inference | 512 | 0.408 | 0.950 | 0.905 |
+| Inference | 1,024 | 0.418 | 0.966 | 0.915 |
+| Inference | 2,048 | 0.438 | 0.994 | 0.935 |
+| Inference | 4,096 | 0.477 | 1.053 | 0.975 |
+| Inference | 8,192 | 0.555 | 1.170 | 1.053 |
 
-The throughput gains correspond to a **24–33% training wall-clock reduction**
-and a **35–44% inference wall-clock reduction**. PlantHelixSeek-470M is the only
-470M-class model that completes 8,192-bp training within the 32-GB device budget.
+The throughput gains correspond to a **24–35% training wall-clock reduction**
+and a **32–34% inference wall-clock reduction**. At 8,192 bp both 470M models
+complete training within the 32-GB device budget; PlantHelixSeek-470M uses
+19.49 GiB versus 25.32 GiB for Transformer-470M and is 32% faster.
 
 ## 2. Cross-model inference comparison
 
@@ -116,21 +119,21 @@ Forward-only inference of PlantHelixSeek-470M on identical weights
 
 | Sequence length | Batch | RTX 5090 tokens s-1 | RTX 5090 GiB | Ascend 910B2 tokens s-1 | Ascend 910B2 GiB | NPU/GPU ratio |
 |---:|---:|---:|---:|---:|---:|---:|
-| 512 | 1 | 14,248 | 0.9 | 3,305 | 1.0 | 0.232 |
-| 512 | 2 | 27,713 | 0.9 | 6,619 | 1.0 | 0.239 |
-| 512 | 4 | 63,054 | 0.9 | 12,873 | 1.0 | 0.204 |
-| 1,024 | 1 | 28,189 | 0.9 | 6,762 | 1.0 | 0.240 |
-| 1,024 | 2 | 54,198 | 0.9 | 13,065 | 1.0 | 0.241 |
-| 1,024 | 4 | 81,996 | 1.0 | 23,466 | 1.1 | 0.286 |
-| 2,048 | 1 | 48,836 | 0.9 | 12,859 | 1.0 | 0.263 |
-| 2,048 | 2 | 73,689 | 1.0 | 23,384 | 1.1 | 0.317 |
-| 2,048 | 4 | 97,748 | 1.1 | 32,084 | 1.2 | 0.328 |
-| 4,096 | 1 | 61,694 | 1.0 | 18,160 | 1.2 | 0.294 |
-| 4,096 | 2 | 77,915 | 1.1 | 20,989 | 1.3 | 0.269 |
-| 4,096 | 4 | 89,829 | 1.3 | 27,614 | 1.6 | 0.307 |
-| 8,192 | 1 | 54,566 | 1.2 | 18,081 | 1.4 | 0.331 |
-| 8,192 | 2 | 60,538 | 1.5 | 23,165 | 1.9 | 0.383 |
-| 8,192 | 4 | 63,369 | 2.1 | 26,424 | 2.7 | 0.417 |
+| 512 | 1 | 24,784 | 0.9 | 3,305 | 1.0 | 0.133 |
+| 512 | 2 | 50,233 | 0.9 | 6,619 | 1.0 | 0.132 |
+| 512 | 4 | 97,719 | 0.9 | 12,873 | 1.0 | 0.132 |
+| 1,024 | 1 | 49,807 | 0.9 | 6,762 | 1.0 | 0.136 |
+| 1,024 | 2 | 94,972 | 0.9 | 13,065 | 1.0 | 0.138 |
+| 1,024 | 4 | 158,456 | 1.0 | 23,466 | 1.1 | 0.148 |
+| 2,048 | 1 | 92,266 | 0.9 | 12,859 | 1.0 | 0.139 |
+| 2,048 | 2 | 144,060 | 1.0 | 23,384 | 1.1 | 0.162 |
+| 2,048 | 4 | 165,484 | 1.0 | 32,084 | 1.2 | 0.194 |
+| 4,096 | 1 | 119,804 | 1.0 | 18,160 | 1.2 | 0.152 |
+| 4,096 | 2 | 139,559 | 1.0 | 20,989 | 1.3 | 0.150 |
+| 4,096 | 4 | 152,882 | 1.2 | 27,614 | 1.6 | 0.181 |
+| 8,192 | 1 | 105,656 | 1.0 | 18,081 | 1.4 | 0.171 |
+| 8,192 | 2 | 115,476 | 1.2 | 23,165 | 1.9 | 0.201 |
+| 8,192 | 4 | 114,084 | 1.5 | 26,424 | 2.7 | 0.232 |
 
 Only PlantHelixSeek-470M was measured on the Ascend NPU. The lower NPU
 throughput reflects the older accelerator generation of the Ascend 910B2;
@@ -162,11 +165,12 @@ comparison.
 - Absolute throughput depends on the kernel implementation, batch size and
   driver stack. Comparisons should therefore be made within a table, not across
   tables measured with different batch sizes.
-- The architecture-level table (Section 1) was measured with the SDPA attention
-  path; the cross-model table (Section 2) uses the optimized FLA kernels. This
-  explains the different peak-memory values for PlantHelixSeek at 8,192 tokens
-  (2.97 GiB in Section 1 at batch size 1 versus 1.20 GiB in Section 2 at batch
-  size 2).
+- The architecture-level table (Section 1) uses pure-bf16 inference (AutoModel
+  base encoder, SDPA for standard and MLA attention plus FLA `chunk_kda` for
+  HelixSeekDelta) and FP32-weight + bf16-autocast training; the cross-model
+  table (Section 2) uses the same pure-bf16 inference path with optimized FLA
+  kernels. PlantHelixSeek at 8,192 tokens uses 1.053 GiB in Section 1 at batch
+  size 1 and 1.20 GiB in Section 2 at batch size 2.
 - Raw benchmark records are in [`docs/benchmark_data/`](benchmark_data/):
   `architecture_speed.csv` and `architecture_memory.csv` for Section 1, and
   `cross_model_inference_summary.csv` and `cross_model_training_summary.csv`
