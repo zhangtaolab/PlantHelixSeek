@@ -516,25 +516,25 @@ Throughput (tokens/s) and Peak VRAM/HBM (GiB), forward only:
 
 | Seq  | Batch | Tokens/s | HBM (GiB) |
 | ---- | ----- | -------- | --------- |
-| 512  | 1     | 3,305    | 1.0       |
-| 512  | 2     | 6,619    | 1.0       |
-| 512  | 4     | 12,873   | 1.0       |
-| 1024 | 1     | 6,762    | 1.0       |
-| 1024 | 2     | 13,065   | 1.0       |
-| 1024 | 4     | 23,466   | 1.1       |
-| 2048 | 1     | 12,859   | 1.0       |
-| 2048 | 2     | 23,384   | 1.1       |
-| 2048 | 4     | 32,084   | 1.2       |
-| 4096 | 1     | 18,160   | 1.2       |
-| 4096 | 2     | 20,989   | 1.3       |
-| 4096 | 4     | 27,614   | 1.6       |
-| 8192 | 1     | 18,081   | 1.4       |
-| 8192 | 2     | 23,165   | 1.9       |
-| 8192 | 4     | 26,424   | 2.7       |
+| 512  | 1     | 4,518    | 0.95      |
+| 512  | 2     | 8,846    | 0.97      |
+| 512  | 4     | 17,072   | 0.99      |
+| 1024 | 1     | 9,060    | 1.00      |
+| 1024 | 2     | 17,484   | 1.02      |
+| 1024 | 4     | 28,595   | 1.06      |
+| 2048 | 1     | 16,311   | 1.02      |
+| 2048 | 2     | 28,410   | 1.06      |
+| 2048 | 4     | 37,288   | 1.15      |
+| 4096 | 1     | 25,277   | 1.10      |
+| 4096 | 2     | 34,139   | 1.18      |
+| 4096 | 4     | 37,444   | 1.35      |
+| 8192 | 1     | 25,712   | 1.18      |
+| 8192 | 2     | 31,534   | 1.35      |
+| 8192 | 4     | 31,878   | 1.69      |
 
-> **GPU**: bf16 + FLA `chunk_kda` kernel. **NPU**: bf16 + SDPA (Transformer/MLA layers) + FLA via triton-ascend `fused_recurrent_kda` (KDA layers).
+> **GPU**: bf16 + FLA `chunk_kda` kernel. **NPU**: bf16 + SDPA (Transformer/MLA layers) + FLA via triton-ascend `fused_recurrent_kda` (KDA layers). NPU throughput is measured with the pure-bf16 `AutoModel` base encoder on fixed-length, unpadded inputs (no `attention_mask`).
 >
-> On NPU the standard attention layers (Transformer/MLA) run via PyTorch SDPA, auto-selected by `from_pretrained`. The KDA (linear-attention) layers use `fused_recurrent_kda` (sequential scan) instead of the parallel `chunk_kda` kernel; `chunk_kda` is expected to be supported in an upcoming triton-ascend release, which will further improve NPU throughput. Additionally, the Ascend 910B2 is positioned in a different performance tier from the RTX 5090 used for GPU benchmarks. Despite these factors, NPU inference delivers practical throughput suitable for production deployment — for example, the full 7,040-sample benchmark dataset completes in ~10 minutes at 1,000 bp sequences.
+> On NPU the standard attention layers (Transformer/MLA) run via PyTorch SDPA, auto-selected by `from_pretrained` (SDPA attention mode). The KDA (linear-attention) layers use `fused_recurrent_kda` (sequential scan) instead of the parallel `chunk_kda` kernel; `chunk_kda` is expected to be supported in an upcoming triton-ascend release, which will further improve NPU throughput. Additionally, the Ascend 910B2 is positioned in a different performance tier from the RTX 5090 used for GPU benchmarks. Despite these factors, NPU inference delivers practical throughput suitable for production deployment — for example, the full 7,040-sample benchmark dataset completes in ~7 minutes at 1,000 bp sequences with batch size 2 (~13 minutes at batch size 1).
 
 ### Cross-model comparison
 
