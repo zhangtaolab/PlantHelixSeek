@@ -256,4 +256,3 @@ python scripts/huggingface/predict.py \
 
 If you use these datasets or checkpoints, cite the PlantHelixSeek manuscript
 and the original dataset publications listed in each dataset section above.
-The machine-readable citation is in [CITATION.cff](../CITATION.cff).

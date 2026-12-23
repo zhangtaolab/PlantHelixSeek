@@ -588,7 +588,6 @@ PlantHelixSeek/
 ├── picture/                   # Logo & visual assets
 ├── requirements.txt
 ├── pyproject.toml
-├── CITATION.cff
 └── LICENSE
 ```
 
