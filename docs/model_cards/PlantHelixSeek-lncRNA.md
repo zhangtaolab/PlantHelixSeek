@@ -21,22 +21,23 @@ Fine-tuned checkpoint of [PlantHelixSeek](https://huggingface.co/zhangtaolab/Pla
 - **Label**: 0 = coding, 1 = lncRNA
 - **Input length**: up to 2,000 bp
 - **Dataset**: [plant-multi-species-lncRNAs](https://huggingface.co/datasets/zhangtaolab/plant-multi-species-lncRNAs)
+- **Training seed**: 42
 
 ## Dataset and splits
 
 The checkpoint uses the released `train.csv`, `dev.csv` and `test.csv` splits of `plant-multi-species-lncRNAs` (40,248 / 5,028 / 5,032 sequences). The source of the dataset is described on its dataset card.
 
-## Held-out validation metrics
+## Held-out test metrics
 
-Metrics on the held-out `dev.csv` split (the split used for checkpoint selection).
+Metrics on the held-out `test.csv` split for the released checkpoint, which was fine-tuned with seed 42.
 
 | Metric | Value |
 |---|---:|
-| f1 | 0.904 |
-| AUROC | 0.946 |
-| AUPRC | 0.946 |
-| mcc | 0.775 |
-| accuracy | 0.890 |
+| f1 | 0.908 |
+| AUROC | 0.945 |
+| AUPRC | 0.947 |
+| mcc | 0.782 |
+| accuracy | 0.892 |
 
 ## Usage
 

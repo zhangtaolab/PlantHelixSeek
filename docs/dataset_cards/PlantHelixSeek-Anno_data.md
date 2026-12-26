@@ -35,10 +35,12 @@ Parquet, 7 columns per row:
 
 | Split | Rows | Size |
 |-------|-----:|-----:|
-| train | 842,734 | 3.0 GB |
-| val | 127,539 | 454 MB |
+| train | 875,050 | 3.1 GiB |
+| val | 133,061 | 475 MiB |
 
-Split strategy: chromosome-level, 10% held out for validation, intergenic ratio 0.2, 13 species.
+The released Parquet files cover 13 species. Training and validation sets
+were split by chromosome. After downsampling, intergenic windows made up
+approximately 20% of the [Anno training set](../model_cards/PlantHelixSeek-Anno.md).
 
 ## Label scheme (17-class BILOU)
 

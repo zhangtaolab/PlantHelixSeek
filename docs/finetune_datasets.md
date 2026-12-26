@@ -6,9 +6,9 @@ All datasets are multi-species plant genomic tasks released as fixed
 `train.csv`, `dev.csv` and `test.csv` splits. All checkpoints are fine-tuned
 from the PlantHelixSeek base model (470M, MLM) for three epochs.
 
-The same information is provided on each Hugging Face model card and dataset
-card. Task type (`binary`, `multiclass` or `regression`) is stored in each
-checkpoint's `config.json` under `problem_type`.
+The [model cards](model_cards/README.md) report test metrics for the released
+checkpoints (seed 42). The [test results](#test-results) below also summarize
+the three-seed benchmark.
 
 ## Model–dataset mapping
 
@@ -145,43 +145,63 @@ maps to three binary checkpoints.
 
 ## Training protocol
 
-All eleven checkpoints were fine-tuned from PlantHelixSeek-470M on a single GPU
-with the same optimizer and schedule. Effective batch size differs because the
-per-device batch size was adjusted to the sequence length of each task.
+The benchmark used full-parameter fine-tuning with three independent seeds
+(42, 43 and 44). For each run, the best checkpoint was selected on the
+development split and evaluated on the test split. Batch settings below
+are for the released seed-42 checkpoints. They can vary by seed.
 
 | Setting | Value |
 |---|---|
 | Base model | PlantHelixSeek-470M |
 | Epochs | 3 |
-| Learning rate | 2 × 10-5 |
+| Learning rate | 2 × 10⁻⁵ |
 | Scheduler | linear decay |
 | Warm-up ratio | 0.1 |
 | Weight decay | 0.01 |
-| Optimizer | AdamW (fused) |
+| Optimizer | AdamW |
 | Precision | bf16 |
-| Gradient clipping | 1.0 |
 | Seed | 42 |
 | Hardware | one NVIDIA GPU |
 
 | Checkpoint | Per-device batch | Gradient accumulation | Effective batch |
 |---|---:|---:|---:|
-| core_promoter | 6 | 2 | 12 |
+| core_promoter | 3 | 5 | 15 |
 | lncRNA | 1 | 16 | 16 |
-| open_chromatin | 1 | 8 | 8 |
+| open_chromatin | 1 | 16 | 16 |
 | sequence_conservation | 1 | 16 | 16 |
-| H3K27ac | 1 | 16 | 16 |
+| H3K27ac | 3 | 5 | 15 |
 | H3K27me3 | 1 | 16 | 16 |
 | H3K4me3 | 1 | 16 | 16 |
 | translation_onoff | 3 | 5 | 15 |
-| promoter_strength | 6 | 2 | 12 |
-| terminator_strength | 6 | 2 | 12 |
+| promoter_strength | 3 | 5 | 15 |
+| terminator_strength | 3 | 5 | 15 |
 | translation_absolute | 3 | 5 | 15 |
+
+## Test results
+
+The first score is for the released checkpoint. The last column reports
+the mean and sample standard deviation over the three NVIDIA GPU runs on
+`test.csv`. For the two translation tasks, the test species were absent
+from the fine-tuning training and development splits.
+
+| Checkpoint | Metric | Seed 42 | Three seeds (mean ± SD) |
+|---|---|---:|---:|
+| [core_promoter](model_cards/PlantHelixSeek-core_promoter.md) | F1 | 0.828 | 0.828 ± 0.003 |
+| [lncRNA](model_cards/PlantHelixSeek-lncRNA.md) | F1 | 0.908 | 0.906 ± 0.002 |
+| [open_chromatin](model_cards/PlantHelixSeek-open_chromatin.md) | MCC | 0.511 | 0.514 ± 0.004 |
+| [sequence_conservation](model_cards/PlantHelixSeek-sequence_conservation.md) | F1 | 0.919 | 0.920 ± 0.003 |
+| [H3K27ac](model_cards/PlantHelixSeek-H3K27ac.md) | F1 | 0.830 | 0.829 ± 0.003 |
+| [H3K27me3](model_cards/PlantHelixSeek-H3K27me3.md) | F1 | 0.793 | 0.792 ± 0.005 |
+| [H3K4me3](model_cards/PlantHelixSeek-H3K4me3.md) | F1 | 0.913 | 0.912 ± 0.002 |
+| [translation_onoff](model_cards/PlantHelixSeek-translation_onoff.md) | F1 | 0.625 | 0.626 ± 0.003 |
+| [promoter_strength](model_cards/PlantHelixSeek-promoter_strength.md) | Spearman ρ | 0.886 | 0.886 ± 0.001 |
+| [terminator_strength](model_cards/PlantHelixSeek-terminator_strength.md) | Spearman ρ | 0.855 | 0.856 ± 0.001 |
+| [translation_absolute](model_cards/PlantHelixSeek-translation_absolute.md) | Spearman ρ | 0.326 | 0.326 ± 0.010 |
 
 ## Held-out validation metrics
 
-The values below are measured on the held-out `dev.csv` split, which is the
-split used for checkpoint selection. The `test.csv` split is distributed with
-each dataset and can be evaluated with `scripts/huggingface/predict.py`.
+These development scores describe checkpoint selection on `dev.csv`.
+Use the [test results](#test-results) for comparisons on the held-out test splits.
 
 ### Classification
 
@@ -230,6 +250,40 @@ for ds in plant-multi-species-core-promoters \
   huggingface-cli download "zhangtaolab/$ds" --repo-type dataset \
       --local-dir "data/Bio_finetune_data/$ds" &
 done; wait
+```
+
+### ModelScope downloads
+
+```bash
+pip install modelscope
+
+# Single dataset
+modelscope download --dataset zhangtaolab/plant-multi-species-lncRNAs \
+    --local_dir data/Bio_finetune_data/plant-multi-species-lncRNAs
+
+# All 9 datasets in parallel
+for ds in plant-multi-species-core-promoters \
+          plant-multi-species-lncRNAs \
+          plant-multi-species-open-chromatin \
+          plant-multi-species-sequence-conservation \
+          plant-multi-species-histone-modifications \
+          plant-multi-species-promoter-strength \
+          plant-multi-species-terminator-strength \
+          cross_species_leaf_on_off_translation \
+          cross_species_leaf_absolute_translation; do
+  modelscope download --dataset "zhangtaolab/$ds" \
+      --local_dir "data/Bio_finetune_data/$ds" &
+done; wait
+```
+
+The **open-chromatin** dataset ships in two scales — `PlantHelixSeek-open_chromatin` is fine-tuned on the **full** version:
+
+```bash
+huggingface-cli download zhangtaolab/plant-multi-species-open-chromatin \
+    --repo-type dataset \
+    --include "full_datasets/*" \
+    --local-dir data/Bio_finetune_data/plant-multi-species-open-chromatin
+# → swap the --include for "mini_datasets/*" to get the lightweight version instead
 ```
 
 ### Fine-tuned models to `models/finetuned/`

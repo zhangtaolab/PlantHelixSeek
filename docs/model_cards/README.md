@@ -26,6 +26,7 @@ published on the Hugging Face and ModelScope model repositories.
 - [PlantHelixSeek-Anno](PlantHelixSeek-Anno.md)
 - [PlantHelixSeek-CRE](PlantHelixSeek-CRE.md)
 
-Each fine-tuned card reports the task, the dataset and splits, and the held-out
-validation metrics. The base model card reports the model details, architecture,
-training data and validation results.
+The eleven sequence task cards report held-out test scores for the released
+checkpoints (seed 42). The [benchmark summary](../finetune_datasets.md#test-results)
+also reports the mean and standard deviation across seeds 42, 43 and 44.
+The base model card covers the architecture, training data and validation results.

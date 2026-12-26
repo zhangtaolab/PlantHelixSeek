@@ -21,22 +21,23 @@ Fine-tuned checkpoint of [PlantHelixSeek](https://huggingface.co/zhangtaolab/Pla
 - **Label**: 0 = inactive, 1 = active
 - **Input length**: 300 bp
 - **Dataset**: [plant-multi-species-core-promoters](https://huggingface.co/datasets/zhangtaolab/plant-multi-species-core-promoters)
+- **Training seed**: 42
 
 ## Dataset and splits
 
 The checkpoint uses the released `train.csv`, `dev.csv` and `test.csv` splits of `plant-multi-species-core-promoters` (66,560 / 8,320 / 8,320 sequences). The source of the dataset is described on its dataset card.
 
-## Held-out validation metrics
+## Held-out test metrics
 
-Metrics on the held-out `dev.csv` split (the split used for checkpoint selection).
+Metrics on the held-out `test.csv` split for the released checkpoint, which was fine-tuned with seed 42.
 
 | Metric | Value |
 |---|---:|
-| f1 | 0.829 |
-| AUROC | 0.909 |
-| AUPRC | 0.901 |
-| mcc | 0.656 |
-| accuracy | 0.828 |
+| f1 | 0.828 |
+| AUROC | 0.906 |
+| AUPRC | 0.902 |
+| mcc | 0.646 |
+| accuracy | 0.822 |
 
 ## Usage
 

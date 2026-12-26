@@ -20,21 +20,22 @@ Fine-tuned checkpoint of [PlantHelixSeek](https://huggingface.co/zhangtaolab/Pla
 - **Label**: continuous strength score
 - **Input length**: 170 bp
 - **Dataset**: [plant-multi-species-terminator-strength](https://huggingface.co/datasets/zhangtaolab/plant-multi-species-terminator-strength)
+- **Training seed**: 42
 
 ## Dataset and splits
 
 The checkpoint uses the released `train.csv`, `dev.csv` and `test.csv` splits of `plant-multi-species-terminator-strength` (43,294 / 4,806 / 5,309 sequences). The source of the dataset is described on its dataset card.
 
-## Held-out validation metrics
+## Held-out test metrics
 
-Metrics on the held-out `dev.csv` split (the split used for checkpoint selection).
+Metrics on the held-out `test.csv` split for the released checkpoint, which was fine-tuned with seed 42.
 
 | Metric | Value |
 |---|---:|
-| spearmanr | 0.831 |
-| r2 | 0.730 |
-| mae | 0.372 |
-| mse | 0.239 |
+| spearmanr | 0.855 |
+| r2 | 0.769 |
+| mae | 0.350 |
+| mse | 0.207 |
 
 ## Usage
 

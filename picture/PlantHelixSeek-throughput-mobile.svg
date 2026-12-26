@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1020" width="600" height="1020" role="img" aria-labelledby="t desc">
+<title id="t">Training and inference throughput on an NVIDIA RTX 5090D</title>
+<desc id="desc">PlantHelixSeek and the dense Transformer-470M were measured at matched batch sizes for each of five sequence lengths. Gains were 32–53% for training and 46–53% for inference. The y axes use different scales and the lengths double at each step.</desc>
+<style>@media (prefers-color-scheme:dark){[fill="#fafbf8"]{fill:#102229} [stroke="#fafbf8"]{stroke:#102229} [fill="#102f35"]{fill:#edf2e8} [stroke="#102f35"]{stroke:#edf2e8} [fill="#496267"]{fill:#b2c7c5} [stroke="#496267"]{stroke:#b2c7c5} [fill="#d6e0da"]{fill:#31474a} [stroke="#d6e0da"]{stroke:#31474a} [fill="#1b5059"]{fill:#7db9bf} [stroke="#1b5059"]{stroke:#7db9bf} [fill="#30967a"]{fill:#61c6a3} [stroke="#30967a"]{stroke:#61c6a3} [fill="#c68f33"]{fill:#dfb75c} [stroke="#c68f33"]{stroke:#dfb75c} [fill="#996718"]{fill:#edc577} [stroke="#996718"]{stroke:#edc577} [fill="#087b68"]{fill:#58cfad} [stroke="#087b68"]{stroke:#58cfad} [fill="#727d90"]{fill:#abb7c8} [stroke="#727d90"]{stroke:#abb7c8} [fill="#407639"]{fill:#9fc982} [stroke="#407639"]{stroke:#9fc982} [fill="#a34738"]{fill:#f59b8f} [stroke="#a34738"]{stroke:#f59b8f} [fill="#ffffff"]{fill:#102229} [stroke="#ffffff"]{stroke:#102229}}</style>
+<rect width="100%" height="100%" fill="#fafbf8"/>
+<g transform="translate(0 0) scale(1)" >
+<text x="45" y="56" font-size="31" fill="#102f35" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Training</text>
+<g transform="translate(424.348 55)" fill="#087b68" aria-label="+32–53%" ><title>+32–53%</title>
+<g transform="scale(0.01416016 -0.01416016)">
+<path transform="translate(0 0)" d="M548 243V1249H774V243ZM159 640V853H1164V640Z"/>
+<path transform="translate(1245 0)" d="M657 -20Q500 -20 378.5 34.0Q257 88 187.0 183.5Q117 279 113 404H382Q386 343 422.5 298.0Q459 253 520.0 228.5Q581 204 657 204Q737 204 798.5 232.0Q860 260 895.5 310.5Q931 361 931 427Q931 495 895.0 547.0Q859 599 792.0 628.5Q725 658 630 658H498V864H630Q708 864 767.0 891.5Q826 919 859.0 968.0Q892 1017 892 1082Q892 1145 863.5 1192.0Q835 1239 782.5 1265.5Q730 1292 660 1292Q591 1292 533.0 1267.5Q475 1243 439.0 1198.0Q403 1153 401 1089H144Q146 1214 215.5 1308.5Q285 1403 401.5 1456.5Q518 1510 662 1510Q811 1510 921.0 1454.0Q1031 1398 1091.5 1304.5Q1152 1211 1152 1098Q1152 972 1078.0 887.0Q1004 802 883 775V763Q987 749 1059.0 701.5Q1131 654 1168.5 580.0Q1206 506 1206 413Q1206 288 1135.0 190.0Q1064 92 940.5 36.0Q817 -20 657 -20Z"/>
+<path transform="translate(2490 0)" d="M158 0V192L675 701Q748 776 797.5 834.0Q847 892 872.5 946.5Q898 1001 898 1065Q898 1135 865.5 1186.0Q833 1237 777.5 1264.5Q722 1292 651 1292Q576 1292 520.5 1262.0Q465 1232 435.0 1176.5Q405 1121 405 1044H150Q150 1185 214.5 1290.0Q279 1395 392.5 1452.5Q506 1510 654 1510Q803 1510 916.0 1454.0Q1029 1398 1092.0 1300.5Q1155 1203 1155 1078Q1155 995 1124.0 916.0Q1093 837 1013.0 737.5Q933 638 787 498L528 234V223H1177V0Z"/>
+<path transform="translate(3735 0)" d="M1024 851V636H0V851Z"/>
+<path transform="translate(4680 0)" d="M648 -20Q502 -20 387.5 34.5Q273 89 206.0 185.0Q139 281 135 404H395Q398 343 433.0 296.5Q468 250 524.0 223.5Q580 197 648 197Q728 197 789.5 233.5Q851 270 886.5 334.5Q922 399 922 483Q922 568 885.5 634.0Q849 700 785.5 737.5Q722 775 640 775Q572 775 507.5 749.5Q443 724 405 683L163 722L241 1490H1103V1266H462L420 870H428Q470 919 545.5 950.5Q621 982 711 982Q812 982 898.0 945.5Q984 909 1047.5 842.5Q1111 776 1146.0 686.0Q1181 596 1181 489Q1181 341 1113.0 226.5Q1045 112 925.0 46.0Q805 -20 648 -20Z"/>
+<path transform="translate(5925 0)" d="M657 -20Q500 -20 378.5 34.0Q257 88 187.0 183.5Q117 279 113 404H382Q386 343 422.5 298.0Q459 253 520.0 228.5Q581 204 657 204Q737 204 798.5 232.0Q860 260 895.5 310.5Q931 361 931 427Q931 495 895.0 547.0Q859 599 792.0 628.5Q725 658 630 658H498V864H630Q708 864 767.0 891.5Q826 919 859.0 968.0Q892 1017 892 1082Q892 1145 863.5 1192.0Q835 1239 782.5 1265.5Q730 1292 660 1292Q591 1292 533.0 1267.5Q475 1243 439.0 1198.0Q403 1153 401 1089H144Q146 1214 215.5 1308.5Q285 1403 401.5 1456.5Q518 1510 662 1510Q811 1510 921.0 1454.0Q1031 1398 1091.5 1304.5Q1152 1211 1152 1098Q1152 972 1078.0 887.0Q1004 802 883 775V763Q987 749 1059.0 701.5Q1131 654 1168.5 580.0Q1206 506 1206 413Q1206 288 1135.0 190.0Q1064 92 940.5 36.0Q817 -20 657 -20Z"/>
+<path transform="translate(7170 0)" d="M515 796Q413 796 343.0 840.0Q273 884 236.5 957.0Q200 1030 200 1116V1194Q200 1281 237.0 1353.5Q274 1426 344.5 1470.0Q415 1514 515 1514Q618 1514 687.5 1470.0Q757 1426 792.5 1353.5Q828 1281 828 1194V1116Q828 1029 792.0 956.0Q756 883 686.5 839.5Q617 796 515 796ZM515 962Q585 962 611.5 1009.5Q638 1057 638 1116V1194Q638 1252 612.5 1300.5Q587 1349 515 1349Q446 1349 418.5 1300.0Q391 1251 391 1194V1116Q391 1057 418.0 1009.5Q445 962 515 962ZM1543 -27Q1441 -27 1370.5 16.5Q1300 60 1264.0 133.0Q1228 206 1228 293V371Q1228 458 1265.0 530.5Q1302 603 1372.0 647.0Q1442 691 1543 691Q1646 691 1715.5 647.0Q1785 603 1820.5 530.5Q1856 458 1856 371V293Q1856 206 1820.0 133.0Q1784 60 1714.0 16.5Q1644 -27 1543 -27ZM1543 139Q1613 139 1639.5 186.5Q1666 234 1666 293V371Q1666 429 1640.5 477.5Q1615 526 1543 526Q1474 526 1446.0 477.0Q1418 428 1418 371V293Q1418 234 1445.5 186.5Q1473 139 1543 139ZM414 0 1438 1490H1633L609 0Z"/>
+</g>
+
+</g>
+<text x="45" y="94" font-size="21" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
+<path d="M82 342L555 342" fill="none" stroke="#496267" stroke-width="1.5" />
+<text x="68" y="349" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
+<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="297.75" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >15</text>
+<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="246.5" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >30</text>
+<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="195.25" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >45</text>
+<path d="M82 137L555 137" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="144" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
+<text x="100" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
+<text x="209" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
+<text x="318" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
+<text x="427" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
+<text x="536" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
+<text x="318" y="415" font-size="22" fill="#102f35" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
+<path d="M100 162.227L209 181.64L318 193.114L427 237.131L536 251.412" fill="none" stroke="#087b68" stroke-width="4.1"  stroke-linejoin="round"/>
+<circle cx="100" cy="162.227" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="16" data-rate="52616.4"/>
+<circle cx="209" cy="181.64" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="8" data-rate="46934.5"/>
+<circle cx="318" cy="193.114" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="4" data-rate="43576.3"/>
+<circle cx="427" cy="237.131" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="1" data-rate="30693.3"/>
+<circle cx="536" cy="251.412" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="26513.5"/>
+<path d="M52 468L91 468" fill="none" stroke="#087b68" stroke-width="4" />
+<circle cx="71.5" cy="468" r="5.5" fill="#087b68" stroke="none" stroke-width="1.5" />
+<text x="103" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
+<path d="M100 224.702L209 230.108L318 239.271L427 264.459L536 273.441" fill="none" stroke="#727d90" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
+<circle cx="100" cy="224.702" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="16" data-rate="34331"/>
+<circle cx="209" cy="230.108" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="8" data-rate="32749"/>
+<circle cx="318" cy="239.271" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="4" data-rate="30067"/>
+<circle cx="427" cy="264.459" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="1" data-rate="22695"/>
+<circle cx="536" cy="273.441" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="20066"/>
+<path d="M303 468L342 468" fill="none" stroke="#727d90" stroke-width="4" stroke-dasharray="9 6"/>
+<circle cx="322.5" cy="468" r="5.5" fill="#727d90" stroke="none" stroke-width="1.5" />
+<text x="354" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
+</g>
+<path d="M32 510L568 510" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<g transform="translate(0 510) scale(1)" >
+<text x="45" y="56" font-size="31" fill="#102f35" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Inference</text>
+<g transform="translate(424.348 55)" fill="#087b68" aria-label="+46–53%" ><title>+46–53%</title>
+<g transform="scale(0.01416016 -0.01416016)">
+<path transform="translate(0 0)" d="M548 243V1249H774V243ZM159 640V853H1164V640Z"/>
+<path transform="translate(1245 0)" d="M84 277V490L717 1490H893V1186H786L357 509V497H1241V277ZM793 0V341L798 438V1490H1049V0Z"/>
+<path transform="translate(2490 0)" d="M678 -20Q572 -20 470.5 16.5Q369 53 287.5 136.5Q206 220 158.0 358.5Q110 497 110 702Q110 894 150.5 1043.5Q191 1193 267.5 1297.0Q344 1401 452.0 1455.5Q560 1510 694 1510Q833 1510 941.5 1455.0Q1050 1400 1117.0 1305.0Q1184 1210 1200 1089H938Q917 1175 854.0 1227.0Q791 1279 694 1279Q590 1279 517.5 1218.0Q445 1157 407.5 1043.5Q370 930 370 772H381Q417 837 473.5 883.0Q530 929 601.5 953.5Q673 978 752 978Q883 978 987.5 915.5Q1092 853 1153.0 743.5Q1214 634 1214 492Q1214 346 1147.0 230.0Q1080 114 959.5 47.0Q839 -20 678 -20ZM677 197Q756 197 819.0 235.5Q882 274 918.5 340.0Q955 406 955 487Q955 567 919.5 632.0Q884 697 822.0 735.0Q760 773 680 773Q621 773 570.0 750.5Q519 728 480.5 688.0Q442 648 421.0 596.0Q400 544 400 486Q400 408 436.0 342.0Q472 276 535.0 236.5Q598 197 677 197Z"/>
+<path transform="translate(3735 0)" d="M1024 851V636H0V851Z"/>
+<path transform="translate(4680 0)" d="M648 -20Q502 -20 387.5 34.5Q273 89 206.0 185.0Q139 281 135 404H395Q398 343 433.0 296.5Q468 250 524.0 223.5Q580 197 648 197Q728 197 789.5 233.5Q851 270 886.5 334.5Q922 399 922 483Q922 568 885.5 634.0Q849 700 785.5 737.5Q722 775 640 775Q572 775 507.5 749.5Q443 724 405 683L163 722L241 1490H1103V1266H462L420 870H428Q470 919 545.5 950.5Q621 982 711 982Q812 982 898.0 945.5Q984 909 1047.5 842.5Q1111 776 1146.0 686.0Q1181 596 1181 489Q1181 341 1113.0 226.5Q1045 112 925.0 46.0Q805 -20 648 -20Z"/>
+<path transform="translate(5925 0)" d="M657 -20Q500 -20 378.5 34.0Q257 88 187.0 183.5Q117 279 113 404H382Q386 343 422.5 298.0Q459 253 520.0 228.5Q581 204 657 204Q737 204 798.5 232.0Q860 260 895.5 310.5Q931 361 931 427Q931 495 895.0 547.0Q859 599 792.0 628.5Q725 658 630 658H498V864H630Q708 864 767.0 891.5Q826 919 859.0 968.0Q892 1017 892 1082Q892 1145 863.5 1192.0Q835 1239 782.5 1265.5Q730 1292 660 1292Q591 1292 533.0 1267.5Q475 1243 439.0 1198.0Q403 1153 401 1089H144Q146 1214 215.5 1308.5Q285 1403 401.5 1456.5Q518 1510 662 1510Q811 1510 921.0 1454.0Q1031 1398 1091.5 1304.5Q1152 1211 1152 1098Q1152 972 1078.0 887.0Q1004 802 883 775V763Q987 749 1059.0 701.5Q1131 654 1168.5 580.0Q1206 506 1206 413Q1206 288 1135.0 190.0Q1064 92 940.5 36.0Q817 -20 657 -20Z"/>
+<path transform="translate(7170 0)" d="M515 796Q413 796 343.0 840.0Q273 884 236.5 957.0Q200 1030 200 1116V1194Q200 1281 237.0 1353.5Q274 1426 344.5 1470.0Q415 1514 515 1514Q618 1514 687.5 1470.0Q757 1426 792.5 1353.5Q828 1281 828 1194V1116Q828 1029 792.0 956.0Q756 883 686.5 839.5Q617 796 515 796ZM515 962Q585 962 611.5 1009.5Q638 1057 638 1116V1194Q638 1252 612.5 1300.5Q587 1349 515 1349Q446 1349 418.5 1300.0Q391 1251 391 1194V1116Q391 1057 418.0 1009.5Q445 962 515 962ZM1543 -27Q1441 -27 1370.5 16.5Q1300 60 1264.0 133.0Q1228 206 1228 293V371Q1228 458 1265.0 530.5Q1302 603 1372.0 647.0Q1442 691 1543 691Q1646 691 1715.5 647.0Q1785 603 1820.5 530.5Q1856 458 1856 371V293Q1856 206 1820.0 133.0Q1784 60 1714.0 16.5Q1644 -27 1543 -27ZM1543 139Q1613 139 1639.5 186.5Q1666 234 1666 293V371Q1666 429 1640.5 477.5Q1615 526 1543 526Q1474 526 1446.0 477.0Q1418 428 1418 371V293Q1418 234 1445.5 186.5Q1473 139 1543 139ZM414 0 1438 1490H1633L609 0Z"/>
+</g>
+
+</g>
+<text x="45" y="94" font-size="21" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
+<path d="M82 342L555 342" fill="none" stroke="#496267" stroke-width="1.5" />
+<text x="68" y="349" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
+<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="297.75" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
+<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="246.5" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >120</text>
+<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="195.25" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >180</text>
+<path d="M82 137L555 137" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<text x="68" y="144" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >240</text>
+<text x="100" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
+<text x="209" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
+<text x="318" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
+<text x="427" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
+<text x="536" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
+<text x="318" y="415" font-size="22" fill="#102f35" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
+<path d="M100 160.611L209 181.809L318 202.501L427 217.415L536 250.891" fill="none" stroke="#087b68" stroke-width="4.1"  stroke-linejoin="round"/>
+<circle cx="100" cy="160.611" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="32" data-rate="212357.8"/>
+<circle cx="209" cy="181.809" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="32" data-rate="187540.6"/>
+<circle cx="318" cy="202.501" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="32" data-rate="163315.9"/>
+<circle cx="427" cy="217.415" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="8" data-rate="145855.5"/>
+<circle cx="536" cy="250.891" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="106664.6"/>
+<path d="M52 468L91 468" fill="none" stroke="#087b68" stroke-width="4" />
+<circle cx="71.5" cy="468" r="5.5" fill="#087b68" stroke="none" stroke-width="1.5" />
+<text x="103" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
+<path d="M100 223.064L209 233.977L318 246.551L427 257.566L536 280.491" fill="none" stroke="#727d90" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
+<circle cx="100" cy="223.064" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="32" data-rate="139242"/>
+<circle cx="209" cy="233.977" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="32" data-rate="126466"/>
+<circle cx="318" cy="246.551" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="32" data-rate="111745"/>
+<circle cx="427" cy="257.566" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="8" data-rate="98850"/>
+<circle cx="536" cy="280.491" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="72011"/>
+<path d="M303 468L342 468" fill="none" stroke="#727d90" stroke-width="4" stroke-dasharray="9 6"/>
+<circle cx="322.5" cy="468" r="5.5" fill="#727d90" stroke="none" stroke-width="1.5" />
+<text x="354" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
+</g>
+</svg>

@@ -1,7 +1,7 @@
 # Compute benchmarks
 
-This document reports the compute benchmarks summarized in the manuscript
-(Supplemental Figure 2, Supplemental Figure 3 and Supplemental Table 14).
+This document reports the compute benchmarks for PlantHelixSeek-470M and the
+six benchmarked DNA foundation models.
 All measurements are forward-pass or training throughput measurements on the
 same released PlantHelixSeek-470M weights. No model was retrained for this
 comparison.
@@ -22,9 +22,8 @@ comparison.
 
 The comparison in this section is the basis of the reported **32–53% training**
 and **46–53% inference** throughput gains. The denominator is the
-**parameter-matched dense Transformer-470M** baseline (472M total parameters,
-50 layers, hidden size 768). Transformer-220M (210M total parameters, 50 layers,
-hidden size 512) is a smaller reference and is **not** the denominator.
+**dense Transformer-470M** baseline (50 layers, hidden size 768).
+Transformer-220M is included as a smaller reference.
 
 All three models use single-nucleotide tokenization and a bidirectional masked
 language modeling objective. Batch sizes were matched across models at each
@@ -52,14 +51,14 @@ weights with bf16 autocast.
 | 4,096 | 8 | 176,598 | 98,850 | 145,855.5 | +47.6% |
 | 8,192 | 1 | 119,999 | 72,011 | 106,664.6 | +48.1% |
 
-### Peak memory (GiB)
+### Peak memory (GiB) at batch size 1
 
 | Task | Sequence length | Transformer-220M | Transformer-470M | PlantHelixSeek-470M |
 |---|---|---:|---:|---:|
 | Training | 512 | 3.923 | 8.818 | 6.149 |
 | Training | 1,024 | 4.331 | 8.871 | 6.617 |
 | Training | 2,048 | 5.910 | 11.101 | 8.325 |
-| Training | 4,096 | 9.070 | 15.875 | 12.009 |
+| Training | 4,096 | 9.069 | 15.875 | 12.009 |
 | Training | 8,192 | 15.388 | 25.322 | 19.486 |
 | Inference | 512 | 0.408 | 0.950 | 0.905 |
 | Inference | 1,024 | 0.418 | 0.966 | 0.915 |
@@ -67,22 +66,23 @@ weights with bf16 autocast.
 | Inference | 4,096 | 0.477 | 1.053 | 0.975 |
 | Inference | 8,192 | 0.555 | 1.170 | 1.053 |
 
-The throughput gains correspond to a **24–35% training wall-clock reduction**
-and a **32–34% inference wall-clock reduction**. At 8,192 bp both 470M models
-complete training within the 32-GB device budget; PlantHelixSeek-470M uses
-19.49 GiB versus 25.32 GiB for Transformer-470M and is 32% faster.
+At 8,192 tokens and batch size 1, PlantHelixSeek used 19.49 GiB of peak
+training memory compared with 25.32 GiB for Transformer-470M. Training
+throughput was 32.1% higher.
 
 ## 2. Cross-model inference comparison
 
-This section reports the six-model comparison shown in Supplemental Figure 3.
+This section reports the six-model comparison.
 All models use their released checkpoints and a single-nucleotide tokenizer
-except NT-v2 (6-mer) and DNAMamba2 (BPE). Batch sizes were chosen per sequence
-length as the largest batch size that fits on the 32-GB device for every model.
-NT-v2 is fp32 and does not support 4,096/8,192 tokens.
+except NT-v2 (6-mer) and PlantDNAMamba2 (BPE). Batch sizes were matched at each
+sequence length across the models that fit on the 32-GB GPU.
+NT-v2 ran in fp32 and exceeded the memory budget at 4,096 and 8,192 tokens.
+The same number of input tokens can represent different numbers of nucleotides
+because tokenization varies by model.
 
 ### Throughput (tokens s-1)
 
-| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | DNAMamba2 | PlantGFM |
+| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | PlantDNAMamba2 | PlantGFM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 512 | 32 | 215,139 | 125,698 | 35,954 | 48,343 | 105,013 | 189,487 |
 | 1,024 | 16 | 203,731 | 119,349 | 30,855 | 47,996 | 105,583 | 186,804 |
@@ -92,7 +92,7 @@ NT-v2 is fp32 and does not support 4,096/8,192 tokens.
 
 ### Latency (ms per forward pass)
 
-| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | DNAMamba2 | PlantGFM |
+| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | PlantDNAMamba2 | PlantGFM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 512 | 32 | 76.2 | 130.3 | 455.7 | 338.9 | 156.0 | 86.5 |
 | 1,024 | 16 | 80.4 | 137.3 | 531.0 | 341.4 | 155.2 | 87.7 |
@@ -102,7 +102,7 @@ NT-v2 is fp32 and does not support 4,096/8,192 tokens.
 
 ### Peak device memory (MB)
 
-| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | DNAMamba2 | PlantGFM |
+| Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | PlantDNAMamba2 | PlantGFM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 512 | 32 | 1,234 | 1,439 | 3,497 | 2,103 | 1,446 | 1,397 |
 | 1,024 | 16 | 1,232 | 1,440 | 4,528 | 2,095 | 1,430 | 1,402 |
@@ -111,35 +111,37 @@ NT-v2 is fp32 and does not support 4,096/8,192 tokens.
 | 8,192 | 2 | 1,230 | 1,443 | n/a | 2,088 | 1,417 | 1,471 |
 
 At 8,192 tokens and batch size 2, PlantHelixSeek uses 1,230 MB (1.20 GiB),
-the lowest peak memory among the six models.
+the lowest peak memory among the five models measured at this length.
 
 ## 3. GPU versus HUAWEI Ascend NPU
 
-Forward-only inference of PlantHelixSeek-470M on identical weights
-(Supplemental Table 14). The NPU measurements use the pure-bf16 `AutoModel`
-base encoder with fixed-length, unpadded inputs (no `attention_mask`).
+Both accelerators ran the same PlantHelixSeek-470M weights for forward-only
+inference. The Ascend run used a pure-bf16 `AutoModel` base encoder with
+fixed-length, unpadded inputs and no `attention_mask`. The last column divides
+Ascend throughput by GPU throughput at the same sequence length and batch size.
 
-| Sequence length | Batch | RTX 5090D tokens s-1 | RTX 5090D GiB | Ascend 910B2 tokens s-1 | Ascend 910B2 GiB | NPU/GPU ratio |
+[Download all 15 measurements](benchmark_data/gpu_npu_inference.csv)
+
+| Tokens | Batch | RTX 5090D tokens/s | VRAM (GiB) | Ascend 910B2 tokens/s | HBM (GiB) | NPU/GPU |
 |---:|---:|---:|---:|---:|---:|---:|
-| 512 | 1 | 24,784 | 0.90 | 3,305 | 1.0 | 0.133 |
-| 512 | 2 | 50,233 | 0.91 | 6,619 | 1.0 | 0.132 |
-| 512 | 4 | 97,719 | 0.93 | 12,873 | 1.0 | 0.132 |
-| 1,024 | 1 | 49,807 | 0.91 | 6,762 | 1.0 | 0.136 |
-| 1,024 | 2 | 94,972 | 0.93 | 13,065 | 1.0 | 0.138 |
-| 1,024 | 4 | 158,456 | 0.97 | 23,466 | 1.1 | 0.148 |
-| 2,048 | 1 | 92,266 | 0.93 | 12,859 | 1.0 | 0.139 |
-| 2,048 | 2 | 144,060 | 0.97 | 23,384 | 1.1 | 0.162 |
-| 2,048 | 4 | 165,484 | 1.05 | 32,084 | 1.2 | 0.194 |
-| 4,096 | 1 | 119,804 | 0.97 | 18,160 | 1.2 | 0.152 |
-| 4,096 | 2 | 139,559 | 1.05 | 20,989 | 1.3 | 0.150 |
-| 4,096 | 4 | 152,882 | 1.20 | 27,614 | 1.6 | 0.181 |
-| 8,192 | 1 | 105,656 | 1.04 | 18,081 | 1.4 | 0.171 |
-| 8,192 | 2 | 115,476 | 1.20 | 23,165 | 1.9 | 0.201 |
-| 8,192 | 4 | 114,084 | 1.52 | 26,424 | 2.7 | 0.232 |
+| 512 | 1 | 24,784 | 0.90 | 4,518 | 0.95 | 0.182 |
+| 512 | 2 | 50,233 | 0.91 | 8,846 | 0.97 | 0.176 |
+| 512 | 4 | 97,719 | 0.93 | 17,072 | 0.99 | 0.175 |
+| 1,024 | 1 | 49,807 | 0.91 | 9,060 | 1.00 | 0.182 |
+| 1,024 | 2 | 94,972 | 0.93 | 17,484 | 1.02 | 0.184 |
+| 1,024 | 4 | 158,456 | 0.97 | 28,595 | 1.06 | 0.180 |
+| 2,048 | 1 | 92,266 | 0.93 | 16,311 | 1.02 | 0.177 |
+| 2,048 | 2 | 144,060 | 0.97 | 28,410 | 1.06 | 0.197 |
+| 2,048 | 4 | 165,484 | 1.05 | 37,288 | 1.15 | 0.225 |
+| 4,096 | 1 | 119,804 | 0.97 | 25,277 | 1.10 | 0.211 |
+| 4,096 | 2 | 139,559 | 1.05 | 34,139 | 1.18 | 0.245 |
+| 4,096 | 4 | 152,882 | 1.20 | 37,444 | 1.35 | 0.245 |
+| 8,192 | 1 | 105,656 | 1.04 | 25,712 | 1.18 | 0.243 |
+| 8,192 | 2 | 115,476 | 1.20 | 31,534 | 1.35 | 0.273 |
+| 8,192 | 4 | 114,084 | 1.52 | 31,878 | 1.69 | 0.279 |
 
-Only PlantHelixSeek-470M was measured on the Ascend NPU. The lower NPU
-throughput reflects the older accelerator generation of the Ascend 910B2;
-downstream prediction accuracy is identical across platforms.
+Only PlantHelixSeek-470M was measured on Ascend. The GPU measurements here and
+the architecture comparison in Section 1 come from separate runs.
 
 ## 4. Model inclusion and exclusion
 
@@ -152,7 +154,7 @@ if they have 225–493M parameters and can be executed on a 32-GB consumer GPU:
 - NT-v2-493M (6-mer; fp32)
 - PlantCAD2-Medium (311M published; the bidirectional checkpoint measured here
   contains 621M parameters in total across both strands)
-- DNAMamba2-325M (BPE)
+- PlantDNAMamba2-325M (BPE)
 - PlantGFM-225M
 
 AgroNT (1B, 6-mer, 1,024-token context) and Evo 2 (7B/40B, 1M context) were
@@ -184,7 +186,7 @@ comparison.
 - Raw benchmark records are in [`docs/benchmark_data/`](benchmark_data/):
   `architecture_speed.csv` and `architecture_memory.csv` for Section 1, and
   `cross_model_inference_summary.csv` and `cross_model_training_summary.csv`
-  for Section 2.
+  for Section 2. Section 3 uses `gpu_npu_inference.csv`.
 
 ## References
 

@@ -27,9 +27,9 @@ intergenic regions.
 ## Training data
 
 Gene models from 13 plant species were converted from GFF3 annotations into
-BILOU labels. Training and validation chromosomes were separated at the
-chromosome level. Intergenic windows were down-sampled to approximately 15% of
-the training set. See the manuscript Methods for the gene-filtering criteria.
+BILOU labels. Training and validation sets were split by chromosome.
+After downsampling, intergenic windows made up approximately 20% of the
+training set.
 
 ## Usage
 
