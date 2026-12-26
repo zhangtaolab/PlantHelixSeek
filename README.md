@@ -30,7 +30,9 @@ the mean test scores on the two platforms differed by at most **0.002**.
 <p>
   <a href="picture/PlantHelixSeek-architecture.svg">
     <picture>
+      <source media="(max-width: 680px) and (prefers-reduced-motion: no-preference)" srcset="picture/PlantHelixSeek-encoder-mobile-animated.svg">
       <source media="(max-width: 680px)" srcset="picture/PlantHelixSeek-encoder-mobile.svg">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="picture/PlantHelixSeek-encoder-animated.svg">
       <img width="100%" src="picture/PlantHelixSeek-encoder.svg" alt="HelixSeek has 470M parameters with about 240M active per token. The 39-layer encoder processes up to 8,192 bp and was pretrained on 16.38 billion nucleotides from 53 plant genomes.">
     </picture>
   </a>

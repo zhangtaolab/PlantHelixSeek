@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-labelledby="t desc">
 <title id="t">Training and inference throughput on an NVIDIA RTX 5090D</title>
 <desc id="desc">PlantHelixSeek and the dense Transformer-470M were measured at matched batch sizes for each of five sequence lengths. Gains were 32–53% for training and 46–53% for inference. The y axes use different scales and the lengths double at each step.</desc>
-<style>@media (prefers-color-scheme:dark){[fill="#fafbf8"]{fill:#102229} [stroke="#fafbf8"]{stroke:#102229} [fill="#102f35"]{fill:#edf2e8} [stroke="#102f35"]{stroke:#edf2e8} [fill="#496267"]{fill:#b2c7c5} [stroke="#496267"]{stroke:#b2c7c5} [fill="#d6e0da"]{fill:#31474a} [stroke="#d6e0da"]{stroke:#31474a} [fill="#1b5059"]{fill:#7db9bf} [stroke="#1b5059"]{stroke:#7db9bf} [fill="#30967a"]{fill:#61c6a3} [stroke="#30967a"]{stroke:#61c6a3} [fill="#c68f33"]{fill:#dfb75c} [stroke="#c68f33"]{stroke:#dfb75c} [fill="#996718"]{fill:#edc577} [stroke="#996718"]{stroke:#edc577} [fill="#087b68"]{fill:#58cfad} [stroke="#087b68"]{stroke:#58cfad} [fill="#727d90"]{fill:#abb7c8} [stroke="#727d90"]{stroke:#abb7c8} [fill="#407639"]{fill:#9fc982} [stroke="#407639"]{stroke:#9fc982} [fill="#a34738"]{fill:#f59b8f} [stroke="#a34738"]{stroke:#f59b8f} [fill="#ffffff"]{fill:#102229} [stroke="#ffffff"]{stroke:#102229}}</style>
-<rect width="100%" height="100%" fill="#fafbf8"/>
+<style>@media (prefers-color-scheme:dark){[fill="#f8fafb"]{fill:#0f1c2b} [stroke="#f8fafb"]{stroke:#0f1c2b} [fill="#102c45"]{fill:#ecf3fa} [stroke="#102c45"]{stroke:#ecf3fa} [fill="#495f70"]{fill:#b7c8d9} [stroke="#495f70"]{stroke:#b7c8d9} [fill="#d6e0e6"]{fill:#34495c} [stroke="#d6e0e6"]{stroke:#34495c} [fill="#143f6d"]{fill:#82ade2} [stroke="#143f6d"]{stroke:#82ade2} [fill="#05878d"]{fill:#52c8cc} [stroke="#05878d"]{stroke:#52c8cc} [fill="#57991c"]{fill:#a2d65d} [stroke="#57991c"]{stroke:#a2d65d} [fill="#014592"]{fill:#a7cdf5} [stroke="#014592"]{stroke:#a7cdf5} [fill="#05757b"]{fill:#69d5d4} [stroke="#05757b"]{stroke:#69d5d4} [fill="#6e8092"]{fill:#a2b6ca} [stroke="#6e8092"]{stroke:#a2b6ca} [fill="#407639"]{fill:#9fc982} [stroke="#407639"]{stroke:#9fc982} [fill="#a34738"]{fill:#f59b8f} [stroke="#a34738"]{stroke:#f59b8f} [fill="#ffffff"]{fill:#0f1c2b} [stroke="#ffffff"]{stroke:#0f1c2b}}</style>
+<rect width="100%" height="100%" fill="#f8fafb"/>
 <g transform="translate(0 0) scale(1)" >
-<text x="45" y="56" font-size="31" fill="#102f35" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Training</text>
-<g transform="translate(424.348 55)" fill="#087b68" aria-label="+32–53%" ><title>+32–53%</title>
+<text x="45" y="56" font-size="31" fill="#102c45" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Training</text>
+<g transform="translate(424.348 55)" fill="#05757b" aria-label="+32–53%" ><title>+32–53%</title>
 <g transform="scale(0.01416016 -0.01416016)">
 <path transform="translate(0 0)" d="M548 243V1249H774V243ZM159 640V853H1164V640Z"/>
 <path transform="translate(1245 0)" d="M657 -20Q500 -20 378.5 34.0Q257 88 187.0 183.5Q117 279 113 404H382Q386 343 422.5 298.0Q459 253 520.0 228.5Q581 204 657 204Q737 204 798.5 232.0Q860 260 895.5 310.5Q931 361 931 427Q931 495 895.0 547.0Q859 599 792.0 628.5Q725 658 630 658H498V864H630Q708 864 767.0 891.5Q826 919 859.0 968.0Q892 1017 892 1082Q892 1145 863.5 1192.0Q835 1239 782.5 1265.5Q730 1292 660 1292Q591 1292 533.0 1267.5Q475 1243 439.0 1198.0Q403 1153 401 1089H144Q146 1214 215.5 1308.5Q285 1403 401.5 1456.5Q518 1510 662 1510Q811 1510 921.0 1454.0Q1031 1398 1091.5 1304.5Q1152 1211 1152 1098Q1152 972 1078.0 887.0Q1004 802 883 775V763Q987 749 1059.0 701.5Q1131 654 1168.5 580.0Q1206 506 1206 413Q1206 288 1135.0 190.0Q1064 92 940.5 36.0Q817 -20 657 -20Z"/>
@@ -17,46 +17,46 @@
 </g>
 
 </g>
-<text x="45" y="94" font-size="21" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
-<path d="M82 342L555 342" fill="none" stroke="#496267" stroke-width="1.5" />
-<text x="68" y="349" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
-<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="297.75" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >15</text>
-<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="246.5" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >30</text>
-<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="195.25" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >45</text>
-<path d="M82 137L555 137" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="144" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
-<text x="100" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
-<text x="209" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
-<text x="318" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
-<text x="427" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
-<text x="536" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
-<text x="318" y="415" font-size="22" fill="#102f35" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
-<path d="M100 162.227L209 181.64L318 193.114L427 237.131L536 251.412" fill="none" stroke="#087b68" stroke-width="4.1"  stroke-linejoin="round"/>
-<circle cx="100" cy="162.227" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="16" data-rate="52616.4"/>
-<circle cx="209" cy="181.64" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="8" data-rate="46934.5"/>
-<circle cx="318" cy="193.114" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="4" data-rate="43576.3"/>
-<circle cx="427" cy="237.131" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="1" data-rate="30693.3"/>
-<circle cx="536" cy="251.412" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="26513.5"/>
-<path d="M52 468L91 468" fill="none" stroke="#087b68" stroke-width="4" />
-<circle cx="71.5" cy="468" r="5.5" fill="#087b68" stroke="none" stroke-width="1.5" />
-<text x="103" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
-<path d="M100 224.702L209 230.108L318 239.271L427 264.459L536 273.441" fill="none" stroke="#727d90" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
-<circle cx="100" cy="224.702" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="16" data-rate="34331"/>
-<circle cx="209" cy="230.108" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="8" data-rate="32749"/>
-<circle cx="318" cy="239.271" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="4" data-rate="30067"/>
-<circle cx="427" cy="264.459" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="1" data-rate="22695"/>
-<circle cx="536" cy="273.441" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="20066"/>
-<path d="M303 468L342 468" fill="none" stroke="#727d90" stroke-width="4" stroke-dasharray="9 6"/>
-<circle cx="322.5" cy="468" r="5.5" fill="#727d90" stroke="none" stroke-width="1.5" />
-<text x="354" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
+<text x="45" y="94" font-size="21" fill="#495f70" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
+<path d="M82 342L555 342" fill="none" stroke="#495f70" stroke-width="1.5" />
+<text x="68" y="349" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
+<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="297.75" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >15</text>
+<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="246.5" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >30</text>
+<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="195.25" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >45</text>
+<path d="M82 137L555 137" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="144" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
+<text x="100" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
+<text x="209" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
+<text x="318" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
+<text x="427" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
+<text x="536" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
+<text x="318" y="415" font-size="22" fill="#102c45" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
+<path d="M100 162.227L209 181.64L318 193.114L427 237.131L536 251.412" fill="none" stroke="#05757b" stroke-width="4.1"  stroke-linejoin="round"/>
+<circle cx="100" cy="162.227" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="16" data-rate="52616.4"/>
+<circle cx="209" cy="181.64" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="8" data-rate="46934.5"/>
+<circle cx="318" cy="193.114" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="4" data-rate="43576.3"/>
+<circle cx="427" cy="237.131" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="1" data-rate="30693.3"/>
+<circle cx="536" cy="251.412" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="26513.5"/>
+<path d="M52 468L91 468" fill="none" stroke="#05757b" stroke-width="4" />
+<circle cx="71.5" cy="468" r="5.5" fill="#05757b" stroke="none" stroke-width="1.5" />
+<text x="103" y="475" font-size="21" fill="#102c45" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
+<path d="M100 224.702L209 230.108L318 239.271L427 264.459L536 273.441" fill="none" stroke="#6e8092" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
+<circle cx="100" cy="224.702" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="16" data-rate="34331"/>
+<circle cx="209" cy="230.108" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="8" data-rate="32749"/>
+<circle cx="318" cy="239.271" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="4" data-rate="30067"/>
+<circle cx="427" cy="264.459" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="1" data-rate="22695"/>
+<circle cx="536" cy="273.441" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="20066"/>
+<path d="M303 468L342 468" fill="none" stroke="#6e8092" stroke-width="4" stroke-dasharray="9 6"/>
+<circle cx="322.5" cy="468" r="5.5" fill="#6e8092" stroke="none" stroke-width="1.5" />
+<text x="354" y="475" font-size="21" fill="#102c45" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
 </g>
-<path d="M600 38L600 473" fill="none" stroke="#d6e0da" stroke-width="1.5" />
+<path d="M600 38L600 473" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
 <g transform="translate(600 0) scale(1)" >
-<text x="45" y="56" font-size="31" fill="#102f35" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Inference</text>
-<g transform="translate(424.348 55)" fill="#087b68" aria-label="+46–53%" ><title>+46–53%</title>
+<text x="45" y="56" font-size="31" fill="#102c45" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"  letter-spacing="-0.45">Inference</text>
+<g transform="translate(424.348 55)" fill="#05757b" aria-label="+46–53%" ><title>+46–53%</title>
 <g transform="scale(0.01416016 -0.01416016)">
 <path transform="translate(0 0)" d="M548 243V1249H774V243ZM159 640V853H1164V640Z"/>
 <path transform="translate(1245 0)" d="M84 277V490L717 1490H893V1186H786L357 509V497H1241V277ZM793 0V341L798 438V1490H1049V0Z"/>
@@ -68,40 +68,40 @@
 </g>
 
 </g>
-<text x="45" y="94" font-size="21" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
-<path d="M82 342L555 342" fill="none" stroke="#496267" stroke-width="1.5" />
-<text x="68" y="349" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
-<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="297.75" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
-<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="246.5" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >120</text>
-<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="195.25" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >180</text>
-<path d="M82 137L555 137" fill="none" stroke="#d6e0da" stroke-width="1.5" />
-<text x="68" y="144" font-size="21" fill="#496267" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >240</text>
-<text x="100" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
-<text x="209" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
-<text x="318" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
-<text x="427" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
-<text x="536" y="376" font-size="21" fill="#496267" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
-<text x="318" y="415" font-size="22" fill="#102f35" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
-<path d="M100 160.611L209 181.809L318 202.501L427 217.415L536 250.891" fill="none" stroke="#087b68" stroke-width="4.1"  stroke-linejoin="round"/>
-<circle cx="100" cy="160.611" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="32" data-rate="212357.8"/>
-<circle cx="209" cy="181.809" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="32" data-rate="187540.6"/>
-<circle cx="318" cy="202.501" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="32" data-rate="163315.9"/>
-<circle cx="427" cy="217.415" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="8" data-rate="145855.5"/>
-<circle cx="536" cy="250.891" r="6.8" fill="#087b68" stroke="#fafbf8" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="106664.6"/>
-<path d="M52 468L91 468" fill="none" stroke="#087b68" stroke-width="4" />
-<circle cx="71.5" cy="468" r="5.5" fill="#087b68" stroke="none" stroke-width="1.5" />
-<text x="103" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
-<path d="M100 223.064L209 233.977L318 246.551L427 257.566L536 280.491" fill="none" stroke="#727d90" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
-<circle cx="100" cy="223.064" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="32" data-rate="139242"/>
-<circle cx="209" cy="233.977" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="32" data-rate="126466"/>
-<circle cx="318" cy="246.551" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="32" data-rate="111745"/>
-<circle cx="427" cy="257.566" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="8" data-rate="98850"/>
-<circle cx="536" cy="280.491" r="6.8" fill="#727d90" stroke="#fafbf8" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="72011"/>
-<path d="M303 468L342 468" fill="none" stroke="#727d90" stroke-width="4" stroke-dasharray="9 6"/>
-<circle cx="322.5" cy="468" r="5.5" fill="#727d90" stroke="none" stroke-width="1.5" />
-<text x="354" y="475" font-size="21" fill="#102f35" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
+<text x="45" y="94" font-size="21" fill="#495f70" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Tokens/s (thousands)</text>
+<path d="M82 342L555 342" fill="none" stroke="#495f70" stroke-width="1.5" />
+<text x="68" y="349" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >0</text>
+<path d="M82 290.75L555 290.75" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="297.75" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >60</text>
+<path d="M82 239.5L555 239.5" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="246.5" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >120</text>
+<path d="M82 188.25L555 188.25" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="195.25" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >180</text>
+<path d="M82 137L555 137" fill="none" stroke="#d6e0e6" stroke-width="1.5" />
+<text x="68" y="144" font-size="21" fill="#495f70" text-anchor="end" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >240</text>
+<text x="100" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >512</text>
+<text x="209" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >1,024</text>
+<text x="318" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >2,048</text>
+<text x="427" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >4,096</text>
+<text x="536" y="376" font-size="21" fill="#495f70" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >8,192</text>
+<text x="318" y="415" font-size="22" fill="#102c45" text-anchor="middle" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence length (tokens)</text>
+<path d="M100 160.611L209 181.809L318 202.501L427 217.415L536 250.891" fill="none" stroke="#05757b" stroke-width="4.1"  stroke-linejoin="round"/>
+<circle cx="100" cy="160.611" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="512" data-batch="32" data-rate="212357.8"/>
+<circle cx="209" cy="181.809" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="1024" data-batch="32" data-rate="187540.6"/>
+<circle cx="318" cy="202.501" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="2048" data-batch="32" data-rate="163315.9"/>
+<circle cx="427" cy="217.415" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="4096" data-batch="8" data-rate="145855.5"/>
+<circle cx="536" cy="250.891" r="6.8" fill="#05757b" stroke="#f8fafb" stroke-width="1.6" data-model="PlantHelixSeek-SDPA" data-length="8192" data-batch="1" data-rate="106664.6"/>
+<path d="M52 468L91 468" fill="none" stroke="#05757b" stroke-width="4" />
+<circle cx="71.5" cy="468" r="5.5" fill="#05757b" stroke="none" stroke-width="1.5" />
+<text x="103" y="475" font-size="21" fill="#102c45" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek</text>
+<path d="M100 223.064L209 233.977L318 246.551L427 257.566L536 280.491" fill="none" stroke="#6e8092" stroke-width="4.1" stroke-dasharray="9 6" stroke-linejoin="round"/>
+<circle cx="100" cy="223.064" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="512" data-batch="32" data-rate="139242"/>
+<circle cx="209" cy="233.977" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="1024" data-batch="32" data-rate="126466"/>
+<circle cx="318" cy="246.551" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="2048" data-batch="32" data-rate="111745"/>
+<circle cx="427" cy="257.566" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="4096" data-batch="8" data-rate="98850"/>
+<circle cx="536" cy="280.491" r="6.8" fill="#6e8092" stroke="#f8fafb" stroke-width="1.6" data-model="T-MLM-470M" data-length="8192" data-batch="1" data-rate="72011"/>
+<path d="M303 468L342 468" fill="none" stroke="#6e8092" stroke-width="4" stroke-dasharray="9 6"/>
+<circle cx="322.5" cy="468" r="5.5" fill="#6e8092" stroke="none" stroke-width="1.5" />
+<text x="354" y="475" font-size="21" fill="#102c45" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Transformer-470M</text>
 </g>
 </svg>
