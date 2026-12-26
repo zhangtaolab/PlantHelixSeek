@@ -3,7 +3,7 @@
   <desc id="description">A single-nucleotide masked language model. Each 13-layer unit repeats three Transformer layers and one HelixSeekDelta layer three times, then ends with a HelixSeekMLA layer. Three such units make 39 layers. Transformer layers have dense feed-forward networks. Each Delta and MLA layer uses a sigmoid router to select two of eight experts per token and adds one shared expert. Final RMSNorm and the LM head yield 11 logits at each position.</desc>
   <defs>
     <linearGradient id="header" x2="1" y2=".1">
-      <stop stop-color="#0a2342"/><stop offset=".52" stop-color="#103755"/><stop offset="1" stop-color="#07484b"/>
+      <stop stop-color="#102c45"/><stop offset=".52" stop-color="#123b58"/><stop offset="1" stop-color="#0b4e56"/>
     </linearGradient>
     <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
       <circle cx="3" cy="3" r="1" fill="white" opacity=".12"/>
@@ -17,20 +17,20 @@
   <g id="model">
     <path d="M0 144V22Q0 0 22 0H1538Q1560 0 1560 22V144Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="url(#header)"/>
     <path d="M0 144V22Q0 0 22 0H1538Q1560 0 1560 22V144Z" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="url(#dots)"/>
-    <path d="M51.25 31H92.75" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M57.6 37H86.4" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M66.97 43H77.03" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M62 55H82" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M53.97 61H90.03" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M49.57 67H94.43" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M49.57 73H94.43" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M53.97 79H90.03" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M62 85H82" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M66.97 97H77.03" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M57.6 103H86.4" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M51.25 109H92.75" stroke="#8bc9e0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M98 25C98 45 46 50 46 70S98 95 98 115" stroke="#48dbbd" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M46 25C46 45 98 50 98 70S46 95 46 115" stroke="#8cbfff" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M51.25 31H92.75" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M57.6 37H86.4" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M66.97 43H77.03" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M62 55H82" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M53.97 61H90.03" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M49.57 67H94.43" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M49.57 73H94.43" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M53.97 79H90.03" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M62 85H82" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M66.97 97H77.03" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M57.6 103H86.4" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M51.25 109H92.75" stroke="#52c8cc" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M98 25C98 45 46 50 46 70S98 95 98 115" stroke="#a2d65d" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M46 25C46 45 98 50 98 70S46 95 46 115" stroke="#82ade2" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
     <text x="126" y="69" font-size="52" font-weight="700" fill="white" text-anchor="start" letter-spacing="-1.5">PlantHelixSeek</text>
     <text x="127" y="106" font-size="24" font-weight="400" fill="#c4e1f7" text-anchor="start" letter-spacing="0">Masked DNA language model</text>
     <text x="666" y="69" font-size="44" font-weight="700" fill="#f4fdff" text-anchor="middle" letter-spacing="-1">470M</text>
@@ -41,125 +41,125 @@
     <text x="1166" y="106" font-size="23" font-weight="400" fill="#cee7ed" text-anchor="middle" letter-spacing="0">Context length</text>
     <text x="1410" y="69" font-size="44" font-weight="700" fill="#f4fdff" text-anchor="middle" letter-spacing="-1">39</text>
     <text x="1410" y="106" font-size="23" font-weight="400" fill="#cee7ed" text-anchor="middle" letter-spacing="0">Layers</text>
-    <path d="M541 38V109" stroke="#508194" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M775 38V109" stroke="#508194" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M1028 38V109" stroke="#508194" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <path d="M1304 38V109" stroke="#508194" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M541 38V109" stroke="#527786" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M775 38V109" stroke="#527786" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M1028 38V109" stroke="#527786" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M1304 38V109" stroke="#527786" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
   </g>
   <g id="input">
-    <text x="195" y="205" font-size="29" font-weight="700" fill="#102b43" text-anchor="middle" letter-spacing="0">Token embedding</text>
+    <text x="195" y="205" font-size="29" font-weight="700" fill="#102c45" text-anchor="middle" letter-spacing="0">Token embedding</text>
     <rect x="43" y="232" width="44" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="65.0" y="269" font-size="25" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">A</text>
+    <text x="65.0" y="269" font-size="25" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">A</text>
     <rect x="94" y="232" width="44" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="116.0" y="269" font-size="25" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="145" y="232" width="100" height="58" rx="9" fill="#d7f5ef" stroke="#75c7b3" stroke-width="1.5"/>
-    <text x="195.0" y="269" font-size="23" font-weight="600" fill="#09654e" text-anchor="middle" letter-spacing="0">&lt;mask&gt;</text>
+    <text x="116.0" y="269" font-size="25" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">T</text>
+    <rect x="145" y="232" width="100" height="58" rx="9" fill="#daf3f3" stroke="#83c9ca" stroke-width="1.5"/>
+    <text x="195.0" y="269" font-size="23" font-weight="600" fill="#005c62" text-anchor="middle" letter-spacing="0">&lt;mask&gt;</text>
     <rect x="252" y="232" width="44" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="274.0" y="269" font-size="25" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">G</text>
+    <text x="274.0" y="269" font-size="25" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">G</text>
     <rect x="303" y="232" width="44" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="325.0" y="269" font-size="25" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">C</text>
-    <text x="195" y="332" font-size="23" font-weight="400" fill="#415d72" text-anchor="middle" letter-spacing="0">11-token vocabulary · 512-D</text>
+    <text x="325.0" y="269" font-size="25" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">C</text>
+    <text x="195" y="332" font-size="23" font-weight="400" fill="#495f70" text-anchor="middle" letter-spacing="0">11-token vocabulary · 512-D</text>
     <path d="M361 262H405" stroke="#55738a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
   </g>
   <g id="encoder">
-    <rect x="420" y="168" width="720" height="193" rx="17" fill="#f5f8fc" stroke="#cbdce8" stroke-width="1.5"/>
-    <text x="448" y="207" font-size="29" font-weight="700" fill="#102b43" text-anchor="start" letter-spacing="0">13-layer unit</text>
-    <text x="1111" y="207" font-size="24" font-weight="600" fill="#415d72" text-anchor="end" letter-spacing="0">Repeat 3 times</text>
-    <rect x="449" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="420" y="168" width="720" height="193" rx="17" fill="#f8fafb" stroke="#cbdce8" stroke-width="1.5"/>
+    <text x="448" y="207" font-size="29" font-weight="700" fill="#102c45" text-anchor="start" letter-spacing="0">13-layer unit</text>
+    <text x="1111" y="207" font-size="24" font-weight="600" fill="#495f70" text-anchor="end" letter-spacing="0">Repeat 3 times</text>
+    <rect x="449" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="471" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="499" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="499" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="521" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="549" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="549" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="571" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="599" y="232" width="44" height="58" rx="8" fill="#05745e" stroke="none" stroke-width="1.5"/>
+    <rect x="599" y="232" width="44" height="58" rx="8" fill="#006d73" stroke="none" stroke-width="1.5"/>
     <text x="621" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">Δ</text>
-    <rect x="656" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="656" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="678" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="706" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="706" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="728" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="756" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="756" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="778" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="806" y="232" width="44" height="58" rx="8" fill="#05745e" stroke="none" stroke-width="1.5"/>
+    <rect x="806" y="232" width="44" height="58" rx="8" fill="#006d73" stroke="none" stroke-width="1.5"/>
     <text x="828" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">Δ</text>
-    <rect x="863" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="863" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="885" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="913" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="913" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="935" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="963" y="232" width="44" height="58" rx="8" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="963" y="232" width="44" height="58" rx="8" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="985" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">T</text>
-    <rect x="1013" y="232" width="44" height="58" rx="8" fill="#05745e" stroke="none" stroke-width="1.5"/>
+    <rect x="1013" y="232" width="44" height="58" rx="8" fill="#006d73" stroke="none" stroke-width="1.5"/>
     <text x="1035" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">Δ</text>
-    <rect x="1070" y="232" width="44" height="58" rx="8" fill="#98540b" stroke="none" stroke-width="1.5"/>
+    <rect x="1070" y="232" width="44" height="58" rx="8" fill="#406f14" stroke="none" stroke-width="1.5"/>
     <text x="1092" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">M</text>
-    <text x="780" y="332" font-size="24" font-weight="500" fill="#415d72" text-anchor="middle" letter-spacing="0">3 × (3 Transformer + 1 Delta) + 1 MLA</text>
+    <text x="780" y="332" font-size="24" font-weight="500" fill="#495f70" text-anchor="middle" letter-spacing="0">3 × (3 Transformer + 1 Delta) + 1 MLA</text>
     <path d="M1155 262H1199" stroke="#55738a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
   </g>
   <g id="readout">
-    <text x="1362" y="205" font-size="29" font-weight="700" fill="#102b43" text-anchor="middle" letter-spacing="0">Masked LM output</text>
+    <text x="1362" y="205" font-size="29" font-weight="700" fill="#102c45" text-anchor="middle" letter-spacing="0">Masked LM output</text>
     <rect x="1214" y="232" width="135" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="1281.5" y="269" font-size="23" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">RMSNorm</text>
+    <text x="1281.5" y="269" font-size="23" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">RMSNorm</text>
     <path d="M1358 261H1391" stroke="#55738a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
     <rect x="1400" y="232" width="118" height="58" rx="9" fill="#eef3f8" stroke="#d4e0eb" stroke-width="1.5"/>
-    <text x="1459" y="269" font-size="23" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">LM head</text>
-    <text x="1362" y="332" font-size="23" font-weight="400" fill="#415d72" text-anchor="middle" letter-spacing="0">11 logits per position</text>
+    <text x="1459" y="269" font-size="23" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">LM head</text>
+    <text x="1362" y="332" font-size="23" font-weight="400" fill="#495f70" text-anchor="middle" letter-spacing="0">11 logits per position</text>
   </g>
   <g id="Transformer">
-    <rect x="38" y="388" width="484" height="225" rx="16" fill="#eaf3ff" stroke="#BCD6F6" stroke-width="1.5"/>
-    <rect x="60" y="410" width="45" height="45" rx="9" fill="#245da8" stroke="none" stroke-width="1.5"/>
+    <rect x="38" y="388" width="484" height="225" rx="16" fill="#edf3f9" stroke="#c0d4e7" stroke-width="1.5"/>
+    <rect x="60" y="410" width="45" height="45" rx="9" fill="#143f6d" stroke="none" stroke-width="1.5"/>
     <text x="82.5" y="442" font-size="26" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">T</text>
-    <text x="120" y="443" font-size="30" font-weight="700" fill="#245da8" text-anchor="start" letter-spacing="0">Transformer</text>
-    <text x="496" y="442" font-size="26" font-weight="600" fill="#245da8" text-anchor="end" letter-spacing="0">× 27</text>
-    <text x="63" y="492" font-size="25" font-weight="600" fill="#102b43" text-anchor="start" letter-spacing="0">Global self-attention</text>
-    <text x="63" y="528" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">16 heads × 32 dimensions</text>
-    <text x="63" y="561" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">Bidirectional</text>
-    <path d="M63 577H497" stroke="#BCD6F6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <text x="63" y="602" font-size="21" font-weight="700" fill="#245da8" text-anchor="start" letter-spacing="0">Dense FFN</text>
-    <text x="496" y="602" font-size="21" font-weight="500" fill="#245da8" text-anchor="end" letter-spacing="0">2,048 hidden units</text>
+    <text x="120" y="443" font-size="30" font-weight="700" fill="#143f6d" text-anchor="start" letter-spacing="0">Transformer</text>
+    <text x="496" y="442" font-size="26" font-weight="600" fill="#143f6d" text-anchor="end" letter-spacing="0">× 27</text>
+    <text x="63" y="492" font-size="25" font-weight="600" fill="#102c45" text-anchor="start" letter-spacing="0">Global self-attention</text>
+    <text x="63" y="528" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">16 heads × 32 dimensions</text>
+    <text x="63" y="561" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">Bidirectional</text>
+    <path d="M63 577H497" stroke="#c0d4e7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="63" y="602" font-size="21" font-weight="700" fill="#143f6d" text-anchor="start" letter-spacing="0">Dense FFN</text>
+    <text x="496" y="602" font-size="21" font-weight="500" fill="#143f6d" text-anchor="end" letter-spacing="0">2,048 hidden units</text>
   </g>
   <g id="HelixSeekDelta">
-    <rect x="538" y="388" width="484" height="225" rx="16" fill="#e6f7f0" stroke="#afe4d0" stroke-width="1.5"/>
-    <rect x="560" y="410" width="45" height="45" rx="9" fill="#05745e" stroke="none" stroke-width="1.5"/>
+    <rect x="538" y="388" width="484" height="225" rx="16" fill="#e8f6f6" stroke="#b8dfe0" stroke-width="1.5"/>
+    <rect x="560" y="410" width="45" height="45" rx="9" fill="#006d73" stroke="none" stroke-width="1.5"/>
     <text x="582.5" y="442" font-size="26" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">Δ</text>
-    <text x="620" y="443" font-size="30" font-weight="700" fill="#05745e" text-anchor="start" letter-spacing="0">HelixSeekDelta</text>
-    <text x="996" y="442" font-size="26" font-weight="600" fill="#05745e" text-anchor="end" letter-spacing="0">× 9</text>
-    <text x="563" y="492" font-size="25" font-weight="600" fill="#102b43" text-anchor="start" letter-spacing="0">Kimi Delta Attention</text>
-    <text x="563" y="528" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">8 heads × 64 dimensions</text>
-    <text x="563" y="561" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">Causal Conv1d + gated recurrence</text>
-    <path d="M563 577H997" stroke="#afe4d0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <text x="563" y="602" font-size="21" font-weight="700" fill="#05745e" text-anchor="start" letter-spacing="0">Sparse MoE</text>
-    <text x="996" y="602" font-size="21" font-weight="500" fill="#05745e" text-anchor="end" letter-spacing="0">2 routed + 1 shared</text>
+    <text x="620" y="443" font-size="30" font-weight="700" fill="#006d73" text-anchor="start" letter-spacing="0">HelixSeekDelta</text>
+    <text x="996" y="442" font-size="26" font-weight="600" fill="#006d73" text-anchor="end" letter-spacing="0">× 9</text>
+    <text x="563" y="492" font-size="25" font-weight="600" fill="#102c45" text-anchor="start" letter-spacing="0">Kimi Delta Attention</text>
+    <text x="563" y="528" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">8 heads × 64 dimensions</text>
+    <text x="563" y="561" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">Causal Conv1d + gated recurrence</text>
+    <path d="M563 577H997" stroke="#b8dfe0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="563" y="602" font-size="21" font-weight="700" fill="#006d73" text-anchor="start" letter-spacing="0">Sparse MoE</text>
+    <text x="996" y="602" font-size="21" font-weight="500" fill="#006d73" text-anchor="end" letter-spacing="0">2 routed + 1 shared</text>
   </g>
   <g id="HelixSeekMLA">
-    <rect x="1038" y="388" width="484" height="225" rx="16" fill="#fff4dc" stroke="#f1d49b" stroke-width="1.5"/>
-    <rect x="1060" y="410" width="45" height="45" rx="9" fill="#98540b" stroke="none" stroke-width="1.5"/>
+    <rect x="1038" y="388" width="484" height="225" rx="16" fill="#f0f7e8" stroke="#cbdcb9" stroke-width="1.5"/>
+    <rect x="1060" y="410" width="45" height="45" rx="9" fill="#406f14" stroke="none" stroke-width="1.5"/>
     <text x="1082.5" y="442" font-size="26" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">M</text>
-    <text x="1120" y="443" font-size="30" font-weight="700" fill="#98540b" text-anchor="start" letter-spacing="0">HelixSeekMLA</text>
-    <text x="1496" y="442" font-size="26" font-weight="600" fill="#98540b" text-anchor="end" letter-spacing="0">× 3</text>
-    <text x="1063" y="492" font-size="25" font-weight="600" fill="#102b43" text-anchor="start" letter-spacing="0">Multi-head latent attention</text>
-    <text x="1063" y="528" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">16 heads · 384-dimensional latent</text>
-    <text x="1063" y="561" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">Bidirectional · Q/K 96, V 64 per head</text>
-    <path d="M1063 577H1497" stroke="#f1d49b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <text x="1063" y="602" font-size="21" font-weight="700" fill="#98540b" text-anchor="start" letter-spacing="0">Sparse MoE</text>
-    <text x="1496" y="602" font-size="21" font-weight="500" fill="#98540b" text-anchor="end" letter-spacing="0">2 routed + 1 shared</text>
+    <text x="1120" y="443" font-size="30" font-weight="700" fill="#406f14" text-anchor="start" letter-spacing="0">HelixSeekMLA</text>
+    <text x="1496" y="442" font-size="26" font-weight="600" fill="#406f14" text-anchor="end" letter-spacing="0">× 3</text>
+    <text x="1063" y="492" font-size="25" font-weight="600" fill="#102c45" text-anchor="start" letter-spacing="0">Multi-head latent attention</text>
+    <text x="1063" y="528" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">16 heads · 384-dimensional latent</text>
+    <text x="1063" y="561" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">Bidirectional · Q/K 96, V 64 per head</text>
+    <path d="M1063 577H1497" stroke="#cbdcb9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="1063" y="602" font-size="21" font-weight="700" fill="#406f14" text-anchor="start" letter-spacing="0">Sparse MoE</text>
+    <text x="1496" y="602" font-size="21" font-weight="500" fill="#406f14" text-anchor="end" letter-spacing="0">2 routed + 1 shared</text>
   </g>
   <g id="sparse-ffn">
-    <rect x="38" y="640" width="1484" height="227" rx="16" fill="#f3f7fb" stroke="#d2e2ea" stroke-width="1.5"/>
-    <text x="66" y="696" font-size="31" font-weight="700" fill="#102b43" text-anchor="start" letter-spacing="0">Sparse MoE</text>
-    <text x="66" y="734" font-size="23" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">9 Delta + 3 MLA layers</text>
-    <text x="66" y="786" font-size="22" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">Each expert uses a gated</text>
-    <text x="66" y="816" font-size="22" font-weight="400" fill="#415d72" text-anchor="start" letter-spacing="0">FFN with 2,048 hidden units.</text>
+    <rect x="38" y="640" width="1484" height="227" rx="16" fill="#f8fafb" stroke="#d2e2ea" stroke-width="1.5"/>
+    <text x="66" y="696" font-size="31" font-weight="700" fill="#102c45" text-anchor="start" letter-spacing="0">Sparse MoE</text>
+    <text x="66" y="734" font-size="23" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">9 Delta + 3 MLA layers</text>
+    <text x="66" y="786" font-size="22" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">Each expert uses a gated</text>
+    <text x="66" y="816" font-size="22" font-weight="400" fill="#495f70" text-anchor="start" letter-spacing="0">FFN with 2,048 hidden units.</text>
     <path d="M380 669V838" stroke="#cedde9" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-    <text x="445" y="758" font-size="23" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">Input</text>
+    <text x="445" y="758" font-size="23" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">Input</text>
     <path d="M489 750H511V712H550" stroke="#55738a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
     <path d="M511 750V810H848" stroke="#55738a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
     <circle cx="511" cy="750" r="5" fill="#55738a"/>
     <rect x="560" y="681" width="202" height="62" rx="10" fill="#e4edf9" stroke="#b5cee9" stroke-width="1.5"/>
-    <text x="661" y="720" font-size="23" font-weight="600" fill="#214f8d" text-anchor="middle" letter-spacing="0">Sigmoid router</text>
+    <text x="661" y="720" font-size="23" font-weight="600" fill="#143f6d" text-anchor="middle" letter-spacing="0">Sigmoid router</text>
     <path d="M772 712H818" stroke="#55738a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
-    <text x="1011" y="678" font-size="22" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">Top 2 of 8 · example token</text>
+    <text x="1011" y="678" font-size="22" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">Top 2 of 8 · example token</text>
     <rect x="828" y="692" width="40" height="40" rx="7" fill="#fff" stroke="#b9cedd" stroke-width="1.8"/>
     <text x="848" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">1</text>
-    <rect x="875" y="692" width="40" height="40" rx="7" fill="#087863" stroke="#087863" stroke-width="1.8"/>
+    <rect x="875" y="692" width="40" height="40" rx="7" fill="#04767b" stroke="#04767b" stroke-width="1.8"/>
     <text x="895" y="720" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing="0">2</text>
     <rect x="922" y="692" width="40" height="40" rx="7" fill="#fff" stroke="#b9cedd" stroke-width="1.8"/>
     <text x="942" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">3</text>
@@ -167,21 +167,21 @@
     <text x="989" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">4</text>
     <rect x="1016" y="692" width="40" height="40" rx="7" fill="#fff" stroke="#b9cedd" stroke-width="1.8"/>
     <text x="1036" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">5</text>
-    <rect x="1063" y="692" width="40" height="40" rx="7" fill="#087863" stroke="#087863" stroke-width="1.8"/>
+    <rect x="1063" y="692" width="40" height="40" rx="7" fill="#04767b" stroke="#04767b" stroke-width="1.8"/>
     <text x="1083" y="720" font-size="22" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing="0">6</text>
     <rect x="1110" y="692" width="40" height="40" rx="7" fill="#fff" stroke="#b9cedd" stroke-width="1.8"/>
     <text x="1130" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">7</text>
     <rect x="1157" y="692" width="40" height="40" rx="7" fill="#fff" stroke="#b9cedd" stroke-width="1.8"/>
     <text x="1177" y="720" font-size="22" font-weight="600" fill="#506c81" text-anchor="middle" letter-spacing="0">8</text>
-    <text x="1011" y="762" font-size="21" font-weight="400" fill="#415d72" text-anchor="middle" letter-spacing="0">Normalized weighted sum</text>
-    <rect x="858" y="783" width="306" height="53" rx="10" fill="#d8f1eb" stroke="#9ed4c9" stroke-width="1.5"/>
-    <text x="1011" y="817" font-size="22" font-weight="600" fill="#075f50" text-anchor="middle" letter-spacing="0">Always-on shared expert</text>
+    <text x="1011" y="762" font-size="21" font-weight="400" fill="#495f70" text-anchor="middle" letter-spacing="0">Normalized weighted sum</text>
+    <rect x="858" y="783" width="306" height="53" rx="10" fill="#ddf1f1" stroke="#a2cfd2" stroke-width="1.5"/>
+    <text x="1011" y="817" font-size="22" font-weight="600" fill="#005c62" text-anchor="middle" letter-spacing="0">Always-on shared expert</text>
     <path d="M1205 712H1300V722" stroke="#55738a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
     <path d="M1174 810H1300V778" stroke="#55738a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
-    <circle cx="1300" cy="750" r="22" fill="#102b43"/>
+    <circle cx="1300" cy="750" r="22" fill="#102c45"/>
     <path d="M1290 750H1310M1300 740V760" stroke="white" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
     <path d="M1330 750H1385" stroke="#55738a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#arr)"/>
-    <text x="1447" y="758" font-size="23" font-weight="600" fill="#102b43" text-anchor="middle" letter-spacing="0">Output</text>
+    <text x="1447" y="758" font-size="23" font-weight="600" fill="#102c45" text-anchor="middle" letter-spacing="0">Output</text>
   </g>
   </g>
 </svg>

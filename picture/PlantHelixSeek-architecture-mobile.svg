@@ -3,43 +3,43 @@
   <desc id="desc">470 million parameters, approximately 240 million active per token. The 8192-base encoder has 39 layers in three groups of 13. Each group repeats three Transformer layers followed by one Delta layer three times, then ends with an MLA layer. Delta and MLA use sparse mixtures of experts.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.6">
-      <stop stop-color="#081932"/><stop offset=".55" stop-color="#0A233A"/><stop offset="1" stop-color="#073338"/>
+      <stop stop-color="#0d1a29"/><stop offset=".55" stop-color="#0f1c2b"/><stop offset="1" stop-color="#102d37"/>
     </linearGradient>
     <radialGradient id="halo">
-      <stop stop-color="#2d87dd" stop-opacity=".20"/><stop offset="1" stop-color="#2d87dd" stop-opacity="0"/>
+      <stop stop-color="#174777" stop-opacity=".20"/><stop offset="1" stop-color="#174777" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dots" x="0" y="0" width="17" height="17" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#94D4FA" opacity=".14"/>
+      <circle cx="2" cy="2" r="1" fill="#a5c4d7" opacity=".14"/>
     </pattern>
     <linearGradient id="full-face" x1="0.15" y1="0" x2=".75" y2="1">
-      <stop stop-color="#9AD9FF" stop-opacity=".88"/><stop offset=".44" stop-color="#418FFF" stop-opacity=".82"/><stop offset="1" stop-color="#2A57C9" stop-opacity=".55"/>
+      <stop stop-color="#a7cdf5" stop-opacity=".88"/><stop offset=".44" stop-color="#82ade2" stop-opacity=".82"/><stop offset="1" stop-color="#014592" stop-opacity=".55"/>
     </linearGradient>
     <g id="full">
       <path d="M0 22 39 0 45 3.5 45 89 6 111 0 107.5Z" fill="#062139"/>
-      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#9AD9FF"/>
-      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#418FFF"/>
-      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#full-face)" stroke="#418FFF" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#9AD9FF" stroke-width="1.5"/>
+      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#a7cdf5"/>
+      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#82ade2"/>
+      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#full-face)" stroke="#82ade2" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#a7cdf5" stroke-width="1.5"/>
     </g>
     <linearGradient id="delta-face" x1="0.15" y1="0" x2=".75" y2="1">
-      <stop stop-color="#92FFEF" stop-opacity=".88"/><stop offset=".44" stop-color="#0CDBC7" stop-opacity=".82"/><stop offset="1" stop-color="#008D99" stop-opacity=".55"/>
+      <stop stop-color="#77e1de" stop-opacity=".88"/><stop offset=".44" stop-color="#52c8cc" stop-opacity=".82"/><stop offset="1" stop-color="#05878d" stop-opacity=".55"/>
     </linearGradient>
     <g id="delta">
       <path d="M0 22 39 0 45 3.5 45 89 6 111 0 107.5Z" fill="#062139"/>
-      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#92FFEF"/>
-      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#0CDBC7"/>
-      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#delta-face)" stroke="#0CDBC7" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#92FFEF" stroke-width="1.5"/>
+      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#77e1de"/>
+      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#52c8cc"/>
+      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#delta-face)" stroke="#52c8cc" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#77e1de" stroke-width="1.5"/>
     </g>
     <linearGradient id="mla-face" x1="0.15" y1="0" x2=".75" y2="1">
-      <stop stop-color="#FFE3A0" stop-opacity=".88"/><stop offset=".44" stop-color="#F5BC54" stop-opacity=".82"/><stop offset="1" stop-color="#CE751A" stop-opacity=".55"/>
+      <stop stop-color="#b6e674" stop-opacity=".88"/><stop offset=".44" stop-color="#a2d65d" stop-opacity=".82"/><stop offset="1" stop-color="#57991c" stop-opacity=".55"/>
     </linearGradient>
     <g id="mla">
       <path d="M0 22 39 0 45 3.5 45 89 6 111 0 107.5Z" fill="#062139"/>
-      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#FFE3A0"/>
-      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#F5BC54"/>
-      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#mla-face)" stroke="#F5BC54" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#FFE3A0" stroke-width="1.5"/>
+      <path d="M0 22 39 0 45 3.5 6 25.5Z" fill="#b6e674"/>
+      <path d="M0 22 6 25.5V111L0 107.5Z" fill="#a2d65d"/>
+      <path d="M6 25.5 45 3.5V89L6 111Z" fill="url(#mla-face)" stroke="#a2d65d" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M6 111V25.5L45 3.5" fill="none" stroke="#b6e674" stroke-width="1.5"/>
     </g>
     <g id="layers-1-13">
       <use xlink:href="#full" x="0"/>
@@ -92,30 +92,30 @@
   <ellipse cx="160" cy="398" rx="365" ry="434" fill="url(#halo)"/>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Liberation Sans, sans-serif">
     <text x="174" y="65" text-anchor="middle" fill="#f5fcff" font-size="46" font-weight="650" letter-spacing="-1.4">470M</text>
-    <text x="174" y="99" text-anchor="middle" fill="#bfd6e5" font-size="22" font-weight="400" letter-spacing="0">Total parameters</text>
+    <text x="174" y="99" text-anchor="middle" fill="#b7c8d9" font-size="22" font-weight="400" letter-spacing="0">Total parameters</text>
     <path d="M319 35L319 91" stroke="#94d3ff" stroke-opacity="0.22" stroke-width="1.4"/>
     <text x="466" y="65" text-anchor="middle" fill="#f5fcff" font-size="46" font-weight="650" letter-spacing="-1.4">240M</text>
-    <text x="466" y="99" text-anchor="middle" fill="#bfd6e5" font-size="22" font-weight="400" letter-spacing="0">Active per token</text>
+    <text x="466" y="99" text-anchor="middle" fill="#b7c8d9" font-size="22" font-weight="400" letter-spacing="0">Active per token</text>
     <text x="174" y="167" text-anchor="middle" fill="#f5fcff" font-size="46" font-weight="650" letter-spacing="-1.4">8,192 bp</text>
-    <text x="174" y="201" text-anchor="middle" fill="#bfd6e5" font-size="22" font-weight="400" letter-spacing="0">Context length</text>
+    <text x="174" y="201" text-anchor="middle" fill="#b7c8d9" font-size="22" font-weight="400" letter-spacing="0">Context length</text>
     <path d="M319 137L319 193" stroke="#94d3ff" stroke-opacity="0.22" stroke-width="1.4"/>
     <text x="466" y="167" text-anchor="middle" fill="#f5fcff" font-size="46" font-weight="650" letter-spacing="-1.4">39</text>
-    <text x="466" y="201" text-anchor="middle" fill="#bfd6e5" font-size="22" font-weight="400" letter-spacing="0">Encoder layers</text>
+    <text x="466" y="201" text-anchor="middle" fill="#b7c8d9" font-size="22" font-weight="400" letter-spacing="0">Encoder layers</text>
     <path d="M35 225L605 225" stroke="#94d3ff" stroke-opacity="0.22" stroke-width="1.4"/>
     <use xlink:href="#layers-1-13" transform="translate(30 251) scale(1.16 .8)"/>
-    <text x="521" y="304" text-anchor="middle" fill="#c0dfef" font-size="23" font-weight="500" letter-spacing="0">Layers 1–13</text>
+    <text x="521" y="304" text-anchor="middle" fill="#c5d9e8" font-size="23" font-weight="500" letter-spacing="0">Layers 1–13</text>
     <use xlink:href="#layers-14-26" transform="translate(30 370) scale(1.16 .8)"/>
-    <text x="521" y="423" text-anchor="middle" fill="#c0dfef" font-size="23" font-weight="500" letter-spacing="0">Layers 14–26</text>
+    <text x="521" y="423" text-anchor="middle" fill="#c5d9e8" font-size="23" font-weight="500" letter-spacing="0">Layers 14–26</text>
     <use xlink:href="#layers-27-39" transform="translate(30 489) scale(1.16 .8)"/>
-    <text x="521" y="542" text-anchor="middle" fill="#c0dfef" font-size="23" font-weight="500" letter-spacing="0">Layers 27–39</text>
+    <text x="521" y="542" text-anchor="middle" fill="#c5d9e8" font-size="23" font-weight="500" letter-spacing="0">Layers 27–39</text>
     <path d="M35 601L605 601" stroke="#94d3ff" stroke-opacity="0.22" stroke-width="1.4"/>
-    <rect x="92" y="628" width="15" height="17" rx="3" fill="#418FFF"/>
+    <rect x="92" y="628" width="15" height="17" rx="3" fill="#82ade2"/>
     <text x="134" y="645" text-anchor="middle" fill="#f7fcff" font-size="24" font-weight="650" letter-spacing="0">27</text>
     <text x="121" y="683" text-anchor="middle" fill="#ddebf5" font-size="22" font-weight="500" letter-spacing="0">Transformer</text>
-    <rect x="301" y="628" width="15" height="17" rx="3" fill="#0CDBC7"/>
+    <rect x="301" y="628" width="15" height="17" rx="3" fill="#52c8cc"/>
     <text x="343" y="645" text-anchor="middle" fill="#f7fcff" font-size="24" font-weight="650" letter-spacing="0">9</text>
     <text x="330" y="683" text-anchor="middle" fill="#ddebf5" font-size="22" font-weight="500" letter-spacing="0">Delta + MoE</text>
-    <rect x="496" y="628" width="15" height="17" rx="3" fill="#F5BC54"/>
+    <rect x="496" y="628" width="15" height="17" rx="3" fill="#a2d65d"/>
     <text x="538" y="645" text-anchor="middle" fill="#f7fcff" font-size="24" font-weight="650" letter-spacing="0">3</text>
     <text x="525" y="683" text-anchor="middle" fill="#ddebf5" font-size="22" font-weight="500" letter-spacing="0">MLA + MoE</text>
   </g>
