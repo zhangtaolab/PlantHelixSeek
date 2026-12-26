@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 605" width="600" height="605" role="img" aria-labelledby="t desc">
+<title id="t">From the pretrained encoder to 13 task-specific models</title>
+<desc id="desc">The same PlantHelixSeek encoder supports eight classifiers, three regressors, Anno for gene structure prediction, and CRE for regulatory tracks.</desc>
+<style>@media (prefers-color-scheme:dark){[fill="#fafbf8"]{fill:#102229} [stroke="#fafbf8"]{stroke:#102229} [fill="#102f35"]{fill:#edf2e8} [stroke="#102f35"]{stroke:#edf2e8} [fill="#496267"]{fill:#b2c7c5} [stroke="#496267"]{stroke:#b2c7c5} [fill="#d6e0da"]{fill:#31474a} [stroke="#d6e0da"]{stroke:#31474a} [fill="#1b5059"]{fill:#7db9bf} [stroke="#1b5059"]{stroke:#7db9bf} [fill="#30967a"]{fill:#61c6a3} [stroke="#30967a"]{stroke:#61c6a3} [fill="#c68f33"]{fill:#dfb75c} [stroke="#c68f33"]{stroke:#dfb75c} [fill="#996718"]{fill:#edc577} [stroke="#996718"]{stroke:#edc577} [fill="#087b68"]{fill:#58cfad} [stroke="#087b68"]{stroke:#58cfad} [fill="#727d90"]{fill:#abb7c8} [stroke="#727d90"]{stroke:#abb7c8} [fill="#407639"]{fill:#9fc982} [stroke="#407639"]{stroke:#9fc982} [fill="#a34738"]{fill:#f59b8f} [stroke="#a34738"]{stroke:#f59b8f} [fill="#ffffff"]{fill:#102229} [stroke="#ffffff"]{stroke:#102229}}</style>
+<rect width="100%" height="100%" fill="#fafbf8"/>
+<path d="M180 44L180 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M186 44L186 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M192 44L192 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M198 38L198 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M204 44L204 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M210 44L210 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M216 44L216 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M222 38L222 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M228 44L228 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M234 44L234 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M240 44L240 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M246 38L246 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M252 33L252 71" fill="none" stroke="#c68f33" stroke-width="2.94" />
+<path d="M264 44L264 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M270 44L270 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M276 44L276 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M282 38L282 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M288 44L288 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M294 44L294 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M300 44L300 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M306 38L306 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M312 44L312 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M318 44L318 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M324 44L324 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M330 38L330 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M336 33L336 71" fill="none" stroke="#c68f33" stroke-width="2.94" />
+<path d="M348 44L348 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M354 44L354 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M360 44L360 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M366 38L366 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M372 44L372 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M378 44L378 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M384 44L384 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M390 38L390 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M396 44L396 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M402 44L402 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M408 44L408 60" fill="none" stroke="#1b5059" stroke-width="2.94" />
+<path d="M414 38L414 66" fill="none" stroke="#30967a" stroke-width="2.94" />
+<path d="M420 33L420 71" fill="none" stroke="#c68f33" stroke-width="2.94" />
+<text x="300" y="116" font-size="37" fill="#102f35" text-anchor="middle" font-weight="400" font-family="Georgia, 'Liberation Serif', 'Times New Roman', serif" >PlantHelixSeek</text>
+<path d="M300 135v10q0 12 -12 12H55q-10 0 -10 10V525" fill="none" stroke="#88a7a1" stroke-width="2" />
+<path d="M45 213L77 213" fill="none" stroke="#88a7a1" stroke-width="2" />
+<circle cx="45" cy="213" r="4.2" fill="#087b68" stroke="none" stroke-width="1.5" />
+<g transform="translate(100 213) scale(1)" >
+<path d="M4 -15L40 -15" fill="none" stroke="#1b5059" stroke-width="8" />
+<path d="M4 0L77 0" fill="none" stroke="#30967a" stroke-width="8" />
+<path d="M4 15L25 15" fill="none" stroke="#c68f33" stroke-width="8" />
+</g>
+<text x="209" y="208" font-size="26" fill="#102f35" text-anchor="start" font-weight="600" font-family="Arial, 'Liberation Sans', sans-serif" >8 classifiers</text>
+<text x="209" y="242" font-size="23" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence class probabilities</text>
+<path d="M45 317L77 317" fill="none" stroke="#88a7a1" stroke-width="2" />
+<circle cx="45" cy="317" r="4.2" fill="#087b68" stroke="none" stroke-width="1.5" />
+<g transform="translate(100 317) scale(1)" >
+<path d="M2 0L82 0" fill="none" stroke="#496267" stroke-width="2" />
+<path d="M2 -6L2 6" fill="none" stroke="#496267" stroke-width="2" />
+<path d="M82 -6L82 6" fill="none" stroke="#496267" stroke-width="2" />
+<path d="M2 0L55 0" fill="none" stroke="#087b68" stroke-width="4" />
+<circle cx="55" cy="0" r="8" fill="#30967a" stroke="#fafbf8" stroke-width="2" />
+</g>
+<text x="209" y="312" font-size="26" fill="#102f35" text-anchor="start" font-weight="600" font-family="Arial, 'Liberation Sans', sans-serif" >3 regressors</text>
+<text x="209" y="346" font-size="23" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Sequence-level scores</text>
+<path d="M45 421L77 421" fill="none" stroke="#88a7a1" stroke-width="2" />
+<circle cx="45" cy="421" r="4.2" fill="#087b68" stroke="none" stroke-width="1.5" />
+<g transform="translate(100 421) scale(1)" >
+<path d="M0 0H14L28 -14L43 0H58L66 -10L76 0H85" fill="none" stroke="#1b5059" stroke-width="2.4" />
+<path d="M0 -9h16v18H0ZM40 -11h20v22H40ZM74 -9h11v18H74Z" fill="#30967a" stroke="none" stroke-width="0" />
+</g>
+<text x="209" y="416" font-size="26" fill="#102f35" text-anchor="start" font-weight="600" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek-Anno</text>
+<text x="209" y="450" font-size="23" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Gene structures · GFF3</text>
+<path d="M45 525L77 525" fill="none" stroke="#88a7a1" stroke-width="2" />
+<circle cx="45" cy="525" r="4.2" fill="#087b68" stroke="none" stroke-width="1.5" />
+<g transform="translate(100 525) scale(1)" >
+<path d="M0 13H6L9 10L12 8L15 10L18 7L21 3L24 -6L27 -21L30 -9L33 -16L36 0L39 4L42 1L45 9L51 12L57 10L60 6L63 -3L66 -9L69 1L72 3L75 10L78 8L81 12H85V16H0Z" fill="#30967a" stroke="none" stroke-width="0" />
+<path d="M0 16L85 16" fill="none" stroke="#1b5059" stroke-width="1.5" />
+</g>
+<text x="209" y="520" font-size="26" fill="#102f35" text-anchor="start" font-weight="600" font-family="Arial, 'Liberation Sans', sans-serif" >PlantHelixSeek-CRE</text>
+<text x="209" y="554" font-size="23" fill="#496267" text-anchor="start" font-weight="400" font-family="Arial, 'Liberation Sans', sans-serif" >Regulatory tracks · BigWig, BED</text>
+</svg>

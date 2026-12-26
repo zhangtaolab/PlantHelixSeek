@@ -21,22 +21,23 @@ Fine-tuned checkpoint of [PlantHelixSeek](https://huggingface.co/zhangtaolab/Pla
 - **Label**: 0 = off, 1 = on
 - **Input length**: 500 bp
 - **Dataset**: [cross_species_leaf_on_off_translation](https://huggingface.co/datasets/zhangtaolab/cross_species_leaf_on_off_translation)
+- **Training seed**: 42
 
 ## Dataset and splits
 
 The checkpoint uses the released `train.csv`, `dev.csv` and `test.csv` splits of `cross_species_leaf_on_off_translation` (21,894 / 5,492 / 39,035 sequences). The source of the dataset is described on its dataset card.
 
-## Held-out validation metrics
+## Held-out test metrics
 
-Metrics on the held-out `dev.csv` split (the split used for checkpoint selection).
+Metrics on the held-out `test.csv` split for the released checkpoint, which was fine-tuned with seed 42.
 
 | Metric | Value |
 |---|---:|
-| f1 | 0.810 |
-| AUROC | 0.805 |
-| AUPRC | 0.875 |
-| mcc | 0.439 |
-| accuracy | 0.748 |
+| f1 | 0.625 |
+| AUROC | 0.685 |
+| AUPRC | 0.582 |
+| mcc | 0.260 |
+| accuracy | 0.586 |
 
 ## Usage
 

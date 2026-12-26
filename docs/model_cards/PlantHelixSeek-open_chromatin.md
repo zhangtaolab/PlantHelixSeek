@@ -21,22 +21,23 @@ Fine-tuned checkpoint of [PlantHelixSeek](https://huggingface.co/zhangtaolab/Pla
 - **Label**: 0, 1, 2 (three chromatin classes)
 - **Input length**: up to 3,000 bp
 - **Dataset**: [plant-multi-species-open-chromatin](https://huggingface.co/datasets/zhangtaolab/plant-multi-species-open-chromatin)
+- **Training seed**: 42
 
 ## Dataset and splits
 
 The checkpoint uses the released `train.csv`, `dev.csv` and `test.csv` splits of `plant-multi-species-open-chromatin` (118,800 / 14,850 / 14,850 sequences). The source of the dataset is described on its dataset card.
 
-## Held-out validation metrics
+## Held-out test metrics
 
-Metrics on the held-out `dev.csv` split (the split used for checkpoint selection).
+Metrics on the held-out `test.csv` split for the released checkpoint, which was fine-tuned with seed 42.
 
 | Metric | Value |
 |---|---:|
-| f1 | 0.663 |
-| AUROC | 0.835 |
-| AUPRC | 0.740 |
-| mcc | 0.493 |
-| accuracy | 0.661 |
+| f1 | 0.673 |
+| AUROC | 0.850 |
+| AUPRC | 0.763 |
+| mcc | 0.511 |
+| accuracy | 0.673 |
 
 ## Usage
 

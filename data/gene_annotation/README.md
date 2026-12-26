@@ -9,7 +9,8 @@ tags:
 
 This directory contains example input for the `PlantHelixSeek-Anno` pipeline.
 
-13 training species and 7 benchmark species; see Supplemental Tables 5 and 9 and Figure 4.
+The annotation study used 13 training species and 7 benchmark species.
+See the [Anno model card](../../docs/model_cards/PlantHelixSeek-Anno.md).
 
 The full training and benchmark data are distributed through the PlantHelixSeek
 collection on Hugging Face (https://huggingface.co/collections/zhangtaolab/planthelixseek)

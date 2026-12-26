@@ -9,7 +9,9 @@ tags:
 
 This directory contains example input for the `PlantHelixSeek-CRE` pipeline.
 
-Open-chromatin peaks from 16 plant species in PlantCADB at a 1:2 positive-to-negative ratio; see Figure 5 and Supplemental Tables 11-13.
+The training data cover 16 plant species in PlantCADB. After filtering, there
+were 893,337 positive and 1,610,585 background windows, a ratio of 1 to 1.80.
+See the [CRE model card](../../docs/model_cards/PlantHelixSeek-CRE.md).
 
 The full training and benchmark data are distributed through the PlantHelixSeek
 collection on Hugging Face (https://huggingface.co/collections/zhangtaolab/planthelixseek)

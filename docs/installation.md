@@ -14,7 +14,7 @@ cd PlantHelixSeek
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Create environment
-uv venv --python 3.12 .venv
+uv venv --seed --python 3.12 .venv
 source .venv/bin/activate
 ```
 
@@ -25,7 +25,6 @@ source .venv/bin/activate
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 ```
-
 
 ### Huawei Ascend NPU
 
@@ -40,8 +39,9 @@ pip install torch==2.9.0 torch-npu==2.9.0.post2
 pip install triton-ascend==3.2.1 --extra-index-url=https://triton-ascend.osinfra.cn/pypi/simple pybind11
 ```
 
-
 ### CPU only
+
+Use the CPU for debugging. The KDA layers fall back to slow PyTorch operations.
 
 ```bash
 pip install torch
@@ -88,7 +88,7 @@ pip install -e .
 ### Optional: Flash Attention (NVIDIA GPU only)
 
 ```bash
-pip install flash-attn>=2.0.0
+pip install "flash-attn>=2.0.0"
 ```
 
 `flash-linear-attention` is already included in `requirements.txt`.
@@ -103,19 +103,24 @@ pip install flash-attn>=2.0.0
 pip install flash-linear-attention==0.5.1 fla-core==0.5.1
 ```
 
-
 ## 5. Download model weights
 
 ```bash
 # Option A: huggingface-cli
 huggingface-cli download zhangtaolab/PlantHelixSeek --local-dir ./models/PlantHelixSeek
 
-# Option B: git lfs
+# Option B: ModelScope
+modelscope download --model zhangtaolab/PlantHelixSeek --local_dir ./models/PlantHelixSeek
+
+# Option C: git lfs
 git lfs install
 git clone https://huggingface.co/zhangtaolab/PlantHelixSeek ./models/PlantHelixSeek
 ```
 
 > Users in China can set the mirror: `export HF_ENDPOINT=https://hf-mirror.com`
+
+On Apple Silicon, apply the KDA fix from the [MPS instructions](#apple-silicon-macos-mps)
+after downloading and before verifying the checkpoint.
 
 ## 6. Verify installation
 
@@ -124,3 +129,6 @@ python scripts/huggingface/verify_install.py --model_path models/PlantHelixSeek 
 ```
 
 On Apple Silicon use `--device mps`. You should see ✓ for all checks.
+
+On Ascend, the first inference call may take a few minutes to compile the
+Triton kernels. See [runtime options and examples](usage.md).
