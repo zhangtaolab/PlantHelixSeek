@@ -25,8 +25,9 @@ for sequence-based prediction of cis-regulatory elements (CREs).
 ## Training data
 
 Positive sequences were open-chromatin regions from 16 plant species in
-PlantCADB (Ding et al., 2023). Negative sequences were randomly sampled
-genomic regions at a 1:2 positive-to-negative ratio. Genome-wide prediction and
+PlantCADB (Ding et al., 2023). Sampling targeted two background windows
+per positive window. After filtering, the dataset contained 893,337 positive
+and 1,610,585 background windows (1.80 background windows per positive). Genome-wide prediction and
 peak calling were performed with the pipeline in
 [`scripts/cis_regulatory/`](https://github.com/zhangtaolab/PlantHelixSeek/tree/dev/scripts/cis_regulatory).
 
