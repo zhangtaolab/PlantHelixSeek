@@ -309,14 +309,13 @@ Choose a checkpoint for sequence classification, regression or
 ### Sequence classification and regression
 
 We evaluated 11 models on 11 tasks across [nine dataset collections](docs/finetune_datasets.md#dataset-catalog).
-PlantHelixSeek ranked **first on seven tasks** and **in the top three on all 11**,
-based on the unrounded NVIDIA mean test scores in Supplemental Table 18.
+PlantHelixSeek ranked **first on seven tasks** and **in the top three on all 11**.
+Rankings use the unrounded mean test scores on NVIDIA GPUs.
 
-The table compares **NVIDIA GPU** and **Huawei Ascend NPU** test scores
-averaged over three fine-tuning runs (seeds 42, 43 and 44), as reported in
-Figure 3 and Supplemental Figure 14.
+The **NVIDIA GPU** and **Huawei Ascend NPU** columns show mean test scores
+over three fine-tuning runs per platform (seeds 42, 43 and 44).
 The [released checkpoints](docs/finetune_datasets.md#test-results) on Hugging Face (HF)
-and ModelScope (MS) use seed 42. Each task links to its model card and individual score.
+and ModelScope (MS) use seed 42. Select a task to see its model card and seed-42 score.
 
 | Task and metric | GPU | NPU | Weights |
 |---|---:|---:|---|

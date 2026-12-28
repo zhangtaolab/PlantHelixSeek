@@ -3,7 +3,10 @@
 Version-controlled copies of the Hugging Face dataset cards. The same content is
 published on the Hugging Face and ModelScope dataset repositories.
 
-## Fine-tuning datasets
+## Sequence classification and regression
+
+Each card lists the dataset source, column definitions, fixed train/dev/test
+split sizes and license.
 
 - [plant-multi-species-core-promoters](plant-multi-species-core-promoters.md)
 - [plant-multi-species-lncRNAs](plant-multi-species-lncRNAs.md)
@@ -15,11 +18,9 @@ published on the Hugging Face and ModelScope dataset repositories.
 - [cross_species_leaf_on_off_translation](cross_species_leaf_on_off_translation.md)
 - [cross_species_leaf_absolute_translation](cross_species_leaf_absolute_translation.md)
 
-## Paper-specific data
+## Genome-wide applications
+
+Each card describes the file format, columns, split sizes and license.
 
 - [PlantHelixSeek-Anno data](PlantHelixSeek-Anno_data.md)
 - [PlantHelixSeek-CRE data](PlantHelixSeek-CRE_data.md)
-
-The nine fine-tuning dataset cards list the source publication, the column
-definitions, the fixed train/dev/test split sizes and the license. The two
-paper-specific cards list the format, columns, split sizes and the license.

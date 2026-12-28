@@ -308,5 +308,5 @@ python scripts/huggingface/predict.py \
 
 ## Citation
 
-If you use these datasets or checkpoints, cite the PlantHelixSeek manuscript
-and the original dataset publications listed in each dataset section above.
+If you use these datasets or checkpoints, cite [PlantHelixSeek](../README.md#citation)
+and the original sources listed in the [dataset catalog](#dataset-catalog).

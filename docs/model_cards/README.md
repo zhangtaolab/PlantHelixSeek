@@ -5,9 +5,15 @@ published on the Hugging Face and ModelScope model repositories.
 
 ## Base model
 
+The base model card covers the architecture, training data and validation results.
+
 - [PlantHelixSeek](PlantHelixSeek.md)
 
-## Fine-tuned checkpoints
+## Sequence classification and regression
+
+Each card reports the held-out test score for the released checkpoint (seed 42).
+The [benchmark summary](../finetune_datasets.md#test-results) also reports
+the mean and standard deviation across seeds 42, 43 and 44.
 
 - [core_promoter](PlantHelixSeek-core_promoter.md)
 - [lncRNA](PlantHelixSeek-lncRNA.md)
@@ -21,12 +27,7 @@ published on the Hugging Face and ModelScope model repositories.
 - [terminator_strength](PlantHelixSeek-terminator_strength.md)
 - [translation_absolute](PlantHelixSeek-translation_absolute.md)
 
-## Paper-specific checkpoints
+## Genome-wide applications
 
 - [PlantHelixSeek-Anno](PlantHelixSeek-Anno.md)
 - [PlantHelixSeek-CRE](PlantHelixSeek-CRE.md)
-
-The eleven sequence task cards report held-out test scores for the released
-checkpoints (seed 42). The [benchmark summary](../finetune_datasets.md#test-results)
-also reports the mean and standard deviation across seeds 42, 43 and 44.
-The base model card covers the architecture, training data and validation results.
