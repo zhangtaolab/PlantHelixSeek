@@ -162,8 +162,11 @@ comparison and the GPU/NPU measurements above come from separate runs.
 
 This separate benchmark reports tokens per second at a shared batch size
 for each input length on the RTX 5090D. Tokenizers differ across models,
-so a token can cover different numbers of bases. NT-v2 ran in FP32 and
-exceeded the 32 GB memory budget at the two longest lengths.
+so a token can cover different numbers of bases.
+
+NT-v2 ran in FP32. Inputs of 4,096 and 8,192 tokens exceed both the model’s
+configured position limit (2,050) and the tokenizer’s input limit (2,048),
+so the benchmark skipped them (`n/a`).
 
 | Sequence length | Batch size | PlantHelixSeek | GENERanno | NT-v2 | PlantCAD2 | PlantDNAMamba2 | PlantGFM |
 |---:|---:|---:|---:|---:|---:|---:|---:|
