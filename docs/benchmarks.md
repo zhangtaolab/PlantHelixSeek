@@ -72,13 +72,16 @@ throughput was 32.1% higher.
 
 ## 2. Cross-model inference comparison
 
-This section reports the six-model comparison.
-All models use their released checkpoints and a single-nucleotide tokenizer
-except NT-v2 (6-mer) and PlantDNAMamba2 (BPE). Batch sizes were matched at each
-sequence length across the models that fit on the 32-GB GPU.
-NT-v2 ran in fp32 and exceeded the memory budget at 4,096 and 8,192 tokens.
-The same number of input tokens can represent different numbers of nucleotides
-because tokenization varies by model.
+All six models used their released checkpoints. NT-v2 uses 6-mers,
+PlantDNAMamba2 uses BPE, and the other four models use single nucleotides.
+Equal token counts can therefore represent different numbers of bases.
+At each input length, we used the same batch size for all models tested.
+
+NT-v2 ran in FP32. Its [model configuration](https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species/blob/main/config.json)
+sets `max_position_embeddings` to 2,050. The benchmark used the
+[tokenizer’s input limit](https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species/blob/main/tokenizer_config.json)
+of 2,048 tokens and skipped the 4,096- and 8,192-token inputs before the
+forward pass. The three tables mark these unmeasured cases as `n/a`.
 
 ### Throughput (tokens s-1)
 
