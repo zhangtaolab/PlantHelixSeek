@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the 4-class reading-frame head used by the HMM decoder.
+"""Train the 4-class reading-frame head used by the splice graph decoder.
 
 The encoder is frozen: per-base frame labels (0 = non-CDS, 1/2/3 = codon
 position) are derived from a reference annotation, hidden states are cached at a

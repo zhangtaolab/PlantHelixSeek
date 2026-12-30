@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build empirical plant exon/intron length priors for the HMM decoder.
+"""Build empirical plant exon/intron length priors for the splice graph decoder.
 
 Counts exon and intron lengths from reference GFF3 files (longest transcript per
 gene) and stores peak-normalised log-densities indexed by length, floored at
-log(1e-6). The output is consumed by decode_hmm.py.
+log(1e-6). The splice graph decoder reads the resulting arrays.
 """
 from __future__ import annotations
 
