@@ -30,6 +30,7 @@ from pathlib import Path
 
 import numpy as np
 from Bio import SeqIO
+from pandas import DataFrame
 
 from viterbi_utils import (
     viterbi_decode,
@@ -197,12 +198,11 @@ def decode_viterbi(
 
 def _merge_adjacent_cds_viterbi(
     genes: list[Gene],
-    intervals: pd.DataFrame,
+    intervals: DataFrame,
     probs: np.ndarray,
     min_cds_run: int,
 ) -> list[Gene]:
     """Merge adjacent CDS intervals connected by intron labels."""
-    import pandas as pd
     if len(genes) <= 1:
         return genes
 
@@ -1103,9 +1103,6 @@ def snap_splice_sites(gene: Gene, seq: str, window: int = 3) -> Gene:
                 if 0 <= pos and pos + 2 <= seq_len:
                     if seq[pos : pos + 2] == "GT":
                         # Check shift preserves frame
-                        total_shift = sum(
-                            e.end - e.start for e in exs[: i + 1]
-                        ) + shift
                         if shift == 0 or abs(shift) % 3 == 0:
                             best_donor_shift = shift
                             break
@@ -1232,11 +1229,15 @@ def _donor_info(seq, left_end, right_start, strand):
     pd = seq[left_end:left_end + 2]
     pa = seq[right_start - 2:right_start]
     if strand == "+":
-        if pd == "GT": return True, True
-        if pd == "GC": return True, False
+        if pd == "GT":
+            return True, True
+        if pd == "GC":
+            return True, False
         return False, False
-    if pa == "AC": return True, True
-    if pa == "GC": return True, False
+    if pa == "AC":
+        return True, True
+    if pa == "GC":
+        return True, False
     return False, False
 
 
@@ -1578,7 +1579,8 @@ def evaluate_genes(
             s, e = int(p[3]), int(p[4])
             if e <= rstart or s > rend:
                 continue
-            s = max(s, rstart + 1); e = min(e, rend)
+            s = max(s, rstart + 1)
+            e = min(e, rend)
             ref_cds.setdefault(p[6], set()).update(range(s - 1, e))
 
     pred_cds: dict[str, set[int]] = {}
@@ -1936,6 +1938,8 @@ def merge_species_gff3(npz_dir, species_prefix, predictor_tag, source):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--npz-dir", type=Path, required=True)
+    ap.add_argument("--match-fasta", action="store_true",
+                    help="Require one matching NPZ per FASTA record and ignore other files")
     ap.add_argument("--genome-fasta", type=Path, required=True)
     ap.add_argument("--reference-gff3", type=Path, default=None)
     ap.add_argument("--workers", type=int, default=1)
@@ -1983,10 +1987,26 @@ def main():
                    help="Output directory for per-chromosome GFF3 (default: npz-dir)")
     a = ap.parse_args()
 
-    npz_files = sorted(a.npz_dir.glob("*.npz"))
+    if a.match_fasta:
+        from annotation_io import check_metadata, read_fasta as records
+
+        npz_files = []
+        for name, seq in records(a.genome_fasta):
+            path = a.npz_dir / f"{name}.npz"
+            if not path.is_file():
+                ap.error(f"Missing probabilities for {name}: {path}")
+            with np.load(path, allow_pickle=False) as data:
+                if not {"fwd_probabilities", "rev_probabilities"}.issubset(data.files):
+                    ap.error(f"{path} does not contain BILUO probabilities")
+                try:
+                    check_metadata(data, path, name, seq, 4096, "center")
+                except ValueError as exc:
+                    ap.error(str(exc))
+            npz_files.append(path)
+    else:
+        npz_files = sorted(a.npz_dir.glob("*.npz"))
     if not npz_files:
-        logger.error("No NPZ files found in %s", a.npz_dir)
-        return
+        ap.error(f"No NPZ files found in {a.npz_dir}")
 
     ref_str = str(a.reference_gff3) if a.reference_gff3 else ""
     tasks = [
@@ -2030,6 +2050,9 @@ def main():
             logger.info("  %s: SKIPPED", name)
         else:
             logger.error("  %s: %s", name, status)
+
+    if any(status not in ("OK", "SKIP") for _, _, status, _ in results):
+        raise SystemExit("Failed to decode one or more chromosomes")
 
     if all_evals:
         avg = {

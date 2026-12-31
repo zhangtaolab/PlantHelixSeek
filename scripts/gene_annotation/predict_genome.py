@@ -3,12 +3,14 @@
 
 One script for every inference mode:
 
-  --stitch avg      overlap-averaged probabilities (default; best quality)
+  --stitch avg      overlap-averaged probabilities (default, stride 4096)
   --stitch center   center-slice, no averaging (fast)
 
-  --emit new        probs17 + phase                     -> decode_hmm.py
+  --emit new        probs17 + phase                     -> splice graph decoder
   --emit repo       17-class probabilities + predictions -> pred_to_gff3.py
-  --emit both       both of the above (default)
+  --emit both       explicitly request both formats
+
+The default export matches the stitch mode (avg: new, center: repo).
 
 Runs single-process, sharded (--shard-id/--num-shards), or multi-GPU/NPU via
 torchrun (one process per device, chromosomes round-robin). Optional CRF
@@ -17,60 +19,58 @@ torchrun (one process per device, chromosomes round-robin). Optional CRF
 Each contig -> <output-dir>[/<species>]/<contig>.npz. Existing outputs are
 skipped with --skip-existing.
 """
+
 from __future__ import annotations
 
 import argparse
-import gzip
 import logging
 import os
-import sys
+import re
 import time
 from datetime import timedelta
+from functools import partial
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.distributed as dist
-from Bio import SeqIO
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _model_io import (DEFAULT_MODEL_DIR, NUM_LABELS, NUM_PHASE,  # noqa: E402
-                       build_inference_model, load_phase_head, load_tokenizer)
+if __package__:
+    from . import _model_io
+    from .annotation_io import read_fasta, save_probabilities
+else:
+    import _model_io
+    from annotation_io import read_fasta, save_probabilities
 
 try:
     import torch_npu  # noqa: F401
+
     _HAS_TORCH_NPU = True
 except ImportError:
     _HAS_TORCH_NPU = False
 
-from train_token_cls import GeneStructureCRF  # noqa: E402
+DTYPES = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}
 
 WINDOW_SIZE_DEFAULT = 8192
 WINDOW_STEP_DEFAULT = 4096
 MODEL_INPUT_LENGTH = WINDOW_SIZE_DEFAULT + 2
 COMPLEMENT_MAP = str.maketrans("ACGTacgt", "TGCAtgca")
-_B_SWAP_L = np.array(
-    [0, 3, 2, 1, 4, 7, 6, 5, 8, 11, 10, 9, 12, 15, 14, 13, 16], dtype=np.int32)
+_B_SWAP_L = np.array([0, 3, 2, 1, 4, 7, 6, 5, 8, 11, 10, 9, 12, 15, 14, 13, 16], dtype=np.int32)
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] [Rank %(rank)d] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
-_old_factory = logging.getLogRecordFactory()
-
-
-def _record_factory(*args, **kwargs):
-    record = _old_factory(*args, **kwargs)
-    record.rank = getattr(_record_factory, "_rank", 0)
-    return record
-
-
-logging.setLogRecordFactory(_record_factory)
 logger = logging.getLogger(__name__)
 
 
-def setup_distributed() -> tuple[int, int, torch.device]:
+def select_device(requested=None):
+    if requested:
+        return torch.device(requested)
+    if torch.cuda.is_available():
+        return torch.device("cuda:0")
+    if _HAS_TORCH_NPU and torch.npu.is_available():
+        return torch.device("npu:0")
+    return torch.device("cpu")
+
+
+def setup_distributed(requested=None) -> tuple[int, int, torch.device]:
     if "RANK" in os.environ and "WORLD_SIZE" in os.environ:
         rank = int(os.environ["RANK"])
         world_size = int(os.environ["WORLD_SIZE"])
@@ -90,18 +90,13 @@ def setup_distributed() -> tuple[int, int, torch.device]:
             device = torch.device(f"npu:{local_rank}")
         else:
             device = torch.device("cpu")
-        logger.info("Distributed: rank=%d/%d device=%s backend=%s",
-                    rank, world_size, device, backend)
+        logger.info(
+            "Distributed: rank=%d/%d device=%s backend=%s", rank, world_size, device, backend
+        )
     else:
         rank, world_size = 0, 1
-        if torch.cuda.is_available():
-            device = torch.device("cuda:0")
-        elif _HAS_TORCH_NPU and torch.npu.is_available():
-            device = torch.device("npu:0")
-        else:
-            device = torch.device("cpu")
+        device = select_device(requested)
         logger.info("Single-process: device=%s", device)
-    _record_factory._rank = rank
     return rank, world_size, device
 
 
@@ -115,81 +110,100 @@ def revcomp(seq: str) -> str:
     return seq.translate(COMPLEMENT_MAP)[::-1]
 
 
-def read_fasta(path: Path) -> dict[str, str]:
-    opener = gzip.open if str(path).endswith(".gz") else open
-    sequences: dict[str, str] = {}
-    with opener(path, "rt") as handle:
-        for record in SeqIO.parse(handle, "fasta"):
-            sequences[record.id] = str(record.seq).upper()
-    return sequences
-
-
 def window_starts(length: int, window: int, stride: int) -> list[int]:
-    if length <= window:
-        return [0]
-    starts = list(range(0, length - window + 1, stride))
-    if starts[-1] + window < length:
-        starts.append(length - window)
-    return starts
+    """Anchor the last window at the end, even for an unequal final step."""
+    if length < 1 or not 0 < stride <= window:
+        raise ValueError("Expected a nonempty sequence and 0 < stride <= window")
+    last = max(length - window, 0)
+    return [*range(0, last, stride), last]
 
 
-@torch.no_grad()
-def _infer_batch(model, tokenizer, seqs, device, has_phase, amp_dtype):
-    enc = tokenizer(seqs, return_tensors="pt", truncation=True,
-                    padding="max_length", max_length=MODEL_INPUT_LENGTH)
-    ids = enc["input_ids"].to(device)
-    mask = enc["attention_mask"].to(device)
-    with torch.autocast(device_type=device.type, dtype=amp_dtype,
-                        enabled=amp_dtype is not None):
-        logits, phase_logits = model(input_ids=ids, attention_mask=mask)
-    probs = logits[:, 1:MODEL_INPUT_LENGTH - 1, :].float().softmax(-1).cpu().numpy()
-    if phase_logits is None:
-        phase = np.full(probs.shape[:-1] + (NUM_PHASE,), 0.25, dtype=np.float32)
-    else:
-        phase = phase_logits[:, 1:MODEL_INPUT_LENGTH - 1, :].float().softmax(
-            -1).cpu().numpy()
-    return probs, phase
+class AveragedPredictor:
+    """Average overlapping windows and keep both heads in genomic order."""
 
+    def __init__(self, model, tokenizer, device, dtype, batch_size, stride):
+        self.model = model
+        self.device = device
+        self.dtype = dtype
+        self.batch_size = batch_size
+        self.stride = stride
+        self.vocab = np.full(256, tokenizer.convert_tokens_to_ids("N"), dtype=np.int64)
+        for base in "ATCGN":
+            self.vocab[ord(base)] = tokenizer.convert_tokens_to_ids(base)
+        self.cls, self.eos = tokenizer.cls_token_id, tokenizer.eos_token_id
+        if tokenizer("ATCGN")["input_ids"] != [self.cls, *self._encode("ATCGN"), self.eos]:
+            raise ValueError("Expected the PlantHelixSeek-Anno nucleotide tokenizer")
 
-def predict_contig(model, tokenizer, seq, device, has_phase, stride,
-                   batch_size, amp_dtype, tag):
-    length = len(seq)
-    probs = np.zeros((length, NUM_LABELS), dtype=np.float32)
-    phase = np.zeros((length, NUM_PHASE), dtype=np.float32) if has_phase else None
-    weight = np.zeros(length, dtype=np.float32)
-    starts = window_starts(length, WINDOW_SIZE_DEFAULT, stride)
+    def _encode(self, seq):
+        return self.vocab[np.frombuffer(seq.encode("ascii"), dtype=np.uint8)]
 
-    t0 = time.time()
-    for bi in range(0, len(starts), batch_size):
-        chunk = starts[bi:bi + batch_size]
-        seqs = []
-        for s in chunk:
-            sub = seq[s:s + WINDOW_SIZE_DEFAULT]
-            if len(sub) < WINDOW_SIZE_DEFAULT:
-                sub = sub + "N" * (WINDOW_SIZE_DEFAULT - len(sub))
-            seqs.append(revcomp(sub) if tag == "rev" else sub)
-        p17, ph = _infer_batch(model, tokenizer, seqs, device, has_phase, amp_dtype)
-        for j, s in enumerate(chunk):
-            hi = min(length - s, WINDOW_SIZE_DEFAULT)
-            if tag == "rev":
-                probs[s:s + hi] += p17[j, :hi][::-1]
+    @torch.inference_mode()
+    def _strand(self, seq, offsets, reverse):
+        width = WINDOW_SIZE_DEFAULT
+        total = np.zeros((len(seq), _model_io.NUM_LABELS + _model_io.NUM_PHASE), dtype=np.float32)
+        counts = np.zeros((len(seq), 1), dtype=np.float32)
+        started = last_report = time.monotonic()
+        use_amp = self.device.type == "cuda" and self.dtype != torch.float32
+        with torch.autocast(self.device.type, dtype=self.dtype, enabled=use_amp):
+            for i in range(0, len(offsets), self.batch_size):
+                starts = offsets[i : i + self.batch_size]
+                tokens = np.empty((len(starts), MODEL_INPUT_LENGTH), dtype=np.int64)
+                tokens[:, 0], tokens[:, -1] = self.cls, self.eos
+                for j, start in enumerate(starts):
+                    sub = seq[start : start + width]
+                    # Reverse the biological sequence before adding right padding.
+                    if reverse:
+                        sub = revcomp(sub)
+                    tokens[j, 1:-1] = self._encode(sub.ljust(width, "N"))
+                ids = torch.as_tensor(tokens, device=self.device)
+                logits, phase = self.model(input_ids=ids, attention_mask=torch.ones_like(ids))
+                probs = logits[:, 1:-1].float().softmax(-1)
                 if phase is not None:
-                    phase[s:s + hi] += ph[j, :hi][::-1]
-            else:
-                probs[s:s + hi] += p17[j, :hi]
-                if phase is not None:
-                    phase[s:s + hi] += ph[j, :hi]
-            weight[s:s + hi] += 1.0
-        if (bi // batch_size) % 200 == 0:
-            done = min(bi + batch_size, len(starts))
-            rate = done / max(time.time() - t0, 1e-9)
-            logger.info("  [%s] %d/%d  %.2f win/s  eta %.1f min",
-                        tag, done, len(starts), rate,
-                        (len(starts) - done) / max(rate, 1e-9) / 60)
+                    probs = torch.cat((probs, phase[:, 1:-1].float().softmax(-1)), dim=-1)
+                batch = probs.cpu().numpy()
+                if not np.isfinite(batch).all():
+                    raise ValueError(f"Non-finite model probabilities at window {i}")
+                for start, p in zip(starts, batch, strict=True):
+                    n = min(width, len(seq) - start)
+                    total[start : start + n, : p.shape[1]] += p[:n][::-1] if reverse else p[:n]
+                    counts[start : start + n] += 1
+                done = i + len(starts)
+                now = time.monotonic()
+                if done == len(offsets) or now - last_report >= 60:
+                    logger.info(
+                        "[%s] %d/%d windows, %.2f windows/s",
+                        "rev" if reverse else "fwd",
+                        done,
+                        len(offsets),
+                        done / max(0.001, now - started),
+                    )
+                    last_report = now
 
-    denom = np.maximum(weight, 1.0)[:, None]
-    phase_out = (phase / denom).astype(np.float16) if phase is not None else None
-    return (probs / denom).astype(np.float16), phase_out
+        total /= counts
+        # Match the precision of the cached decoder input exactly.
+        total = total.astype(np.float16)
+        return total[:, : _model_io.NUM_LABELS], total[
+            :, _model_io.NUM_LABELS :
+        ] if phase is not None else None
+
+    def __call__(self, seq):
+        offsets = window_starts(len(seq), WINDOW_SIZE_DEFAULT, self.stride)
+        return [self._strand(seq, offsets, reverse) for reverse in (False, True)]
+
+
+def load_averaged_predictor(args, device):
+    """Load the model once for all contigs and tiles."""
+    checkpoint = args.phase_ckpt or args.model_path / "phase_head.safetensors"
+    if not checkpoint.is_file():
+        raise FileNotFoundError(f"Missing phase head {checkpoint}. Supply --phase-ckpt.")
+    dtype = DTYPES[args.dtype]
+    tokenizer = _model_io.load_tokenizer(args.model_path)
+    model, has_phase = _model_io.build_inference_model(args.model_path, checkpoint, dtype, device)
+    if not has_phase:
+        raise ValueError("The splice graph decoder requires a phase head")
+    model.requires_grad_(False)
+    model.eval()
+    return AveragedPredictor(model, tokenizer, device, dtype, args.batch_size, args.stride)
 
 
 def aggregate_probs_to_features(probs_17: np.ndarray) -> np.ndarray:
@@ -285,8 +299,8 @@ def predict_windows(model, tokenizer, seqs, device, crf, genic_bias):
 def process_center(chrom_seq, model, tokenizer, batch_size, device, crf,
                    genic_bias, window_size, stride):
     chrom_len = len(chrom_seq)
-    fwd_probs = np.zeros((chrom_len, NUM_LABELS), dtype=np.float32)
-    rev_probs = np.zeros((chrom_len, NUM_LABELS), dtype=np.float32)
+    fwd_probs = np.zeros((chrom_len, _model_io.NUM_LABELS), dtype=np.float32)
+    rev_probs = np.zeros((chrom_len, _model_io.NUM_LABELS), dtype=np.float32)
     fwd_preds = np.zeros(chrom_len, dtype=np.int32)
     rev_preds = np.zeros(chrom_len, dtype=np.int32)
     fwd_covered = np.zeros(chrom_len, dtype=bool)
@@ -365,10 +379,14 @@ def discover_species(species_dir: Path):
 def load_crf(args, device):
     if args.crf_path is None and not args.use_crf:
         return None
-    crf = GeneStructureCRF(num_labels=NUM_LABELS)
+    if __package__:
+        from .train_token_cls import GeneStructureCRF
+    else:
+        from train_token_cls import GeneStructureCRF
+
+    crf = GeneStructureCRF(num_labels=_model_io.NUM_LABELS)
     if args.crf_path is not None:
-        crf.load_state_dict(torch.load(args.crf_path, map_location="cpu",
-                                       weights_only=True))
+        crf.load_state_dict(torch.load(args.crf_path, map_location="cpu", weights_only=True))
         logger.info("CRF loaded from %s", args.crf_path)
     else:
         logger.info("CRF Viterbi decoding enabled (default constraints)")
@@ -377,18 +395,24 @@ def load_crf(args, device):
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
-        description="Sliding-window genome inference (single/multi-GPU, torchrun).")
+        description="Sliding-window genome inference (single/multi-GPU, torchrun)."
+    )
     ap.add_argument("--genome-fasta", type=Path, default=None)
     ap.add_argument("--species-dir", type=Path, default=None)
     ap.add_argument("--output-dir", type=Path, required=True)
-    ap.add_argument("--model-path", type=Path, default=DEFAULT_MODEL_DIR)
+    ap.add_argument("--model-path", type=Path, default=_model_io.DEFAULT_MODEL_DIR)
     ap.add_argument("--stitch", choices=["avg", "center"], default="avg")
-    ap.add_argument("--emit", choices=["new", "repo", "both"], default="both")
+    ap.add_argument(
+        "--emit",
+        choices=["new", "repo", "both"],
+        help="default: new with phase predictions, repo otherwise",
+    )
     ap.add_argument("--phase-ckpt", type=Path, default=None)
     ap.add_argument("--no-phase", action="store_true")
-    ap.add_argument("--window-size", type=int, default=WINDOW_SIZE_DEFAULT)
-    ap.add_argument("--stride", type=int, default=None,
-                    help="default 2048 for --stitch avg, 4096 for --stitch center")
+    ap.add_argument(
+        "--window-size", type=int, choices=[WINDOW_SIZE_DEFAULT], default=WINDOW_SIZE_DEFAULT
+    )
+    ap.add_argument("--stride", type=int, default=WINDOW_STEP_DEFAULT)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--dtype", choices=["bf16", "fp16", "fp32"], default="bf16")
     ap.add_argument("--device", default=None)
@@ -396,60 +420,87 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--shard-id", type=int, default=0)
     ap.add_argument("--num-shards", type=int, default=1)
-    ap.add_argument("--use-crf", action="store_true",
-                    help="CRF Viterbi labels (requires --stitch center)")
+    ap.add_argument(
+        "--use-crf", action="store_true", help="CRF Viterbi labels (requires --stitch center)"
+    )
     ap.add_argument("--crf-path", type=Path, default=None)
     ap.add_argument("--genic-bias", type=float, default=0.0)
-    return ap.parse_args()
+    args = ap.parse_args()
+    if args.batch_size <= 0 or not 0 < args.stride <= args.window_size:
+        ap.error("Require --batch-size > 0 and 0 < --stride <= --window-size")
+    if not 0 <= args.shard_id < args.num_shards:
+        ap.error("Require 0 <= --shard-id < --num-shards")
+    has_phase = args.stitch == "avg" and not args.no_phase
+    if args.emit is None:
+        args.emit = "new" if has_phase else "repo"
+    if not has_phase and args.emit == "new":
+        ap.error("Use --emit repo for predictions without a phase head.")
+    args.model_path = args.model_path.resolve()
+    return args
 
 
-def save_npz(out_path, name, length, emit, fwd17, rev17, fwd_ph, rev_ph,
-             fwd_preds, rev_preds, fwd_feat, rev_feat):
-    d = {"contig_name": np.array(name), "seq_len": np.array(length)}
-    if emit in ("new", "both"):
-        d["probs17_fwd"] = fwd17.astype(np.float16)
-        d["probs17_rev"] = rev17.astype(np.float16)
-        if fwd_ph is not None:
-            d["phase_fwd"] = fwd_ph.astype(np.float16)
-            d["phase_rev"] = rev_ph.astype(np.float16)
-    if emit in ("repo", "both"):
-        d["fwd_probabilities"] = fwd17.astype(np.float32)
-        d["rev_probabilities"] = rev17.astype(np.float32)
-        d["fwd_predictions"] = fwd_preds.astype(np.int32)
-        d["rev_predictions"] = rev_preds.astype(np.int32)
-        if fwd_feat is not None:
-            d["fwd_feature_probs"] = fwd_feat
-            d["rev_feature_probs"] = rev_feat
-    np.savez_compressed(out_path, **d)
+def export_contig(args, out_path, name, seq, predict):
+    """Export a single contig without retaining large arrays between contigs."""
+    heads = biluo = None
+    if args.stitch == "center":
+        fwd, rev, fwd_ids, rev_ids, fwd_feat, rev_feat = predict(seq)
+        biluo = [(fwd, fwd_ids, fwd_feat), (rev, rev_ids, rev_feat)]
+        if args.emit == "both":
+            heads = [(p.astype(np.float16), None) for p in (fwd, rev)]
+    else:
+        seq = re.sub("[^ACGTN]", "N", seq)
+        arrays = predict(seq)
+        if args.emit in ("new", "both"):
+            heads = arrays
+        if args.emit in ("repo", "both"):
+            biluo = []
+            for p, _ in arrays:
+                p = p.astype(np.float32)
+                labels = np.argmax(p, axis=1).astype(np.int32)
+                biluo.append((p, labels, aggregate_probs_to_features(p)))
+    save_probabilities(out_path, name, seq, args.stride, args.stitch, heads=heads, biluo=biluo)
 
 
 def main() -> None:
     args = parse_args()
-    rank, world_size, device = setup_distributed()
-    if args.device is not None and world_size == 1:
-        device = torch.device(args.device)
+    rank, world_size, device = setup_distributed(args.device)
     if args.use_crf and args.stitch != "center":
         raise SystemExit("--use-crf requires --stitch center")
 
-    stride = args.stride if args.stride is not None else (
-        2048 if args.stitch == "avg" else 4096)
+    stride = args.stride
     need_phase = args.stitch == "avg" and not args.no_phase
-    phase_ckpt = args.phase_ckpt
-    if need_phase and phase_ckpt is None:
-        candidate = Path(args.model_path) / "phase_head.safetensors"
-        phase_ckpt = candidate if candidate.exists() else None
-    model, has_phase = build_inference_model(
-        args.model_path, phase_ckpt if need_phase else None,
-        {"bf16": torch.bfloat16, "fp16": torch.float16,
-         "fp32": torch.float32}[args.dtype], device)
-    tokenizer = load_tokenizer(args.model_path)
-    amp_dtype = None
-    if args.dtype != "fp32" and device.type == "cuda":
-        amp_dtype = torch.bfloat16 if args.dtype == "bf16" else torch.float16
-    crf = load_crf(args, device)
-    logger.info("model=%s stitch=%s emit=%s phase=%s dtype=%s stride=%d",
-                args.model_path, args.stitch, args.emit,
-                "yes" if has_phase else "no", args.dtype, stride)
+    if need_phase:
+        predictor = load_averaged_predictor(args, device)
+    else:
+        model, _ = _model_io.build_inference_model(
+            args.model_path, None, DTYPES[args.dtype], device
+        )
+        tokenizer = _model_io.load_tokenizer(args.model_path)
+        if args.stitch == "avg":
+            predictor = AveragedPredictor(
+                model, tokenizer, device, DTYPES[args.dtype], args.batch_size, stride
+            )
+        else:
+            predictor = partial(
+                process_center,
+                model=model,
+                tokenizer=tokenizer,
+                batch_size=args.batch_size,
+                device=device,
+                crf=load_crf(args, device),
+                genic_bias=args.genic_bias,
+                window_size=args.window_size,
+                stride=stride,
+            )
+    logger.info(
+        "model=%s stitch=%s emit=%s phase=%s dtype=%s stride=%d",
+        args.model_path,
+        args.stitch,
+        args.emit,
+        "yes" if need_phase else "no",
+        args.dtype,
+        stride,
+    )
 
     if args.species_dir is not None:
         work_items = discover_species(args.species_dir)
@@ -458,15 +509,15 @@ def main() -> None:
     else:
         raise SystemExit("specify --genome-fasta or --species-dir")
 
-    shard, nshard = (rank, world_size) if world_size > 1 else (
-        args.shard_id, args.num_shards)
+    shard, nshard = (rank, world_size) if world_size > 1 else (args.shard_id, args.num_shards)
 
     for species_name, fasta_path in work_items:
-        sequences = read_fasta(fasta_path)
+        sequences = dict(read_fasta(fasta_path))
         chrom_names = sorted(sequences)
         if args.chromosome:
-            chrom_names = [n for n in chrom_names if n == args.chromosome] or \
-                          [n for n in chrom_names if args.chromosome in n][:1]
+            chrom_names = [n for n in chrom_names if n == args.chromosome] or [
+                n for n in chrom_names if args.chromosome in n
+            ][:1]
         my_chroms = chrom_names[shard::nshard]
         out_dir = args.output_dir / species_name if species_name else args.output_dir
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -479,31 +530,16 @@ def main() -> None:
                 logger.info("  skip %s (exists)", out_path.name)
                 continue
             logger.info("  [%s] %d bp", chrom_name, len(seq))
-            if args.stitch == "avg":
-                fwd17, fwd_ph = predict_contig(
-                    model, tokenizer, seq, device, has_phase, stride,
-                    args.batch_size, amp_dtype, "fwd")
-                rev17, rev_ph = predict_contig(
-                    model, tokenizer, seq, device, has_phase, stride,
-                    args.batch_size, amp_dtype, "rev")
-                fwd32, rev32 = fwd17.astype(np.float32), rev17.astype(np.float32)
-                fwd_preds = np.argmax(fwd32, axis=1).astype(np.int32)
-                rev_preds = np.argmax(rev32, axis=1).astype(np.int32)
-                fwd_feat = aggregate_probs_to_features(fwd32)
-                rev_feat = aggregate_probs_to_features(rev32)
-            else:
-                (fwd17, rev17, fwd_preds, rev_preds,
-                 fwd_feat, rev_feat) = process_center(
-                    seq, model, tokenizer, args.batch_size, device, crf,
-                    args.genic_bias, args.window_size, stride)
-                fwd_ph = rev_ph = None
-            save_npz(out_path, chrom_name, len(seq), args.emit,
-                     fwd17, rev17, fwd_ph, rev_ph,
-                     fwd_preds, rev_preds, fwd_feat, rev_feat)
+            export_contig(args, out_path, chrom_name, seq, predictor)
             logger.info("  saved %s", out_path)
 
     cleanup_distributed(world_size)
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format=f"%(asctime)s [Rank {os.environ.get('RANK', '0')}] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
     main()
