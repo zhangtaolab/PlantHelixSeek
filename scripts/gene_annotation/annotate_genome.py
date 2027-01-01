@@ -48,6 +48,11 @@ def parse_args(argv=None):
 
     graph = ap.add_argument_group("splice-graph options")
     graph.add_argument(
+        "--legacy-attention-mask",
+        action="store_true",
+        help="Use the original all-ones attention mask for GPU/NPU inference",
+    )
+    graph.add_argument(
         "--stride",
         type=int,
         choices=[2048, 4096],
@@ -75,6 +80,7 @@ def parse_args(argv=None):
         ap.error("--workers, --batch-size and --min-cds-len must be positive")
     if args.pipeline == "biluo-fast" and (
         args.stride != 4096
+        or args.legacy_attention_mask
         or args.phase_ckpt
         or args.length_priors
         or args.min_cds_len != 180

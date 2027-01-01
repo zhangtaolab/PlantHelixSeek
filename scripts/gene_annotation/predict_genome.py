@@ -27,6 +27,7 @@ import logging
 import os
 import re
 import time
+from contextlib import ExitStack
 from datetime import timedelta
 from functools import partial
 from pathlib import Path
@@ -118,15 +119,33 @@ def window_starts(length: int, window: int, stride: int) -> list[int]:
     return [*range(0, last, stride), last]
 
 
+def _keep_kda_mask(_layer, args, kwargs):
+    """Keep KDA's packed-sequence path when SDPA runs without a mask."""
+    if kwargs.get("attention_mask") is None:
+        hidden = args[0] if args else kwargs["hidden_states"]
+        kwargs["attention_mask"] = hidden.new_ones(hidden.shape[:2], dtype=torch.long)
+    return args, kwargs
+
+
 class AveragedPredictor:
     """Average overlapping windows and keep both heads in genomic order."""
 
-    def __init__(self, model, tokenizer, device, dtype, batch_size, stride):
+    def __init__(
+        self, model, tokenizer, device, dtype, batch_size, stride, *, legacy_attention_mask=False
+    ):
         self.model = model
         self.device = device
         self.dtype = dtype
         self.batch_size = batch_size
         self.stride = stride
+        self._kda_layers = []
+        if device.type in ("cuda", "npu") and not legacy_attention_mask:
+            backbone = getattr(getattr(model, "base", None), "model", None)
+            self._kda_layers = [
+                layer
+                for layer in getattr(backbone, "layers", ())
+                if getattr(layer, "is_linear_attn", False)
+            ]
         self.vocab = np.full(256, tokenizer.convert_tokens_to_ids("N"), dtype=np.int64)
         for base in "ATCGN":
             self.vocab[ord(base)] = tokenizer.convert_tokens_to_ids(base)
@@ -156,7 +175,9 @@ class AveragedPredictor:
                         sub = revcomp(sub)
                     tokens[j, 1:-1] = self._encode(sub.ljust(width, "N"))
                 ids = torch.as_tensor(tokens, device=self.device)
-                logits, phase = self.model(input_ids=ids, attention_mask=torch.ones_like(ids))
+                # All positions are visible, including the N bases on short windows.
+                mask = None if self._kda_layers else torch.ones_like(ids)
+                logits, phase = self.model(input_ids=ids, attention_mask=mask)
                 probs = logits[:, 1:-1].float().softmax(-1)
                 if phase is not None:
                     probs = torch.cat((probs, phase[:, 1:-1].float().softmax(-1)), dim=-1)
@@ -188,7 +209,14 @@ class AveragedPredictor:
 
     def __call__(self, seq):
         offsets = window_starts(len(seq), WINDOW_SIZE_DEFAULT, self.stride)
-        return [self._strand(seq, offsets, reverse) for reverse in (False, True)]
+        # The checkpoint shares one mask across SDPA and KDA. Restore it only
+        # for KDA while predicting this sequence, including both strands.
+        with ExitStack() as hooks:
+            for layer in self._kda_layers:
+                hooks.enter_context(
+                    layer.register_forward_pre_hook(_keep_kda_mask, with_kwargs=True)
+                )
+            return [self._strand(seq, offsets, reverse) for reverse in (False, True)]
 
 
 def load_averaged_predictor(args, device):
@@ -203,7 +231,10 @@ def load_averaged_predictor(args, device):
         raise ValueError("The splice graph decoder requires a phase head")
     model.requires_grad_(False)
     model.eval()
-    return AveragedPredictor(model, tokenizer, device, dtype, args.batch_size, args.stride)
+    return AveragedPredictor(
+        model, tokenizer, device, dtype, args.batch_size, args.stride,
+        legacy_attention_mask=getattr(args, "legacy_attention_mask", False),
+    )
 
 
 def aggregate_probs_to_features(probs_17: np.ndarray) -> np.ndarray:
@@ -403,6 +434,11 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--model-path", type=Path, default=_model_io.DEFAULT_MODEL_DIR)
     ap.add_argument("--stitch", choices=["avg", "center"], default="avg")
     ap.add_argument(
+        "--legacy-attention-mask",
+        action="store_true",
+        help="Use the original all-ones attention mask for averaged windows on GPU/NPU",
+    )
+    ap.add_argument(
         "--emit",
         choices=["new", "repo", "both"],
         help="default: new with phase predictions, repo otherwise",
@@ -426,6 +462,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--crf-path", type=Path, default=None)
     ap.add_argument("--genic-bias", type=float, default=0.0)
     args = ap.parse_args()
+    if args.legacy_attention_mask and args.stitch != "avg":
+        ap.error("--legacy-attention-mask requires --stitch avg")
     if args.batch_size <= 0 or not 0 < args.stride <= args.window_size:
         ap.error("Require --batch-size > 0 and 0 < --stride <= --window-size")
     if not 0 <= args.shard_id < args.num_shards:
@@ -478,7 +516,8 @@ def main() -> None:
         tokenizer = _model_io.load_tokenizer(args.model_path)
         if args.stitch == "avg":
             predictor = AveragedPredictor(
-                model, tokenizer, device, DTYPES[args.dtype], args.batch_size, stride
+                model, tokenizer, device, DTYPES[args.dtype], args.batch_size, stride,
+                legacy_attention_mask=args.legacy_attention_mask,
             )
         else:
             predictor = partial(
