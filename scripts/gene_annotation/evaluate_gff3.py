@@ -8,6 +8,9 @@ by gene. "longest" breaks CDS-length ties by strand and genomic coordinates.
 per reference gene for the two transcript metrics and uses all isoforms for
 the other four metrics.
 
+Each scored chain must lie on one strand. Skip a mixed-strand transcript
+annotated with exception=trans-splicing and report its ID on stderr.
+
 Transcript-aware Exon counts exactly matching CDS exons within an optimal
 one-to-one assignment. Each transcript contributes its own exon count, including
 unpaired transcripts. In "any", an unmatched gene contributes its longest CDS
@@ -56,6 +59,8 @@ def read_gff(path: Path) -> dict[str, Genes]:
     parents = {}
     pieces = defaultdict(set)
     strands = {}
+    trans_spliced = set()
+    strand_conflicts = {}
     sequences = {}
     with opener(path, "rt", encoding="utf-8-sig") as stream:
         for number, line in enumerate(stream, 1):
@@ -81,13 +86,16 @@ def read_gff(path: Path) -> dict[str, Genes]:
             if kind not in ("CDS", "mRNA", "transcript"):
                 continue
             attrs = dict(item.split("=", 1) for item in text.split(";") if "=" in item)
+            trans_splicing = "trans-splicing" in attrs.get("exception", "").lower().split(",")
             if kind != "CDS":
                 tid, gene = attrs.get("ID"), attrs.get("Parent")
                 if not tid:
                     continue
                 key = chrom, tid
+                if trans_splicing:
+                    trans_spliced.add(key)
                 if strand in ("+", "-") and strands.setdefault(key, strand) != strand:
-                    raise ValueError(f"{path}:{number}: conflicting strands for {chrom}/{tid}")
+                    strand_conflicts.setdefault(key, (number, "conflicting strands"))
                 if gene and parents.setdefault(key, gene) != gene:
                     raise ValueError(f"{path}:{number}: conflicting parents for {chrom}/{tid}")
                 continue
@@ -104,9 +112,24 @@ def read_gff(path: Path) -> dict[str, Genes]:
                 raise ValueError(f"{path}:{number}: invalid CDS coordinates {first}-{last}")
             for tid in tids.split(","):
                 key = chrom, tid
+                if trans_splicing:
+                    trans_spliced.add(key)
                 if strands.setdefault(key, strand) != strand:
-                    raise ValueError(f"{path}:{number}: mixed CDS strands for {chrom}/{tid}")
+                    strand_conflicts.setdefault(key, (number, "mixed CDS strands"))
                 pieces[key].add((a, b))
+
+    # The exception may appear on a later CDS or its parent transcript. Never
+    # score a partial chain or infer introns between opposite strands.
+    for key, (number, reason) in strand_conflicts.items():
+        chrom, tid = key
+        if key not in trans_spliced:
+            raise ValueError(f"{path}:{number}: {reason} for {chrom}/{tid}")
+        pieces.pop(key, None)
+        print(
+            f"Warning: {path}:{number}: skipping mixed-strand transcript "
+            f"{chrom}/{tid} (exception=trans-splicing).",
+            file=sys.stderr,
+        )
 
     for (chrom, tid), intervals in pieces.items():
         ordered = tuple(sorted(intervals))
